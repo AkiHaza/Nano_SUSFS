@@ -280,15 +280,9 @@ function setFeature(cmd) {
 	})
 }
 
-// Load config and add toggle event
-exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
-	if (result.errno !== 0) {
-		toast('Failed to load')
-		return
-	}
-
+function renderConfig(text) {
 	const configValues = Object.fromEntries(
-		result.stdout
+		text
 			.split('\n')
 			.filter((line) => line.includes('='))
 			.map((line) => {
@@ -303,14 +297,10 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 			}),
 	)
 
-	// custom uname
 	document.getElementById('custom_uname_release').value = configValues['config_custom_uname_kernel_release']
 	document.getElementById('custom_uname_version').value = configValues['config_custom_uname_kernel_version']
-
-	// Verified Boot Hash
 	document.getElementById('vbh_text_field').value = configValues['config_spoof_verified_boot_hash']
 
-	// toggle
 	configs.forEach((config) => {
 		const configId = `config_${config.id}`
 		const element = document.getElementById(config.id)
@@ -320,12 +310,24 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		if (value !== undefined) {
 			element.selected = parseInt(value) === 1
 		}
+	})
+}
 
-		element.addEventListener('change', async () => {
-			const enabled = element.selected
-			const newConfigValue = +enabled
-			updateConfig(configId, newConfigValue)
-			if (config.action) config.action(enabled)
+// Register controls once, even when the configuration is reset.
+exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
+	if (result.errno !== 0) {
+		toast('Failed to load')
+		return
+	}
+
+	renderConfig(result.stdout)
+	configs.forEach(({ id, action }) => {
+		const element = document.getElementById(id)
+		if (!element) return
+
+		element.addEventListener('change', () => {
+			updateConfig(`config_${id}`, Number(element.selected))
+			if (action) action(element.selected)
 		})
 	})
 
@@ -347,31 +349,16 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		})
 	})
 
-	// Reset Settings
+	// Reset settings
 	const dialog = document.getElementById('dialog')
-	const openButton = document.getElementById('reset_settings')
-	openButton.addEventListener('click', () => {
-		dialog.show()
-	})
+	document.getElementById('reset_settings').addEventListener('click', () => dialog.show())
 	dialog.addEventListener('close', () => {
-		if (dialog.returnValue === 'confirm') {
-			exec(`
-				cp -f ${MODDIR}/config.sh ${PERSISTENT_DIR}
-			`).then((result) => {
-				configs.forEach((config) => {
-					const configId = `config_${config.id}`
-					const element = document.getElementById(config.id)
-					if (!element) return
+		if (dialog.returnValue !== 'confirm') return
 
-					const value = configValues[configId]
-					if (value !== undefined) {
-						element.selected = parseInt(value) === 1
-					}
-				})
-
-				toast(result.errno === 0 ? 'Success' : result.stderr)
-			})
-		}
+		exec(`cp -f ${MODDIR}/config.sh ${PERSISTENT_DIR} && cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
+			if (result.errno === 0) renderConfig(result.stdout)
+			toast(result.errno === 0 ? 'Success' : result.stderr)
+		})
 	})
 })
 
