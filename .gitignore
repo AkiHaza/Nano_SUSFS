@@ -1,3 +1,4 @@
 Nano.zip
+/dist/Nano-*.zip
 node_modules
 pnpm-lock.yaml

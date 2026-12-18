@@ -1,0 +1,66 @@
+name: Build Nano
+
+on:
+  push:
+    branches: [Dev, main]
+  pull_request:
+    branches: [Dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check shell and WebUI syntax
+        run: |
+          for script in module/*.sh; do
+            bash -n "$script"
+          done
+          node --input-type=module --check < module/webroot/script.js
+
+      - name: Validate version and update metadata
+        id: metadata
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict')
+          const fs = require('node:fs')
+          const { version, versionCode, zipUrl } = require('./update.json')
+          const props = fs.readFileSync('module/module.prop', 'utf8').split(/\r?\n/)
+          assert.match(version, /^v\d+\.\d+\.\d+$/)
+          assert.ok(Number.isSafeInteger(versionCode) && versionCode > 0, 'Invalid versionCode')
+          assert.ok(props.includes(`version=${version}`), 'Module version does not match update.json')
+          assert.ok(props.includes(`versionCode=${versionCode}`), 'Module versionCode does not match update.json')
+          const filename = `Nano-${version}.zip`
+          assert.ok(zipUrl.endsWith(`/${filename}`), 'Unexpected ZIP name in update.json')
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `filename=${filename}\n`)
+          NODE
+
+      - name: Package and verify the module
+        shell: bash
+        env:
+          ARCHIVE: dist/${{ steps.metadata.outputs.filename }}
+        run: |
+          mkdir -p dist
+          # Keep LF endings when packaging the module subtree on Windows.
+          git -c core.autocrlf=false archive --format=zip --output="$ARCHIVE" HEAD:module
+          unzip -tq "$ARCHIVE"
+          for entry in module.prop customize.sh config.sh utils.sh tools/susfs webroot/index.html webroot/script.js; do
+            unzip -p "$ARCHIVE" "$entry" | cmp - "module/$entry"
+          done
+          sha256sum "$ARCHIVE"
+
+      - name: Upload the installable ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/${{ steps.metadata.outputs.filename }}
+          archive: false
+          if-no-files-found: error
