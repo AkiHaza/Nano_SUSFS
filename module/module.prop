@@ -1,7 +1,7 @@
-id=brene
-name=.BRENE - SUSFS
+id=nano
+name=.Nano - SUSFS
 version=v0.0.78
 versionCode=78
 author=rrr333nnn333, simonpunk, KOWX712
-description=Root hiding module for KernelSU with SUSFS support and more
-updateJson=https://raw.githubusercontent.com/rrr333nnn333/BRENE/refs/heads/main/update.json
+description=A KernelSU module for configuring SUSFS through a WebUI.
+updateJson=https://raw.githubusercontent.com/AkiHaza/Nano_SUSFS/refs/heads/main/update.json

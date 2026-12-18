@@ -3,8 +3,8 @@ import './assets/mwc.js'
 
 document.querySelector('div.preload-hidden').classList.remove('preload-hidden')
 
-const MODDIR = '/data/adb/modules/brene'
-const PERSISTENT_DIR = '/data/adb/brene'
+const MODDIR = '/data/adb/modules/nano'
+const PERSISTENT_DIR = '/data/adb/nano'
 const configs = [
 	{
 		id: 'hide_sus_mnts_for_non_su_procs',
@@ -55,7 +55,7 @@ const configs = [
 	{ id: 'pif_props' },
 	{ id: 'rom_props' },
 	{ id: 'hide_gapps' },
-	{ id: 'brene_logs' },
+	{ id: 'nano_logs' },
 	{ id: 'enable_log' },
 	{ id: 'spoof_uname' },
 	{ id: 'spoof_hosts' },
@@ -283,9 +283,9 @@ exec(`cat ${PERSISTENT_DIR}/log.txt`).then((result) => {
 	})
 })
 
-// Load brene version
+// Load nano version
 exec(`grep "^version=" ${MODDIR}/module.prop | cut -d'=' -f2`).then((result) => {
-	const element = document.getElementById('brene-version')
+	const element = document.getElementById('nano-version')
 	element.innerText = result.errno === 0 ? result.stdout : 'unknown'
 })
 
@@ -707,13 +707,13 @@ UNIQUE_EOF
 		btn.addEventListener('click', function () {
 			activate(btn.dataset.tab)
 			try {
-				sessionStorage.setItem('brene_tab', btn.dataset.tab)
+				sessionStorage.setItem('nano_tab', btn.dataset.tab)
 			} catch (e) {}
 		})
 	})
 
 	try {
-		var saved = sessionStorage.getItem('brene_tab')
+		var saved = sessionStorage.getItem('nano_tab')
 		if (saved) activate(saved)
 	} catch (e) {}
 })()

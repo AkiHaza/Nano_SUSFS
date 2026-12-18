@@ -4,7 +4,7 @@ MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
 SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
 CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising|lunaris|halcyon|havoc|alphadroid|bliss|calyx|derpfest|graphene|lmodroid|lumine|matrixx|clover|yaap|aospa"
 SUSFS_VARIANT=$(${SUSFS_BIN} show variant)
@@ -54,7 +54,7 @@ fi
 
 # Custom Spoof Uname
 if [[ "${config_custom_spoof_uname}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "##################"
@@ -63,11 +63,11 @@ if [[ "${config_custom_spoof_uname}" == "1" ]]; then
 		} >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 
-	brene_set_uname "${config_custom_uname_kernel_release}" "${config_custom_uname_kernel_version}"
+	nano_set_uname "${config_custom_uname_kernel_release}" "${config_custom_uname_kernel_version}"
 
 # Spoof Uname
 elif [[ "${config_spoof_uname}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "###########"
@@ -83,11 +83,11 @@ elif [[ "${config_spoof_uname}" == "1" ]]; then
 		kmi=$(${KSU_BIN} boot-info current-kmi | cut -d'-' -f1)
 		uname_kernel_release="${kernel_version}-${kmi}-$(shuf -i 1-9 -n 1)-g$(shuf -i 10000000-99999999 -n 1)-ab$(shuf -i 10000000-99999999 -n 1)" # e.g., "6.1.145-android14-9-g00000000-ab00000000"
 
-		brene_set_uname "${uname_kernel_release}" "${uname_kernel_version}"
+		nano_set_uname "${uname_kernel_release}" "${uname_kernel_version}"
 	else
 		uname_kernel_release="${kernel_version}-g$(shuf -i 10000000-99999999 -n 1)" # e.g., "4.9.145-g00000000"
 
-		brene_set_uname "${uname_kernel_release}" "${uname_kernel_version}"
+		nano_set_uname "${uname_kernel_release}" "${uname_kernel_version}"
 	fi
 fi
 
@@ -116,6 +116,6 @@ if [[ "${config_spoof_vendor_security_patch_level_property}" == "1" ]]; then
 	spoof_vendor_security_patch_level_property
 fi
 
-if [[ "${config_brene_logs}" == "1" ]]; then
+if [[ "${config_nano_logs}" == "1" ]]; then
 	echo "✅ post-fs-data.sh" >> "${PERSISTENT_DIR}/log.txt"
 fi

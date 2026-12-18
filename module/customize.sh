@@ -3,19 +3,19 @@
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
 SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
 
 # Load utils
 [[ -e "${MODPATH}/utils.sh" ]] && source "${MODPATH}/utils.sh"
 
 echo ""
-echo "██████╗ ██████╗ ███████╗███╗   ██╗███████╗"
-echo "██╔══██╗██╔══██╗██╔════╝████╗  ██║██╔════╝"
-echo "██████╔╝██████╔╝█████╗  ██╔██╗ ██║█████╗  "
-echo "██╔══██╗██╔══██╗██╔══╝  ██║╚██╗██║██╔══╝  "
-echo "██████╔╝██║  ██║███████╗██║ ╚████║███████╗"
-echo "╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝╚══════╝"
+echo "███╗   ██╗ █████╗ ███╗   ██╗ ██████╗"
+echo "████╗  ██║██╔══██╗████╗  ██║██╔═══██╗"
+echo "██╔██╗ ██║███████║██╔██╗ ██║██║   ██║"
+echo "██║╚██╗██║██╔══██║██║╚██╗██║██║   ██║"
+echo "██║ ╚████║██║  ██║██║ ╚████║╚██████╔╝"
+echo "╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝"
 echo ""
 
 # Check Compatibility
@@ -64,7 +64,7 @@ fi
 	touch "${KSU_MODULES_DIR}/ReSuSFS/disable" && echo '[✅] Disabling other SUSFS module'
 }
 
-echo "[✅] Preparing brene persistent directory (${PERSISTENT_DIR})"
+echo "[✅] Preparing nano persistent directory (${PERSISTENT_DIR})"
 mkdir -p "${PERSISTENT_DIR}"
 
 # Backup SUSFS binary

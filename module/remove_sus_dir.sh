@@ -1,7 +1,7 @@
 # shellcheck disable=SC2154
 # shellcheck disable=SC2148
 sleep 1
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 
 remove_directory() {
 	if [[ -z "$1" ]]; then

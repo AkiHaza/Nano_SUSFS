@@ -4,7 +4,7 @@ MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
 SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
 CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising|lunaris|halcyon|havoc|alphadroid|bliss|calyx|derpfest|graphene|lmodroid|lumine|matrixx|clover|yaap|aospa"
 
@@ -56,6 +56,6 @@ update_module_description "Waiting for post-boot stage ⏱️"
 # Run post-boot stage
 sh "${MODDIR}/post-boot.sh" &
 
-if [[ "${config_brene_logs}" == "1" ]]; then
+if [[ "${config_nano_logs}" == "1" ]]; then
 	echo "✅ boot-completed.sh" >> "${PERSISTENT_DIR}/log.txt"
 fi

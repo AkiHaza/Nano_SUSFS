@@ -5,11 +5,11 @@ MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
 SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
 
-## brene_clone_perm <file/or/dir/perm/to/be/changed> <file/or/dir/to/clone/from>
-brene_clone_perm() {
+## nano_clone_perm <file/or/dir/perm/to/be/changed> <file/or/dir/to/clone/from>
+nano_clone_perm() {
 	# Always use busybox to maintain consistency
 	TO=$1
 	FROM=$2
@@ -156,7 +156,7 @@ update_module_description() {
 	SUSFS_KERNEL_FEATURES=10
 	SUSFS_VARIANT=$(${SUSFS_BIN} show variant)
 	SUSFS_VERSION=$(${SUSFS_BIN} show version)
-	DESCRIPTION="Root hiding module for KernelSU with SUSFS support and more"
+	DESCRIPTION="A KernelSU module for configuring SUSFS through a WebUI."
 	SUSFS_KERNEL_FEATURES_ENABLED=$(${SUSFS_BIN} show enabled_features | wc -l)
 	KERNEL_VERSION=$(cat /proc/version | awk '{print $3}' | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
 
@@ -168,33 +168,33 @@ update_module_description() {
 	fi
 }
 
-brene_sus_path() {
-	if ${SUSFS_BIN} add_sus_path "$1" && [[ "${config_brene_logs}" == "1" ]]; then
+nano_sus_path() {
+	if ${SUSFS_BIN} add_sus_path "$1" && [[ "${config_nano_logs}" == "1" ]]; then
 		echo "[sus_path]: $1" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_sus_path_loop() {
-	if ${SUSFS_BIN} add_sus_path_loop "$1" && [[ "${config_brene_logs}" == "1" ]]; then
+nano_sus_path_loop() {
+	if ${SUSFS_BIN} add_sus_path_loop "$1" && [[ "${config_nano_logs}" == "1" ]]; then
 		echo "[sus_path_loop]: $1" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_sus_map() {
-	if ${SUSFS_BIN} add_sus_map "$1" && [[ "${config_brene_logs}" == "1" ]]; then
+nano_sus_map() {
+	if ${SUSFS_BIN} add_sus_map "$1" && [[ "${config_nano_logs}" == "1" ]]; then
 		echo "[sus_map]: $1" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_set_uname() {
-	if ${SUSFS_BIN} set_uname "$1" "$2" && [[ "${config_brene_logs}" == "1" ]]; then
+nano_set_uname() {
+	if ${SUSFS_BIN} set_uname "$1" "$2" && [[ "${config_nano_logs}" == "1" ]]; then
 		echo "[set_uname]: $1 $2" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_open_redirect() {
-	brene_clone_perm "$2" "$1"
-	if ${SUSFS_BIN} add_open_redirect "$1" "$2" "$3" && [[ "${config_brene_logs}" == "1" ]]; then
+nano_open_redirect() {
+	nano_clone_perm "$2" "$1"
+	if ${SUSFS_BIN} add_open_redirect "$1" "$2" "$3" && [[ "${config_nano_logs}" == "1" ]]; then
 		echo "[open_redirect]: $1 $2 $3" >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 }
-brene_kernel_umount() {
+nano_kernel_umount() {
 	${KSU_BIN} kernel notify-module-mounted
 	${KSU_BIN} kernel umount add -f 2 "$1" 2> /dev/null
 }

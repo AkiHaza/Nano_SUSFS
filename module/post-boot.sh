@@ -4,7 +4,7 @@ MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
 SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/brene
+PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
 CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising|lunaris|halcyon|havoc|alphadroid|bliss|calyx|derpfest|graphene|lmodroid|lumine|matrixx|clover|yaap|aospa"
 
@@ -64,7 +64,7 @@ fi
 
 # Hide Custom Recovery
 if [[ "${config_hide_custom_recovery}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "####################"
@@ -73,16 +73,16 @@ if [[ "${config_hide_custom_recovery}" == "1" ]]; then
 		} >> "${PERSISTENT_DIR}/logs.txt"
 	fi
 
-	[[ -e "/storage/emulated/0/Fox" ]] && brene_sus_path_loop "/storage/emulated/0/Fox"
-	[[ -e "/storage/emulated/0/TWRP" ]] && brene_sus_path_loop "/storage/emulated/0/TWRP"
-	[[ -e "/data/recovery" ]] && brene_sus_path_loop "/data/recovery"
-	[[ -e "/vendor/bin/install-recovery.sh" ]] && brene_sus_path_loop "/vendor/bin/install-recovery.sh"
-	[[ -e "/system/bin/install-recovery.sh" ]] && brene_sus_path_loop "/system/bin/install-recovery.sh"
+	[[ -e "/storage/emulated/0/Fox" ]] && nano_sus_path_loop "/storage/emulated/0/Fox"
+	[[ -e "/storage/emulated/0/TWRP" ]] && nano_sus_path_loop "/storage/emulated/0/TWRP"
+	[[ -e "/data/recovery" ]] && nano_sus_path_loop "/data/recovery"
+	[[ -e "/vendor/bin/install-recovery.sh" ]] && nano_sus_path_loop "/vendor/bin/install-recovery.sh"
+	[[ -e "/system/bin/install-recovery.sh" ]] && nano_sus_path_loop "/system/bin/install-recovery.sh"
 fi
 
 # Hide non-standard /sdcard paths
 if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "###############################"
@@ -131,13 +131,13 @@ if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
 			continue
 		fi
 
-		brene_sus_path_loop "${i}"
+		nano_sus_path_loop "${i}"
 	done
 fi
 
 # Hide non-standard /sdcard/Android paths
 if [[ "${config_paths_hiding__non_standard_sdcard_android}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "#######################################"
@@ -158,13 +158,13 @@ if [[ "${config_paths_hiding__non_standard_sdcard_android}" == "1" ]]; then
 
 		[[ "${pass}" == "1" ]] && continue
 
-		brene_sus_path_loop "${i}"
+		nano_sus_path_loop "${i}"
 	done
 fi
 
 # /data/local/tmp
 if [[ "${config_paths_hiding__data_local_tmp}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "###############"
@@ -204,7 +204,7 @@ if [[ "${config_paths_hiding__data_local_tmp}" == "1" ]]; then
 			continue
 		fi
 
-		brene_sus_path_loop "${i}"
+		nano_sus_path_loop "${i}"
 	done
 fi
 
@@ -214,7 +214,7 @@ if [[ -e "${PERSISTENT_DIR}/custom_sus_map.txt" ]]; then
 		# Skip empty lines or comments
 		[[ -z "${i// /}" || "${i// /}" == "#"* ]] && continue
 
-		brene_sus_map "${i}"
+		nano_sus_map "${i}"
 	done < "${PERSISTENT_DIR}/custom_sus_map.txt"
 fi
 
@@ -224,7 +224,7 @@ if [[ -e "${PERSISTENT_DIR}/custom_sus_path.txt" ]]; then
 		# Skip empty lines or comments
 		[[ -z "${i// /}" || "${i// /}" == "#"* ]] && continue
 
-		brene_sus_path "${i}"
+		nano_sus_path "${i}"
 	done < "${PERSISTENT_DIR}/custom_sus_path.txt"
 fi
 
@@ -234,7 +234,7 @@ if [[ -e "${PERSISTENT_DIR}/custom_sus_path_loop.txt" ]]; then
 		# Skip empty lines or comments
 		[[ -z "${i// /}" || "${i// /}" == "#"* ]] && continue
 
-		brene_sus_path_loop "${i}"
+		nano_sus_path_loop "${i}"
 	done < "${PERSISTENT_DIR}/custom_sus_path_loop.txt"
 fi
 
@@ -244,7 +244,7 @@ if [[ -e "${PERSISTENT_DIR}/custom_kernel_umount.txt" ]]; then
 		# Skip empty lines or comments
 		[[ -z "${i// /}" || "${i// /}" == "#"* ]] && continue
 
-		brene_kernel_umount "${i}"
+		nano_kernel_umount "${i}"
 	done < "${PERSISTENT_DIR}/custom_kernel_umount.txt"
 fi
 
@@ -254,7 +254,7 @@ if [[ -e "${PERSISTENT_DIR}/custom_open_redirect.txt" ]]; then
 		# Skip empty lines or comments
 		[[ -z "${path}" || "${path}" == "#"* ]] && continue
 
-		brene_open_redirect "${path}" "${new_path}" "${uid_scheme}"
+		nano_open_redirect "${path}" "${new_path}" "${uid_scheme}"
 	done < "${PERSISTENT_DIR}/custom_open_redirect.txt"
 fi
 
@@ -287,7 +287,7 @@ fi
 ##      from step 2 belongs to, and add the path from that mnt ns:
 ##         busybox nsenter -t <pid_of_mnt_ns_the_target_dev_number_belongs_to> -m ksu_susfs add_sus_map <target_path>
 ## Hide some zygisk modules ##
-# brene_sus_map /data/adb/modules/my_module/zygisk/arm64-v8a.so
+# nano_sus_map /data/adb/modules/my_module/zygisk/arm64-v8a.so
 
 #### Adding sus mounts to umount list via built-in KernelSU kernel umount (not via add_try_umount from old susfs) ####
 # cat <<EOF >/dev/null
@@ -303,7 +303,7 @@ fi
 # Hide framework-res.apk
 if [[ "${config_hide_framework_res_apk}" == "1" ]]; then
 	find /system -iname "*framework-res.apk" | while read -r path; do
-		brene_sus_map "${path}"
+		nano_sus_map "${path}"
 	done
 fi
 
@@ -351,7 +351,7 @@ if [[ "${config_spoof_hosts}" == "1" ]]; then
 		EOF
 	}
 
-	brene_open_redirect "${path}" "${fake_file_path}" '3'
+	nano_open_redirect "${path}" "${fake_file_path}" '3'
 
 	# add_sus_kstat_statically </path/of/file_or_directory> <ino> <dev> <nlink> <size> <atime> <atime_nsec> <mtime> <mtime_nsec> <ctime> <ctime_nsec> <blocks> <blksize>
 	# ino -> %i, dev -> %d, nlink -> %h, atime -> %X, mtime -> %Y, ctime -> %Z, size -> %s, blocks -> %b, blksize -> %B
@@ -361,8 +361,8 @@ fi
 
 # Hide /system/addon.d
 if [[ "${config_hide_addon_d}" == "1" ]]; then
-	brene_sus_map "/system/addon.d"
-	brene_sus_path_loop "/system/addon.d"
+	nano_sus_map "/system/addon.d"
+	nano_sus_path_loop "/system/addon.d"
 fi
 
 # Hide Gapps
@@ -370,18 +370,18 @@ if [[ "${config_hide_gapps}" == "1" ]]; then
 	keyword="gapps"
 
 	find /system /system_ext /vendor /product -iname "*${keyword}*" | while read -r path; do
-		brene_sus_map "${path}"
-		brene_sus_path_loop "${path}"
+		nano_sus_map "${path}"
+		nano_sus_path_loop "${path}"
 	done
 
 	find /data -maxdepth 1 -iname "*${keyword}*" | while read -r path; do
-		brene_sus_map "${path}"
-		brene_sus_path_loop "${path}"
+		nano_sus_map "${path}"
+		nano_sus_path_loop "${path}"
 	done
 
 	find /data/misc /data/dalvik-cache /data/resource-cache -iname "*${keyword}*" | while read -r path; do
-		brene_sus_map "${path}"
-		brene_sus_path_loop "${path}"
+		nano_sus_map "${path}"
+		nano_sus_path_loop "${path}"
 	done
 fi
 
@@ -389,13 +389,13 @@ fi
 if [[ "${config_hide_custom_rom_paths}" == "1" ]]; then
 	for i in ${CUSTOM_ROM_NAMES//|/ }; do
 		find /system /system_ext /vendor /product -iname "*${i}*" | while read -r path; do
-			brene_sus_map "${path}"
-			brene_sus_path_loop "${path}"
+			nano_sus_map "${path}"
+			nano_sus_path_loop "${path}"
 		done
 
 		find /data -maxdepth 1 -iname "*${i}*" | while read -r path; do
-			brene_sus_map "${path}"
-			brene_sus_path_loop "${path}"
+			nano_sus_map "${path}"
+			nano_sus_path_loop "${path}"
 		done
 	done
 fi
@@ -404,15 +404,15 @@ fi
 if [[ "${config_hide_custom_rom_paths_2}" == "1" ]]; then
 	for i in ${CUSTOM_ROM_NAMES//|/ }; do
 		find /data/misc /data/dalvik-cache /data/resource-cache -iname "*${i}*" | while read -r path; do
-			brene_sus_map "${path}"
-			brene_sus_path_loop "${path}"
+			nano_sus_map "${path}"
+			nano_sus_path_loop "${path}"
 		done
 	done
 fi
 
 # Hide Suspicious PTYs
 if [[ "${config_hide_suspicious_pty}" == "1" ]]; then
-	if [[ "${config_brene_logs}" == "1" ]]; then
+	if [[ "${config_nano_logs}" == "1" ]]; then
 		{
 			echo ""
 			echo "####################"
@@ -422,7 +422,7 @@ if [[ "${config_hide_suspicious_pty}" == "1" ]]; then
 	fi
 
 	for i in $(seq 0 5); do
-		brene_sus_path_loop "/dev/pts/${i}"
+		nano_sus_path_loop "/dev/pts/${i}"
 	done
 fi
 
@@ -479,7 +479,7 @@ if [[ "${config_spoof_libstagefright}" == "1" ]]; then
 		touch "${fake_file_path}"
 	}
 
-	brene_open_redirect "${path}" "${fake_file_path}" '3'
+	nano_open_redirect "${path}" "${fake_file_path}" '3'
 fi
 
 # Hide LineageOS Strings
@@ -492,7 +492,7 @@ if [[ "${config_hide_lineage_strings}" == "1" ]]; then
 			touch "${fake_file_path}"
 		}
 
-		brene_open_redirect "${path}" "${fake_file_path}" '3'
+		nano_open_redirect "${path}" "${fake_file_path}" '3'
 	done
 
 	find /system /system_ext /vendor /product -iname "*.rc" | while read -r path; do
@@ -504,7 +504,7 @@ if [[ "${config_hide_lineage_strings}" == "1" ]]; then
 				touch "${fake_file_path}"
 			}
 
-			brene_open_redirect "${path}" "${fake_file_path}" '3'
+			nano_open_redirect "${path}" "${fake_file_path}" '3'
 		fi
 	done
 
@@ -512,7 +512,7 @@ if [[ "${config_hide_lineage_strings}" == "1" ]]; then
 	file_name=$(basename "${path}")
 	fake_file_path="${PERSISTENT_DIR}/fake_files/${file_name}"
 	[[ ! -f "${fake_file_path}" ]] && touch "${fake_file_path}"
-	brene_open_redirect "${path}" "${fake_file_path}" '3'
+	nano_open_redirect "${path}" "${fake_file_path}" '3'
 fi
 
 # Hide Vector Injection (Xposed Framework)
@@ -520,7 +520,7 @@ if [[ "${config_hide_vector_injection}" == "1" ]]; then
 	for i in /data/adb/modules/zygisk_vector/zygisk/*; do
 		[ -e "${i}" ] || continue
 
-		brene_sus_map "${i}"
+		nano_sus_map "${i}"
 	done
 fi
 
@@ -528,6 +528,6 @@ update_config_date
 resetprop -c --force
 update_module_description "Active ✅"
 
-if [[ "${config_brene_logs}" == "1" ]]; then
+if [[ "${config_nano_logs}" == "1" ]]; then
 	echo "✅ post-boot.sh" >> "${PERSISTENT_DIR}/log.txt"
 fi

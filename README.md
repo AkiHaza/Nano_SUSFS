@@ -1,59 +1,28 @@
-# BRENE - Root hiding module for KernelSU with SUSFS support and more
+# Nano - SUSFS
 
-This module is used for installing a userspace helper tool called ksu_susfs and susfs (They are the same binary) into /data/adb/ksu/bin/ to communicate with SUSFS kernel.
+Nano is a KernelSU root module for configuring [SUSFS](https://gitlab.com/simonpunk/susfs4ksu). Its WebUI lets you check your SUSFS version, see which features your kernel supports, and edit custom rules. Nano applies your saved configuration at boot.
 
-More information soon.
+Nano aims to keep SUSFS configuration simple. Future changes will focus on making settings easier to find and use, without adding duplicate options or unrelated features.
 
-## Screenshots
+## Requirements
 
-<table>
-  <tr>
-    <td><img src="./images/1.jpg"></td>
-    <td><img src="./images/2.jpg"></td>
-    <td><img src="./images/3.jpg"></td>
-  <tr>
-  <tr>
-    <td><img src="./images/4.jpg"></td>
-    <td><img src="./images/5.jpg"></td>
-    <td><img src="./images/6.jpg"></td>
-  <tr>
-  <tr>
-    <td><img src="./images/7.jpg"></td>
-    <td><img src="./images/8.jpg"></td>
-    <td><img src="./images/9.jpg"></td>
-  <tr>
-  <tr>
-    <td><img src="./images/10.jpg"></td>
-  <tr>
-</table>
+- An ARM64 Android device running [KernelSU](https://github.com/tiann/KernelSU) or a compatible fork.
+- A kernel with SUSFS built in. The installer accepts `v2.2.0`, `v2.3.0`, `v2.4.0`, and `v2.5.0`.
 
-## Supported Versions
+## Installation and setup
 
-- `susfs4ksu` 2.2.0, 2.3.0 and 2.3.0+
+> **Before installing**, back up any settings you want to keep. Nano uses its own configuration directory and does not import settings from other modules. The installer disables `susfs4ksu`, `susfs_manager`, and `ReSuSFS` if present.
 
-## Hiding Features
+1. Install the Nano ZIP in KernelSU Manager and reboot your device.
+2. Open Nano's WebUI from the module list and select **SUSFS** to review enabled kernel features and adjust settings.
+3. After editing custom rules, tap **APPLY** to save them. Some changes take effect immediately. Others require a reboot.
 
-- Hide All Items in `/data/local/tmp`
-- Hide All Items in `/sdcard/Android/[data|media|obb]`
-- Hide Folders of `Rooted Apps`
-- Hide Folders of `Custom Recovery`
-- Hide some traces caused by some `Custom Kernels`
-- Hide some map traces caused by `Font Modules`
-- Hide some map traces caused by `Zygisk Modules`
-- Hide Suspicious Mounts For Non Su Processes
-
-## Spoofing Features
-
-- Spoof some `Android System Properties`
-- Spoof the sus `'su'` tcontext shown in avc log
+Nano stores its settings in `/data/adb/nano/config.sh` and custom rules in the same directory. Uninstalling Nano deletes that directory. Back it up first if you want to keep your configuration.
 
 ## Credits
 
-- [`Magisk`](https://github.com/topjohnwu/Magisk)
-- [`KernelSU`](https://github.com/tiann/KernelSU)
-- [`susfs4ksu`](https://gitlab.com/simonpunk/susfs4ksu)
-- [`KOWX712`](https://github.com/KOWX712)
+Thanks to [rrr333nnn333](https://github.com/rrr333nnn333), [simonpunk](https://gitlab.com/simonpunk), [KOWX712](https://github.com/KOWX712), and the contributors to [Magisk](https://github.com/topjohnwu/Magisk), [KernelSU](https://github.com/tiann/KernelSU), and [susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu).
 
 ## License
 
-BRENE is licensed under [AGPL 3.0](./LICENSE). You can read more about it on [Open Source Initiative](https://opensource.org/licenses/AGPL-3.0).
+Nano is licensed under the [GNU Affero General Public License v3.0](./LICENSE).
