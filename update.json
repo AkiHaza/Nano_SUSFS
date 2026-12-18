@@ -1,6 +1,6 @@
 {
-	"version": "v0.0.78",
-	"versionCode": 78,
-	"zipUrl": "https://github.com/AkiHaza/Nano_SUSFS/releases/latest/download/Nano-v0.0.78.zip",
+	"version": "v1.0.0",
+	"versionCode": 10000,
+	"zipUrl": "https://github.com/AkiHaza/Nano_SUSFS/releases/latest/download/Nano-v1.0.0.zip",
 	"changelog": "https://raw.githubusercontent.com/AkiHaza/Nano_SUSFS/refs/heads/main/CHANGELOG.md"
 }
