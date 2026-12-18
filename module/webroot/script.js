@@ -226,54 +226,34 @@ exec(`cat /proc/1/mountinfo | grep -E "^2[0-9]{9,} .*$|KSU" | awk '{print $5}'`)
 	}
 })
 
-// Load logs
-exec(`cat ${PERSISTENT_DIR}/log.txt`).then((result) => {
-	const container = document.getElementById('logs')
-
-	if (result.errno !== 0) {
-		container.textContent += 'Failed to load'
-		return
-	}
-	container.textContent += result.stdout
-	container.textContent += '\n'
-
-	exec(`cat ${PERSISTENT_DIR}/logs.txt`).then((result) => {
-		if (result.errno !== 0) {
-			container.textContent += 'Failed to load'
-			return
-		}
-		container.textContent += result.stdout
-	})
+// Keep boot messages first even when the second file loads faster.
+Promise.all([exec(`cat ${PERSISTENT_DIR}/log.txt`), exec(`cat ${PERSISTENT_DIR}/logs.txt`)]).then((logs) => {
+	document.getElementById('logs').textContent = logs.map((log) => (log.errno === 0 ? log.stdout : 'Failed to load')).join('\n')
 })
 
-// Load nano version
+// Load Nano version
 exec(`grep "^version=" ${MODDIR}/module.prop | cut -d'=' -f2`).then((result) => {
 	const element = document.getElementById('nano-version')
 	element.innerText = result.errno === 0 ? result.stdout : 'unknown'
 })
 
-// Load susfs version
+// Load SUSFS version
 exec('susfs show version').then((result) => {
 	const element = document.getElementById('susfs-version')
 	element.innerText = result.errno === 0 ? `${result.stdout}` : 'unknown'
 })
 
-// Helper function to update config
 function updateConfig(config, value) {
 	exec(`sed -i "s/^${config}=.*/${config}=${value}/" ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		if (result.errno !== 0) toast('Failed to update config')
 	})
 }
 
-// TEMP
-// Helper function to update config
-function updateConfig2(config, value) {
-	exec(`sed -i "s/^${config}=.*/${config}='${value}'/" ${PERSISTENT_DIR}/config.sh`).then((result) => {
-		if (result.errno !== 0) toast('Failed to update config')
-	})
+function updateStringConfig(config, value) {
+	updateConfig(config, `'${value}'`)
 }
 
-// Helper function to set config immedialtely that no need to reboot
+// Apply settings that do not require a reboot.
 function setFeature(cmd) {
 	exec(cmd).then((result) => {
 		toast(result.errno === 0 ? 'Reboot not required' : result.stderr)
@@ -362,14 +342,13 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 	})
 })
 
-// Custom Uname buttons
-;(async () => {
+function bindUnameButtons() {
 	const unameRelease = document.getElementById('custom_uname_release')
 	const unameVersion = document.getElementById('custom_uname_version')
 
 	const updateUname = (release, version) => {
-		updateConfig2('config_custom_uname_kernel_release', release)
-		updateConfig2('config_custom_uname_kernel_version', version)
+		updateStringConfig('config_custom_uname_kernel_release', release)
+		updateStringConfig('config_custom_uname_kernel_version', version)
 		setFeature(`susfs set_uname "${release}" "${version}"`)
 	}
 
@@ -386,15 +365,14 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		unameRelease.value = 'default'
 		unameVersion.value = 'default'
 	}
-})()
+}
 
-// Verified Boot Hash
-;(async () => {
+function bindBootHashButton() {
 	const button = document.getElementById('vbh_button')
 	const textField = document.getElementById('vbh_text_field')
 
 	button.addEventListener('click', () => {
-		updateConfig2('config_spoof_verified_boot_hash', textField.value)
+		updateStringConfig('config_spoof_verified_boot_hash', textField.value)
 
 		exec(`resetprop -n ro.boot.vbmeta.digest ${textField.value}`).then((result) => {
 			if (result.errno === 0) {
@@ -404,18 +382,9 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 			}
 		})
 	})
+}
 
-	// textField.addEventListener('focus', () => {
-	// 	setTimeout(() => {
-	// 		window.scrollTo({
-	// 			top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight),
-	// 		})
-	// 	}, 500)
-	// })
-})()
-
-//
-;(async () => {
+function bindRuleEditor() {
 	const mapField = document.getElementById('custom_sus_map_text_field')
 	const pathField = document.getElementById('custom_sus_path_text_field')
 	const loopField = document.getElementById('custom_sus_path_loop_text_field')
@@ -451,18 +420,6 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 			behavior: 'smooth',
 		})
 	})
-
-	// let scrollTimeout
-	// scrollContainer.addEventListener('scroll', () => {
-	// 	clearTimeout(scrollTimeout)
-	// 	scrollTimeout = setTimeout(() => {
-	// 		const width = scrollContainer.getBoundingClientRect().width
-	// 		const index = Math.round(scrollContainer.scrollLeft / width)
-	// 		if (tabs.activeTabIndex !== index) {
-	// 			tabs.activeTabIndex = index
-	// 		}
-	// 	}, 50)
-	// })
 
 	applyButton.onclick = () => {
 		const index = tabs.activeTabIndex
@@ -520,76 +477,27 @@ UNIQUE_EOF
 			}
 		}
 	}
-})()
+}
 
-// Remove suspicious directories in /sdcard/Android/[data | media | obb]
-;(async () => {
-	const textField = document.getElementById('remove_sus_dir_sdcard_android_data_media_obb_text_field')
-	const applyButton = document.getElementById('remove_sus_dir_sdcard_android_data_media_obb_apply_button')
-	const file = `${PERSISTENT_DIR}/remove_sus_dir_sdcard_android_data_media_obb.txt`
+function bindTextFileEditor(id, filename = `${id}.txt`) {
+	const field = document.getElementById(`${id}_text_field`)
+	const button = document.getElementById(`${id}_apply_button`)
+	const file = `${PERSISTENT_DIR}/${filename}`
 
 	exec(`cat ${file}`).then((result) => {
-		textField.value = result.errno === 0 ? result.stdout : ''
+		field.value = result.errno === 0 ? result.stdout : ''
 	})
 
-	applyButton.onclick = () => {
-		const content = textField.value
-		exec(`
-cat <<'UNIQUE_EOF' > ${file}
-${content}
-UNIQUE_EOF
-		`).then((result) => {
+	button.onclick = () => {
+		const content = field.value.replaceAll("'", "'\\''")
+		exec(`printf '%s\\n' '${content}' > ${file}`).then((result) => {
 			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
 		})
 	}
-})()
-
-// Hide non-standard /sdcard paths exceptions
-;(async () => {
-	const exceptionsField = document.getElementById('hide_non_standard_sdcard_paths_exceptions_text_field')
-	const applyButton = document.getElementById('hide_non_standard_sdcard_paths_exceptions_apply_button')
-	const file = `${PERSISTENT_DIR}/hide_non_standard_sdcard_paths_exceptions.txt`
-
-	exec(`cat ${file}`).then((result) => {
-		exceptionsField.value = result.errno === 0 ? result.stdout : ''
-	})
-
-	applyButton.onclick = () => {
-		const content = exceptionsField.value
-		exec(`
-cat <<'UNIQUE_EOF' > ${file}
-${content}
-UNIQUE_EOF
-		`).then((result) => {
-			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
-		})
-	}
-})()
-
-// Hide /data/local/tmp paths exceptions
-;(async () => {
-	const exceptionsField = document.getElementById('data_local_tmp_exceptions_text_field')
-	const applyButton = document.getElementById('data_local_tmp_exceptions_apply_button')
-	const file = `${PERSISTENT_DIR}/hide_data_local_tmp_exceptions.txt`
-
-	exec(`cat ${file}`).then((result) => {
-		exceptionsField.value = result.errno === 0 ? result.stdout : ''
-	})
-
-	applyButton.onclick = () => {
-		const content = exceptionsField.value
-		exec(`
-cat <<'UNIQUE_EOF' > ${file}
-${content}
-UNIQUE_EOF
-		`).then((result) => {
-			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
-		})
-	}
-})()
+}
 
 // Manual Kernel Umount
-;(async () => {
+function bindMountEditor() {
 	const mountField = document.getElementById('custom_kernel_umount_text_field')
 	const applyButton = document.getElementById('kernel_umount_apply_button')
 
@@ -618,10 +526,9 @@ UNIQUE_EOF
 			}
 		}
 	}
-})()
+}
 
-// tabs.js — tab switching
-;(async () => {
+function bindTabs() {
 	var btns = document.querySelectorAll('.tab-btn')
 	var panels = document.querySelectorAll('.tab-panel')
 
@@ -647,10 +554,9 @@ UNIQUE_EOF
 		var saved = sessionStorage.getItem('nano_tab')
 		if (saved) activate(saved)
 	} catch (e) {}
-})()
+}
 
-// Swipe
-;(async () => {
+function bindSwipeGestures() {
 	const tabBar = document.getElementById('tab-bar')
 	const bodyContent = document
 	const buttons = Array.from(tabBar.querySelectorAll('button.tab-btn'))
@@ -720,4 +626,14 @@ UNIQUE_EOF
 			currentIndex = buttons.indexOf(btn)
 		}
 	})
-})()
+}
+
+bindUnameButtons()
+bindBootHashButton()
+bindRuleEditor()
+bindTextFileEditor('remove_sus_dir_sdcard_android_data_media_obb')
+bindTextFileEditor('hide_non_standard_sdcard_paths_exceptions')
+bindTextFileEditor('data_local_tmp_exceptions', 'hide_data_local_tmp_exceptions.txt')
+bindMountEditor()
+bindTabs()
+bindSwipeGestures()
