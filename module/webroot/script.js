@@ -35,14 +35,6 @@ const configs = [
 		action: (enabled) => setFeature(`settings put global adb_wifi_enabled ${enabled ? 1 : 0}`),
 	},
 	{
-		id: 'saturation',
-		action: (enabled) => setFeature(`service call SurfaceFlinger 1022 f ${enabled ? 2.0 : 1.0}`),
-	},
-	{
-		id: 'show_refresh_rate',
-		action: (enabled) => setFeature(`service call SurfaceFlinger 1034 i32 ${enabled ? 1 : 0}`),
-	},
-	{
 		id: 'hide_oem_unlocking_toggle',
 		action: (enabled) => setFeature(`resetprop -n ro.oem_unlock_supported ${enabled ? 0 : 1}`),
 	},

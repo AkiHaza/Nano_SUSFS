@@ -36,16 +36,6 @@ fi
 
 ${KSU_BIN} feature save
 
-# Max Saturation
-if [[ "${config_saturation}" == "1" ]]; then
-	service call SurfaceFlinger 1022 f 2.0
-fi
-
-# Show Refresh Rate
-if [[ "${config_show_refresh_rate}" == "1" ]]; then
-	service call SurfaceFlinger 1034 i32 1
-fi
-
 # Set logcat buffer to 64KiB
 if [[ "${config_shrink_buffer_size}" == "1" ]]; then
 	logcat -G 64K
