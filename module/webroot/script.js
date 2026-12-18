@@ -171,35 +171,6 @@ exec('[[ -e /storage/emulated/0/..5.u.S ]] && echo "Abnormal" || echo "Normal"')
 	container.innerText = result.stdout
 })
 
-// Recommended Modules
-exec('ksud module list').then((result) => {
-	if (result.errno !== 0) return
-
-	const container = document.querySelector('#recommended-modules')
-	const modules = JSON.parse(result.stdout)
-	const moduleIds = modules.map((mod) => mod.id)
-	const cardRows = container.querySelectorAll('.card-row')
-
-	cardRows.forEach((row) => {
-		const moduleKey = row.getAttribute('data-module')
-		const statusSpan = row.querySelector('.status-text')
-
-		if (moduleIds.includes(moduleKey)) {
-			statusSpan.innerText = 'Status: Installed'
-			statusSpan.style.color = '#4CAF50'
-		}
-	})
-
-	exec('[[ -e /data/adb/modules/TA_utl ]]').then((result) => {
-		if (result.errno !== 0) return
-
-		const card = document.querySelector('[data-module="tricky_addon"]')
-		const statusSpan = card.querySelector('.status-text')
-		statusSpan.innerText = 'Status: Installed'
-		statusSpan.style.color = '#4CAF50'
-	})
-})
-
 // Incompatible Modules
 exec('ksud module list').then((result) => {
 	if (result.errno !== 0) return
@@ -403,25 +374,6 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		}
 	})
 })
-
-// KSU Module Control
-;(async () => {
-	const enableButton = document.getElementById('enable_ksu_modules')
-	const disableButton = document.getElementById('disable_ksu_modules')
-
-	const toggleAllModules = (enable) => {
-		exec(`
-			for i in /data/adb/modules/*; do
-				${enable ? 'rm -f' : 'touch'} "$i/disable"
-			done
-		`).then((result) => {
-			toast(result.errno === 0 ? 'Success' : result.stderr)
-		})
-	}
-
-	enableButton.addEventListener('click', () => toggleAllModules(true))
-	disableButton.addEventListener('click', () => toggleAllModules(false))
-})()
 
 // Custom Uname buttons
 ;(async () => {
