@@ -1,13 +1,7 @@
 #!/bin/bash
 # shellcheck disable=SC2154
-KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules
-SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/nano
-DEST_BIN_DIR=/data/adb/ksu/bin
-
-# Load utils
-[[ -e "${MODPATH}/utils.sh" ]] && source "${MODPATH}/utils.sh"
+source "${MODPATH}/utils.sh" || abort '[❌] Failed to load utils.sh'
 
 echo ""
 echo "███╗   ██╗ █████╗ ███╗   ██╗ ██████╗"
@@ -27,48 +21,34 @@ if [[ "${ARCH}" != "arm64" ]]; then
 	abort '[❌] Only arm64 is supported!'
 fi
 
-# if [[ "${KSU_KERNEL_VER_CODE}" -ge 32336 ]]; then
-# 	echo "[✅] Detected KernelSU kernel version: ${KSU_KERNEL_VER_CODE}"
-# else
-# 	abort "[❌] Unsupported KernelSU kernel version: ${KSU_KERNEL_VER_CODE}!"
-# fi
-
 if [[ ! -d "${DEST_BIN_DIR}" ]]; then
-	abort "[❌] '${DEST_BIN_DIR}' not existed, installation aborted!"
+	abort "[❌] '${DEST_BIN_DIR}' does not exist. Installation aborted."
 fi
 
 cp -f "${MODPATH}/tools/susfs" "${DEST_BIN_DIR}"
-chmod +x "${MODPATH}/inotify.sh"
-chmod +x "${MODPATH}/post-boot.sh"
-chmod +x "${MODPATH}/remove_sus_dir.sh"
-chmod +x "${MODPATH}/remove_ksu_directory.sh"
-chmod 755 "${DEST_BIN_DIR}/susfs"
-ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/sus"       # For development
-ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
+chmod +x "${MODPATH}/inotify.sh" "${MODPATH}/post-boot.sh" "${MODPATH}/remove_sus_dir.sh" "${MODPATH}/remove_ksu_directory.sh"
+chmod 755 "${SUSFS_BIN}"
+ln -sf "${SUSFS_BIN}" "${DEST_BIN_DIR}/sus"       # For development
+ln -sf "${SUSFS_BIN}" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
 
 susfs_version=$(${SUSFS_BIN} show version)
-if [[ "${susfs_version}" == "v2.5.0" || "${susfs_version}" == "v2.4.0" || "${susfs_version}" == "v2.3.0" || "${susfs_version}" == "v2.2.0" ]]; then
-	echo "[✅] Detected SUSFS version: ${susfs_version}"
-else
-	abort "[❌] Not supported SUSFS version ${susfs_version}!"
-fi
+case "${susfs_version}" in
+v2.2.0 | v2.3.0 | v2.4.0 | v2.5.0) echo "[✅] Detected SUSFS version: ${susfs_version}" ;;
+*) abort "[❌] Unsupported SUSFS version: ${susfs_version}" ;;
+esac
 
 # Disable other SUSFS modules
-[[ -e "${KSU_MODULES_DIR}/susfs4ksu" ]] && {
-	touch "${KSU_MODULES_DIR}/susfs4ksu/disable" && echo '[✅] Disabling other SUSFS module'
-}
-[[ -e "${KSU_MODULES_DIR}/susfs_manager" ]] && {
-	touch "${KSU_MODULES_DIR}/susfs_manager/disable" && echo '[✅] Disabling other SUSFS module'
-}
-[[ -e "${KSU_MODULES_DIR}/ReSuSFS" ]] && {
-	touch "${KSU_MODULES_DIR}/ReSuSFS/disable" && echo '[✅] Disabling other SUSFS module'
-}
+for module_id in susfs4ksu susfs_manager ReSuSFS; do
+	module_dir="${KSU_MODULES_DIR}/${module_id}"
+	[[ -d "${module_dir}" ]] || continue
+	touch "${module_dir}/disable" && echo "[✅] Disabling ${module_id}"
+done
 
-echo "[✅] Preparing nano persistent directory (${PERSISTENT_DIR})"
+echo "[✅] Preparing Nano persistent directory (${PERSISTENT_DIR})"
 mkdir -p "${PERSISTENT_DIR}"
 
 # Backup SUSFS binary
-cp -pf "${DEST_BIN_DIR}/susfs" "${PERSISTENT_DIR}"
+cp -pf "${SUSFS_BIN}" "${PERSISTENT_DIR}"
 
 files="
 custom_sus_map.txt
@@ -91,17 +71,12 @@ if [[ ! -f "${PERSISTENT_DIR}/config.sh" ]]; then
 	cp "${MODPATH}/config.sh" "${PERSISTENT_DIR}" && echo '[✅] Added config.sh'
 else
 	while IFS='=' read -r key value || [[ -n "${key}" ]]; do
-
 		# Skip empty lines or comments
 		[[ -z "${key// /}" || "${key// /}" == "#"* ]] && continue
 
-		if grep -q "^${key}=" "${PERSISTENT_DIR}/config.sh"; then
-			:
-		else
-			echo "${key}=${value}" >> "${PERSISTENT_DIR}/config.sh"
-			echo "[➕] Added missing key=value: ${key}=${value}"
-		fi
-
+		grep -q "^${key}=" "${PERSISTENT_DIR}/config.sh" && continue
+		echo "${key}=${value}" >> "${PERSISTENT_DIR}/config.sh"
+		echo "[➕] Added missing key=value: ${key}=${value}"
 	done < "${MODPATH}/config.sh"
 fi
 

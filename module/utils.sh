@@ -1,12 +1,10 @@
 #!/bin/bash
 # shellcheck disable=SC2154
-PATH=/data/adb/ksu/bin:$PATH
-MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud
-KSU_MODULES_DIR=/data/adb/modules
-SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/nano
 DEST_BIN_DIR=/data/adb/ksu/bin
+SUSFS_BIN="${DEST_BIN_DIR}/susfs"
+PERSISTENT_DIR=/data/adb/nano
+PATH="${DEST_BIN_DIR}:$PATH"
 
 ## nano_clone_perm <file/or/dir/perm/to/be/changed> <file/or/dir/to/clone/from>
 nano_clone_perm() {
@@ -158,14 +156,12 @@ update_module_description() {
 	SUSFS_VERSION=$(${SUSFS_BIN} show version)
 	DESCRIPTION="A KernelSU module for configuring SUSFS through a WebUI."
 	SUSFS_KERNEL_FEATURES_ENABLED=$(${SUSFS_BIN} show enabled_features | wc -l)
-	KERNEL_VERSION=$(cat /proc/version | awk '{print $3}' | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
+	KERNEL_VERSION=$(awk '{print $3}' /proc/version | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
 
-	if [[ "${SUSFS_VERSION}" == "v2"* ]]; then
-		${KSU_BIN} module config set override.description "[Status: ${STATUS} | Kernel Version: ${KERNEL_VERSION} | SUSFS: ${SUSFS_VERSION} (${SUSFS_VARIANT}) | SUSFS Kernel Features: ${SUSFS_KERNEL_FEATURES_ENABLED}/${SUSFS_KERNEL_FEATURES} enabled] ${DESCRIPTION}"
-	else
+	if [[ "${SUSFS_VERSION}" != "v2"* ]]; then
 		STATUS="Not Working ❌"
-		${KSU_BIN} module config set override.description "[Status: ${STATUS} | Kernel Version: ${KERNEL_VERSION} | SUSFS: ${SUSFS_VERSION} (${SUSFS_VARIANT}) | SUSFS Kernel Features: ${SUSFS_KERNEL_FEATURES_ENABLED}/${SUSFS_KERNEL_FEATURES} enabled] ${DESCRIPTION}"
 	fi
+	${KSU_BIN} module config set override.description "[Status: ${STATUS} | Kernel Version: ${KERNEL_VERSION} | SUSFS: ${SUSFS_VERSION} (${SUSFS_VARIANT}) | SUSFS Kernel Features: ${SUSFS_KERNEL_FEATURES_ENABLED}/${SUSFS_KERNEL_FEATURES} enabled] ${DESCRIPTION}"
 }
 
 nano_sus_path() {

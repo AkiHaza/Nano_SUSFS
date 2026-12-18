@@ -1,17 +1,8 @@
 #!/bin/bash
 # shellcheck disable=SC2154
 MODDIR=${0%/*}
-KSU_BIN=/data/adb/ksud
-KSU_MODULES_DIR=/data/adb/modules
-SUSFS_BIN=/data/adb/ksu/bin/susfs
-PERSISTENT_DIR=/data/adb/nano
-DEST_BIN_DIR=/data/adb/ksu/bin
-CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising|lunaris|halcyon|havoc|alphadroid|bliss|calyx|derpfest|graphene|lmodroid|lumine|matrixx|clover|yaap|aospa"
+source "${MODDIR}/utils.sh" || exit 1
 SUSFS_VARIANT=$(${SUSFS_BIN} show variant)
-
-# Load utils
-[[ -e "${MODDIR}/utils.sh" ]] && source "${MODDIR}/utils.sh"
-# Load config
 [[ -e "${PERSISTENT_DIR}/config.sh" ]] && source "${PERSISTENT_DIR}/config.sh"
 
 # Restore SUSFS binary
