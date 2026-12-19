@@ -80,8 +80,6 @@ else
 	done < "${MODPATH}/config.sh"
 fi
 
-update_config_date
-
 # Reset fake_files folder
 [[ -d "${PERSISTENT_DIR}/fake_files" ]] && rm -rf "${PERSISTENT_DIR}/fake_files"
 mkdir -p "${PERSISTENT_DIR}/fake_files"

@@ -93,18 +93,9 @@ if [[ "${config_spoof_verified_boot_hash}" != '' ]]; then
 	resetprop_n "ro.boot.vbmeta.digest" "${config_spoof_verified_boot_hash}"
 fi
 
-## System Property Spoofing
 # Spoof System Properties
 if [[ "${config_spoof_system_properties}" == "1" ]]; then
 	spoof_system_properties
-fi
-# Spoof OS Security Patch Level Property
-if [[ "${config_spoof_os_security_patch_level_property}" == "1" ]]; then
-	spoof_os_security_patch_level_property
-fi
-# Spoof Vendor Security Patch Level Property
-if [[ "${config_spoof_vendor_security_patch_level_property}" == "1" ]]; then
-	spoof_vendor_security_patch_level_property
 fi
 
 if [[ "${config_nano_logs}" == "1" ]]; then

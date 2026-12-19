@@ -69,8 +69,6 @@ const configs = [
 	{ id: 'hide_all_apps_with_uid_10000_and_above' },
 	{ id: 'fix_data_local_tmp_inconsistencies' },
 	{ id: 'spoof_system_properties' },
-	{ id: 'spoof_os_security_patch_level_property' },
-	{ id: 'spoof_vendor_security_patch_level_property' },
 
 	{ id: 'paths_hiding__non_standard_sdcard' },
 	{ id: 'paths_hiding__non_standard_sdcard_android' },
