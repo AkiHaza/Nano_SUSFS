@@ -1,8 +1,6 @@
 import { exec, toast } from './assets/kernelsu.js'
 import './assets/mwc.js'
 
-document.querySelector('div.preload-hidden').classList.remove('preload-hidden')
-
 const MODDIR = '/data/adb/modules/nano'
 const PERSISTENT_DIR = '/data/adb/nano'
 const configs = [
@@ -179,7 +177,8 @@ exec(`cat /proc/1/mountinfo | grep -E "^2[0-9]{9,} .*$|KSU" | awk '{print $5}'`)
 
 // Keep boot messages first even when the second file loads faster.
 Promise.all([exec(`cat ${PERSISTENT_DIR}/log.txt`), exec(`cat ${PERSISTENT_DIR}/logs.txt`)]).then((logs) => {
-	document.getElementById('logs').textContent = logs.map((log) => (log.errno === 0 ? log.stdout : 'Failed to load')).join('\n')
+	const output = logs.map((log) => (log.errno === 0 ? log.stdout.trim() : 'Failed to load')).filter(Boolean)
+	document.getElementById('logs').textContent = output.join('\n') || 'No logs yet'
 })
 
 // Load Nano version
@@ -429,104 +428,57 @@ function bindTextFileEditor(id, filename = `${id}.txt`) {
 	}
 }
 
-function bindTabs() {
-	var btns = document.querySelectorAll('.tab-btn')
-	var panels = document.querySelectorAll('.tab-panel')
+function bindNavigation() {
+	const primary = [...document.querySelectorAll('.tab-btn')]
+	const buttons = [...document.querySelectorAll('[data-tab]')]
+	const panelOf = (button) => document.getElementById(button.getAttribute('aria-controls'))
 
-	function activate(id) {
-		btns.forEach(function (b) {
-			b.classList.toggle('active', b.dataset.tab === id)
-		})
-		panels.forEach(function (p) {
-			p.classList.toggle('active', p.dataset.panel === id)
-		})
+	function select(button) {
+		const isPrimary = button.classList.contains('tab-btn')
+		for (const item of button.parentElement.children) {
+			const selected = item === button
+			panelOf(item).hidden = !selected
+			if (isPrimary) item.setAttribute('aria-current', selected ? 'page' : 'false')
+			else item.setAttribute('aria-pressed', String(selected))
+		}
 	}
 
-	btns.forEach(function (btn) {
-		btn.addEventListener('click', function () {
-			activate(btn.dataset.tab)
-			try {
-				sessionStorage.setItem('nano_tab', btn.dataset.tab)
-			} catch (e) {}
-		})
-	})
+	function activate(button) {
+		select(button)
+		const page = panelOf(button).closest('.tab-panel')
+		const parent = primary.find((item) => panelOf(item) === page)
+		if (parent !== button) select(parent)
 
+		// Store the most specific page so previous single-level tabs still resolve.
+		const selected = page.querySelector('.sub-nav [aria-pressed="true"]') || button
+		try {
+			sessionStorage.setItem('nano_tab', selected.dataset.tab)
+		} catch {}
+		window.scrollTo(0, 0)
+	}
+
+	for (const button of buttons) button.addEventListener('click', () => activate(button))
 	try {
-		var saved = sessionStorage.getItem('nano_tab')
-		if (saved && [...btns].some((btn) => btn.dataset.tab === saved)) activate(saved)
-	} catch (e) {}
-}
+		const saved = sessionStorage.getItem('nano_tab')
+		const button = buttons.find((item) => item.dataset.tab === saved)
+		if (button) activate(button)
+	} catch {}
 
-function bindSwipeGestures() {
-	const tabBar = document.getElementById('tab-bar')
-	const bodyContent = document
-	const buttons = Array.from(tabBar.querySelectorAll('button.tab-btn'))
-	const SWIPE_THRESHOLD = 10
-	let currentIndex = buttons.findIndex((btn) => btn.classList.contains('active')) || 0
-	let touchStartX = 0
-	let touchStartY = 0
-
-	const updateUI = (index) => {
-		buttons[index].click()
-
-		buttons[index].scrollIntoView({
-			behavior: 'auto',
-			block: 'nearest',
-			inline: 'center',
-		})
-	}
-
-	const changeTab = (index) => {
-		if (index >= 0 && index < buttons.length) {
-			currentIndex = index
-			updateUI(index)
-		}
-	}
-
-	bodyContent.addEventListener(
-		'touchstart',
-		(e) => {
-			if (e.target.tagName === 'MD-PRIMARY-TAB') return
-
-			touchStartX = e.touches[0].clientX
-			touchStartY = e.touches[0].clientY
-		},
-		{ passive: true },
-	)
-
-	bodyContent.addEventListener(
-		'touchend',
-		(e) => {
-			if (e.target.tagName === 'MD-PRIMARY-TAB') return
-
-			if (e.target.closest('.tab-bar') === null) {
-				const touchEndX = e.changedTouches[0].clientX
-				const touchEndY = e.changedTouches[0].clientY
-
-				const diffX = touchStartX - touchEndX
-				const diffY = touchStartY - touchEndY
-
-				const isHorizontalSwipe = Math.abs(diffX) > SWIPE_THRESHOLD
-				const isDominantX = Math.abs(diffX) > Math.abs(diffY) * 3
-
-				if (isHorizontalSwipe && isDominantX) {
-					if (diffX > 0) {
-						changeTab(currentIndex + 1)
-					} else {
-						changeTab(currentIndex - 1)
-					}
-				}
-			}
-		},
-		{ passive: true },
-	)
-
-	tabBar.addEventListener('click', (e) => {
-		const btn = e.target.closest('.tab-btn')
-		if (btn) {
-			currentIndex = buttons.indexOf(btn)
-		}
-	})
+	// Keep horizontal gestures inside editors, switches and local tab strips.
+	let start
+	document.addEventListener('touchstart', (event) => {
+		const control = event.target.closest('button, a, md-switch, md-tabs, md-dialog, md-outlined-text-field, md-filled-text-field, .snap-container')
+		start = !control && event.touches.length === 1 ? event.touches[0] : null
+	}, { passive: true })
+	document.addEventListener('touchend', (event) => {
+		if (!start) return
+		const dx = event.changedTouches[0].clientX - start.clientX
+		const dy = event.changedTouches[0].clientY - start.clientY
+		start = null
+		if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return
+		const current = primary.findIndex((button) => !panelOf(button).hidden)
+		primary[current + (dx < 0 ? 1 : -1)]?.click()
+	}, { passive: true })
 }
 
 bindUnameButtons()
@@ -535,5 +487,5 @@ bindRuleEditor()
 bindTextFileEditor('remove_sus_dir_sdcard_android_data_media_obb')
 bindTextFileEditor('hide_non_standard_sdcard_paths_exceptions')
 bindTextFileEditor('data_local_tmp_exceptions', 'hide_data_local_tmp_exceptions.txt')
-bindTabs()
-bindSwipeGestures()
+bindNavigation()
+document.querySelector('main').classList.remove('preload-hidden')

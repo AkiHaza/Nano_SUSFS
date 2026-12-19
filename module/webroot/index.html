@@ -16,25 +16,67 @@
 				</svg>
 				Nano <span class="item-version" id="nano-version">…</span>
 			</a>
-			<a class="project" href="https://gitlab.com/simonpunk/susfs4ksu">SUSFS <span id="susfs-version">…</span> <svg width="15" height="15" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11" /></svg></a>
+			<a class="project" href="https://gitlab.com/simonpunk/susfs4ksu">
+				SUSFS <span id="susfs-version">…</span>
+				<svg width="15" height="15" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+					<path d="M6 18 18 6M7 6h11v11" />
+				</svg>
+			</a>
 		</header>
 
-		<nav class="tab-bar" id="tab-bar">
-			<button class="tab-btn active" data-tab="home">Home</button>
-			<button class="tab-btn" data-tab="android">Android</button>
-			<button class="tab-btn" data-tab="hiding">Hiding</button>
-			<button class="tab-btn" data-tab="spoofing">Spoofing</button>
-			<button class="tab-btn" data-tab="susfs">SUSFS</button>
-			<button class="tab-btn" data-tab="rom">ROM</button>
-			<button class="tab-btn" data-tab="advanced">Advanced</button>
-			<button class="tab-btn" data-tab="info">Info</button>
+		<nav class="tab-bar" id="tab-bar" aria-label="Main navigation">
+			<button class="tab-btn" data-tab="home" aria-controls="page-home" aria-current="page">
+				<span>
+					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+						<path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2H15v-7H9v7H5.5a2 2 0 0 1-2-2v-9Z" />
+					</svg>
+				</span>
+				Home
+			</button>
+			<button class="tab-btn" data-tab="susfs" aria-controls="page-susfs">
+				<span>
+					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+						<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />
+					</svg>
+				</span>
+				SUSFS
+			</button>
+			<button class="tab-btn" data-tab="hiding" aria-controls="page-hiding">
+				<span>
+					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+						<path d="M3 3l18 18M10 5.3A10 10 0 0 1 12 5c5 0 9 5 10 7a18 18 0 0 1-3 4M6 7a16 16 0 0 0-4 5c1 2 5 7 10 7a10 10 0 0 0 5-1.3M10 10a2.83 2.83 0 0 0 4 4" />
+					</svg>
+				</span>
+				Hiding
+			</button>
+			<button class="tab-btn" data-tab="system" aria-controls="page-system">
+				<span>
+					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+						<path d="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+					</svg>
+				</span>
+				System
+			</button>
+			<button class="tab-btn" data-tab="tools" aria-controls="page-tools">
+				<span>
+					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+						<path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 4l1-2h4l1 2 2 1 2.5-.2 2 3.4L20 10.5v3l1.5 2.3-2 3.4L17 19l-2 1-1 2h-4l-1-2-2-1-2.5.2-2-3.4L4 13.5v-3L2.5 8.2l2-3.4L7 5z" />
+					</svg>
+				</span>
+				Tools
+			</button>
 		</nav>
 
-		<div class="preload-hidden">
-			<section class="tab-panel active" data-panel="home" aria-label="Home">
+		<main class="preload-hidden">
+			<section class="tab-panel" id="page-home" data-panel="home" aria-label="Home">
 				<div class="device-card" id="device-model">
 					<div class="device-copy">
-						<span class="device-label"><svg width="17" height="17" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5ZM11 18.5h2" /></svg> Device</span>
+						<span class="device-label">
+							<svg width="17" height="17" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+								<path d="M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5ZM11 18.5h2" />
+							</svg>
+							Device
+						</span>
 						<h1 class="card-row__sub">…</h1>
 						<span id="device-code"></span>
 					</div>
@@ -68,21 +110,27 @@
 				<h2 class="section-label">System</h2>
 				<div class="card-group overview">
 					<div class="card-row" id="android-version">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM7.5 8.2 5.6 5m10.9 3.2L18.4 5M8 12.4v.3m8-.3v.3" /></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+							<path d="M3 16a9 9 0 0 1 18 0H3ZM7.5 8.2 5.6 5m10.9 3.2L18.4 5M8 12.4v.3m8-.3v.3" />
+						</svg>
 						<div class="card-row__body">
 							<span class="card-row__title">Android version</span>
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
 					<div class="card-row" id="custom-rom">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 4h14l2 11v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3L5 4ZM3.3 14h17.4M7 17h.1m3 0h.1" /></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+							<path d="M5 4h14l2 11v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3L5 4ZM3.3 14h17.4M7 17h.1m3 0h.1" />
+						</svg>
 						<div class="card-row__body">
 							<span class="card-row__title">Custom ROM</span>
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
 					<div class="card-row stacked" id="kernel-version">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" /></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+							<path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
+						</svg>
 						<div class="card-row__body">
 							<span class="card-row__title">Kernel version</span>
 							<span class="card-row__sub">…</span>
@@ -93,14 +141,18 @@
 				<h2 class="section-label">SUSFS</h2>
 				<div class="card-group overview">
 					<div class="card-row" id="susfs-variant">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" /></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+							<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />
+						</svg>
 						<div class="card-row__body">
 							<span class="card-row__title">Variant</span>
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
 					<div class="card-row" id="sus-status">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2.5 4 6v5c0 5 3 8.4 8 10.5 5-2.1 8-5.5 8-10.5V6l-8-3.5ZM8.8 12l2.2 2.2 4.5-4.5" /></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+							<path d="M12 2.5 4 6v5c0 5 3 8.4 8 10.5 5-2.1 8-5.5 8-10.5V6l-8-3.5ZM8.8 12l2.2 2.2 4.5-4.5" />
+						</svg>
 						<div class="card-row__body">
 							<span class="card-row__title">Path status <code>..5.u.S</code></span>
 							<span class="card-row__sub">…</span>
@@ -108,7 +160,9 @@
 					</div>
 					<details class="feature-list">
 						<summary class="card-row">
-							<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" /></svg>
+							<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+								<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" />
+							</svg>
 							<span class="card-row__title">Enabled kernel features</span>
 							<span id="feature-count">…</span>
 						</summary>
@@ -117,292 +171,31 @@
 				</div>
 			</section>
 
-			<section class="tab-panel" data-panel="android">
+			<section class="tab-panel" data-panel="susfs" id="page-susfs" aria-label="SUSFS" hidden>
+				<h2 class="section-label">Built-in features</h2>
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Developer options</span>
-							<span class="card-row__sub">Options for developers</span>
+							<span class="card-row__title" id="hide_sus_mnts_for_non_su_procs-label">Hide suspicious mounts</span>
+							<span class="card-row__sub">For non-SU processes.</span>
 						</div>
-						<md-switch icons id="developer_options"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_sus_mnts_for_non_su_procs" aria-labelledby="hide_sus_mnts_for_non_su_procs-label"></md-switch>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">USB debugging</span>
-							<span class="card-row__sub">Debug mode when USB is connected</span>
+							<span class="card-row__title" id="enable_avc_log_spoofing-label">AVC log spoofing</span>
+							<span class="card-row__sub">Modified logs can make SELinux permission issues harder to diagnose.</span>
 						</div>
-						<md-switch icons id="usb_debugging"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Wireless debugging</span>
-							<span class="card-row__sub">Debug mode when Wi-Fi is connected</span>
-						</div>
-						<md-switch icons id="wireless_debugging"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="enable_avc_log_spoofing" aria-labelledby="enable_avc_log_spoofing-label"></md-switch>
 					</div>
 				</div>
 
-				<p class="section-label">Advanced</p>
+				<h2 class="section-label">Custom rules</h2>
 				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Set logcat buffer to 64KiB</span>
-							<span class="card-row__sub">Reduce CPU overhead and battery drain by shrinking buffer size</span>
-						</div>
-						<md-switch icons id="shrink_buffer_size"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Disable child process restrictions</span>
-							<span class="card-row__sub">Disable restrictions on the system resource usage of the app child processes</span>
-						</div>
-						<md-switch icons id="disable_child_process_restrictions"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="hiding">
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide KernelSU directories</span>
-							<span class="card-row__sub">E.g., /storage/emulated/0/Android/[data | obb | media]/me.weishu.kernelsu</span>
-						</div>
-						<md-switch icons id="hide_ksu_directories"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide custom recovery</span>
-							<span class="card-row__sub">TWRP, OrangeFox</span>
-						</div>
-						<md-switch icons id="hide_custom_recovery"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide third party apps</span>
-							<span class="card-row__sub">Hide them using PRIORITY_UID_FILTER feature, HMA-OSS is needed for userspace side</span>
-						</div>
-						<md-switch icons id="hide_third_party_apps"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide all apps with uid >= 10000</span>
-							<span class="card-row__sub">Hide them using PRIORITY_UID_FILTER feature, HMA-OSS is needed for userspace side</span>
-						</div>
-						<md-switch icons id="hide_all_apps_with_uid_10000_and_above"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide OEM unlocking toggle</span>
-						</div>
-						<md-switch icons id="hide_oem_unlocking_toggle"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide Vector Injection (Xposed Framework)</span>
-						</div>
-						<md-switch icons id="hide_vector_injection"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Advanced</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide suspicious PTYs</span>
-						</div>
-						<md-switch icons id="hide_suspicious_pty"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide /data/local/tmp paths</span>
-							<span class="card-row__sub">Enter one item per line (shell wildcard pattern is compatible).</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">BreZygisk-*</span>
-						</div>
-						<md-switch icons id="paths_hiding__data_local_tmp"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-					<div class="card-group sus-card">
-						<div class="snap-item">
-							<md-filled-text-field id="data_local_tmp_exceptions_text_field" class="content" type="textarea" rows="6" label="EXCEPTIONS"></md-filled-text-field>
-						</div>
-						<div class="sus-footer">
-							<md-filled-button id="data_local_tmp_exceptions_apply_button">APPLY</md-filled-button>
-						</div>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide non-standard /sdcard paths</span>
-							<span class="card-row__sub">Standard paths:</span>
-							<span class="card-row__sub"> Alarms, Android, Audiobooks, DCIM, Documents, Download, Movies, Music, Notifications, Pictures, Podcasts, Recordings, Ringtones </span>
-							<span class="card-row__sub">Enter one item per line (shell wildcard pattern is compatible).</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">BreZygisk-*</span>
-						</div>
-						<md-switch icons id="paths_hiding__non_standard_sdcard"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-					<div class="card-group sus-card">
-						<div class="snap-item">
-							<md-filled-text-field id="hide_non_standard_sdcard_paths_exceptions_text_field" class="content" type="textarea" rows="6" label="EXCEPTIONS"></md-filled-text-field>
-						</div>
-						<div class="sus-footer">
-							<md-filled-button id="hide_non_standard_sdcard_paths_exceptions_apply_button">APPLY</md-filled-button>
-						</div>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide non-standard /sdcard/Android paths</span>
-							<span class="card-row__sub"> Standard paths: </span>
-							<span class="card-row__sub">data, media, obb</span>
-						</div>
-						<md-switch icons id="paths_hiding__non_standard_sdcard_android"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="spoofing">
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof uname</span>
-							<span class="card-row__sub">Spoof uname for all processes</span>
-							<span class="card-row__sub">Only 'release' and 'version' are spoofed as others are no longer needed</span>
-						</div>
-						<md-switch icons id="spoof_uname"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof /proc/cmdline or /proc/bootconfig</span>
-							<span class="card-row__sub">Spoof the output of /proc/cmdline (non-gki) or /proc/bootconfig (gki) from a text file</span>
-							<span class="card-row__sub">No root process detects it for now, and this spoofing won't help much actually</span>
-						</div>
-						<md-switch icons id="spoof_cmdline_or_bootconfig"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Property spoofing</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof system properties</span>
-							<span class="card-row__sub">Spoof some system properties</span>
-						</div>
-						<md-switch icons id="spoof_system_properties"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Spoof verified boot hash property</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="field-stack">
-							<md-outlined-text-field
-								id="vbh_text_field"
-								type="textarea"
-								label="Verified boot hash value"
-								rows="6"
-								placeholder="e.g. df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a (64 digits)"
-							></md-outlined-text-field>
-							<div class="btn-row">
-								<md-filled-button id="vbh_button">APPLY</md-filled-button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="susfs">
-				<p class="section-label">Built-in features</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide suspicious mounts for non-su processes</span>
-							<span class="card-row__sub"
-								>Prevent zygote from caching the sus mounts in memory, and to keep them hidden from /proc/self/[mounts|mountinfo|mountstat] for non-su processes</span
-							>
-						</div>
-						<md-switch icons id="hide_sus_mnts_for_non_su_procs"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">AVC log spoofing</span>
-							<span class="card-row__sub">Spoof the sus tcontext 'su' with 'u:r:priv_app:s0:c512,c768' shown in avc log in kernel</span>
-							<span class="card-row__sub"
-								>Enabling this may sometimes make developers hard to identify the cause when they are debugging with some permission or selinux issues, so users are advised to
-								disable this when doing so</span
-							>
-						</div>
-						<md-switch icons id="enable_avc_log_spoofing"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">SUSFS logs</span>
-							<span class="card-row__sub">Enable or disable SUSFS logs in kernel</span>
-						</div>
-						<md-switch icons id="enable_log"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Manual mode</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof uname</span>
-							<span class="card-row__sub">Spoof uname for all processes, set string to 'default' to imply the function to use original string</span>
-						</div>
-						<md-switch icons id="custom_spoof_uname"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-					<div class="card-row">
-						<div class="field-stack">
-							<md-outlined-text-field label="Kernel release" placeholder="e.g. 6.1.145-android14" id="custom_uname_release"></md-outlined-text-field>
-							<md-outlined-text-field label="Kernel version" placeholder="e.g. #1 SMP PREEMPT Wed Jun 9 03:20:30 UTC 2025" id="custom_uname_version"></md-outlined-text-field>
-							<div class="btn-row">
-								<md-outlined-button id="button_custom_uname_reset">RESET</md-outlined-button>
-								<md-filled-button id="button_custom_uname_apply">APPLY</md-filled-button>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<p class="section-label"></p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
+					<details>
+						<summary class="card-row"><span class="card-row__title">Rule reference</span></summary>
+						<div class="card-row__body reference">
 							<span class="card-row__title">Important Notes:</span>
 							<span class="card-row__sub">Only effective for umounted process with uid ≥ 10.000</span>
 
@@ -471,8 +264,8 @@
 							<span class="card-row__tag--code">com.brave.browser</span>
 							<!-- SUS_PATH_UID_FILTER -->
 						</div>
-						<md-ripple></md-ripple>
-					</div>
+					</details>
+
 					<div class="card-group sus-card">
 						<md-tabs id="sus_tabs">
 							<md-primary-tab id="tab_sus_map" aria-controls="panel_sus_map">MAP</md-primary-tab>
@@ -511,167 +304,386 @@
 				</div>
 			</section>
 
-			<section class="tab-panel" data-panel="rom">
-				<p class="section-label">Custom ROM</p>
+			<section class="tab-panel" data-panel="hiding" id="page-hiding" aria-label="Hiding" hidden>
+				<h2 class="section-label">Apps</h2>
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide Custom ROM paths</span>
-							<span class="card-row__sub card-row__tag--danger">If your app does not work:</span>
-							<span class="card-row__sub card-row__tag--danger">- Disable umount (App Profile) (SUSFS 2.4.0 and older)</span>
-							<span class="card-row__sub card-row__tag--danger">- Use sus_path_uid_filter feature (SUSFS 2.4.0+)</span>
+							<span class="card-row__title" id="hide_third_party_apps-label">Hide third-party apps</span>
+							<span class="card-row__sub">Requires HMA-OSS.</span>
 						</div>
-						<md-switch icons id="hide_custom_rom_paths"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_third_party_apps" aria-labelledby="hide_third_party_apps-label"></md-switch>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide Custom ROM paths (Extended)</span>
+							<span class="card-row__title" id="hide_all_apps_with_uid_10000_and_above-label">Hide apps with UID ≥ 10000</span>
+							<span class="card-row__sub">Requires HMA-OSS.</span>
 						</div>
-						<md-switch icons id="hide_custom_rom_paths_2"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_all_apps_with_uid_10000_and_above" aria-labelledby="hide_all_apps_with_uid_10000_and_above-label"></md-switch>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide LineageOS strings</span>
+							<span class="card-row__title" id="hide_vector_injection-label">Hide Vector Injection</span>
+							<span class="card-row__sub">Xposed Framework</span>
 						</div>
-						<md-switch icons id="hide_lineage_strings"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide /system/addon.d</span>
-						</div>
-						<md-switch icons id="hide_addon_d"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof /system/etc/hosts</span>
-							<span class="card-row__sub">Some custom ROMs use a custom hosts file</span>
-						</div>
-						<md-switch icons id="spoof_hosts"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Spoof /system/lib64/libstagefright.so</span>
-							<span class="card-row__sub">Some custom ROMs use a custom libstagefright.so file</span>
-						</div>
-						<md-switch icons id="spoof_libstagefright"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_vector_injection" aria-labelledby="hide_vector_injection-label"></md-switch>
 					</div>
 				</div>
 
-				<p class="section-label">Advanced</p>
+				<h2 class="section-label">System</h2>
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Remove Custom ROM properties</span>
+							<span class="card-row__title" id="hide_custom_recovery-label">Hide custom recovery</span>
+							<span class="card-row__sub">TWRP and OrangeFox</span>
 						</div>
-						<md-switch icons id="rom_props"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_custom_recovery" aria-labelledby="hide_custom_recovery-label"></md-switch>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Remove Play Integrity Fix properties</span>
+							<span class="card-row__title" id="hide_oem_unlocking_toggle-label">Hide OEM unlocking toggle</span>
 						</div>
-						<md-switch icons id="pif_props"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_oem_unlocking_toggle" aria-labelledby="hide_oem_unlocking_toggle-label"></md-switch>
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__title">Hide framework-res.apk <span class="chip-exp">EXPERIMENTAL</span></span>
+							<span class="card-row__title" id="hide_suspicious_pty-label">Hide suspicious PTYs</span>
 						</div>
-						<md-switch icons id="hide_framework_res_apk"></md-switch>
-						<md-ripple></md-ripple>
+						<md-switch icons id="hide_suspicious_pty" aria-labelledby="hide_suspicious_pty-label"></md-switch>
+					</div>
+				</div>
+
+				<h2 class="section-label">Temporary files</h2>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title" id="paths_hiding__data_local_tmp-label">Hide /data/local/tmp paths</span>
+						</div>
+						<md-switch icons id="paths_hiding__data_local_tmp" aria-labelledby="paths_hiding__data_local_tmp-label"></md-switch>
+					</div>
+
+					<details>
+						<summary class="card-row"><span class="card-row__title">Path exceptions</span></summary>
+						<div class="field-stack">
+							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
+							<md-outlined-text-field id="data_local_tmp_exceptions_text_field" type="textarea" rows="4" label="Exceptions"></md-outlined-text-field>
+							<div class="btn-row"><md-filled-button id="data_local_tmp_exceptions_apply_button">Apply</md-filled-button></div>
+						</div>
+					</details>
+				</div>
+
+				<h2 class="section-label">Shared storage</h2>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title" id="paths_hiding__non_standard_sdcard-label">Hide non-standard /sdcard paths</span>
+						</div>
+						<md-switch icons id="paths_hiding__non_standard_sdcard" aria-labelledby="paths_hiding__non_standard_sdcard-label"></md-switch>
+					</div>
+
+					<details>
+						<summary class="card-row"><span class="card-row__title">Storage exceptions</span></summary>
+						<div class="field-stack">
+							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
+							<md-outlined-text-field id="hide_non_standard_sdcard_paths_exceptions_text_field" type="textarea" rows="4" label="Exceptions"></md-outlined-text-field>
+							<div class="btn-row"><md-filled-button id="hide_non_standard_sdcard_paths_exceptions_apply_button">Apply</md-filled-button></div>
+						</div>
+						<p class="note">Standard folders: Alarms, Android, Audiobooks, DCIM, Documents, Download, Movies, Music, Notifications, Pictures, Podcasts, Recordings and Ringtones.</p>
+					</details>
+
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title" id="paths_hiding__non_standard_sdcard_android-label">Hide non-standard /sdcard/Android paths</span>
+							<span class="card-row__sub">Standard folders: data, media and obb.</span>
+						</div>
+						<md-switch icons id="paths_hiding__non_standard_sdcard_android" aria-labelledby="paths_hiding__non_standard_sdcard_android-label"></md-switch>
 					</div>
 				</div>
 			</section>
 
-			<section class="tab-panel" data-panel="advanced">
-				<p class="section-label">Advanced</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Remove suspicious directories in /sdcard/Android/[data | media | obb]</span>
-							<span class="card-row__sub">Enter one package name per line</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">com.termux</span>
-							<span class="card-row__tag--code">org.frknkrc44.hma_oss</span>
+			<section class="tab-panel" data-panel="system" id="page-system" aria-label="System" hidden>
+				<div class="sub-nav" role="group" aria-label="System settings">
+					<button data-tab="android" aria-controls="page-android" aria-pressed="true">Android</button>
+					<button data-tab="spoofing" aria-controls="page-spoofing" aria-pressed="false">Spoofing</button>
+					<button data-tab="rom" aria-controls="page-rom" aria-pressed="false">ROM</button>
+				</div>
+				<section data-panel="android" id="page-android" aria-label="Android">
+					<h2 class="section-label">Developer settings</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="developer_options-label">Developer options</span>
+							</div>
+							<md-switch icons id="developer_options" aria-labelledby="developer_options-label"></md-switch>
 						</div>
-						<md-ripple></md-ripple>
-					</div>
-					<div class="card-group sus-card">
-						<div class="snap-item">
-							<md-filled-text-field
-								id="remove_sus_dir_sdcard_android_data_media_obb_text_field"
-								class="content"
-								type="textarea"
-								rows="6"
-								label="Package names"
-							></md-filled-text-field>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="usb_debugging-label">USB debugging</span>
+							</div>
+							<md-switch icons id="usb_debugging" aria-labelledby="usb_debugging-label"></md-switch>
 						</div>
-						<div class="sus-footer">
-							<md-filled-button id="remove_sus_dir_sdcard_android_data_media_obb_apply_button">APPLY</md-filled-button>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="wireless_debugging-label">Wireless debugging</span>
+							</div>
+							<md-switch icons id="wireless_debugging" aria-labelledby="wireless_debugging-label"></md-switch>
 						</div>
 					</div>
 
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Fix /data/local/tmp inconsistencies</span>
+					<h2 class="section-label">System resources</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="shrink_buffer_size-label">Limit Logcat buffer</span>
+								<span class="card-row__sub">Set the buffer size to 64 KiB.</span>
+							</div>
+							<md-switch icons id="shrink_buffer_size" aria-labelledby="shrink_buffer_size-label"></md-switch>
 						</div>
-						<md-switch icons id="fix_data_local_tmp_inconsistencies"></md-switch>
-						<md-ripple></md-ripple>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="disable_child_process_restrictions-label">Disable child process restrictions</span>
+								<span class="card-row__sub">Remove resource limits for app child processes.</span>
+							</div>
+							<md-switch icons id="disable_child_process_restrictions" aria-labelledby="disable_child_process_restrictions-label"></md-switch>
+						</div>
+					</div>
+				</section>
+
+				<section data-panel="spoofing" id="page-spoofing" aria-label="Spoofing" hidden>
+					<h2 class="section-label">Kernel identity</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="spoof_uname-label">Automatic uname</span>
+								<span class="card-row__sub">Kernel release and version.</span>
+							</div>
+							<md-switch icons id="spoof_uname" aria-labelledby="spoof_uname-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="custom_spoof_uname-label">Custom uname</span>
+								<span class="card-row__sub">Custom values take priority over automatic values.</span>
+							</div>
+							<md-switch icons id="custom_spoof_uname" aria-labelledby="custom_spoof_uname-label"></md-switch>
+						</div>
+
+						<div class="field-stack">
+							<md-outlined-text-field label="Kernel release" id="custom_uname_release"></md-outlined-text-field>
+							<md-outlined-text-field label="Kernel version" id="custom_uname_version"></md-outlined-text-field>
+							<div class="btn-row">
+								<md-outlined-button id="button_custom_uname_reset">Reset</md-outlined-button>
+								<md-filled-button id="button_custom_uname_apply">Apply</md-filled-button>
+							</div>
+						</div>
 					</div>
 
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Reset settings</span>
+					<h2 class="section-label">System properties</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="spoof_system_properties-label">Spoof system properties</span>
+							</div>
+							<md-switch icons id="spoof_system_properties" aria-labelledby="spoof_system_properties-label"></md-switch>
 						</div>
-						<md-filled-button id="reset_settings">Reset</md-filled-button>
-						<md-ripple></md-ripple>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="spoof_cmdline_or_bootconfig-label">Spoof boot configuration</span>
+								<span class="card-row__sub">/proc/cmdline or /proc/bootconfig</span>
+							</div>
+							<md-switch icons id="spoof_cmdline_or_bootconfig" aria-labelledby="spoof_cmdline_or_bootconfig-label"></md-switch>
+						</div>
 					</div>
+
+					<h2 class="section-label">Verified boot</h2>
+					<div class="card-group">
+						<div class="field-stack">
+							<md-outlined-text-field id="vbh_text_field" type="textarea" rows="3" label="Verified boot hash"></md-outlined-text-field>
+							<div class="btn-row"><md-filled-button id="vbh_button">Apply</md-filled-button></div>
+						</div>
+					</div>
+				</section>
+
+				<section data-panel="rom" id="page-rom" aria-label="ROM" hidden>
+					<h2 class="section-label">ROM paths</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_custom_rom_paths-label">Hide custom ROM paths</span>
+								<span class="card-row__sub">Some apps may stop working with this setting.</span>
+							</div>
+							<md-switch icons id="hide_custom_rom_paths" aria-labelledby="hide_custom_rom_paths-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_custom_rom_paths_2-label">Hide custom ROM paths (extended)</span>
+							</div>
+							<md-switch icons id="hide_custom_rom_paths_2" aria-labelledby="hide_custom_rom_paths_2-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_addon_d-label">Hide /system/addon.d</span>
+							</div>
+							<md-switch icons id="hide_addon_d" aria-labelledby="hide_addon_d-label"></md-switch>
+						</div>
+					</div>
+
+					<h2 class="section-label">Properties and strings</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_lineage_strings-label">Hide LineageOS strings</span>
+							</div>
+							<md-switch icons id="hide_lineage_strings" aria-labelledby="hide_lineage_strings-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="rom_props-label">Remove custom ROM properties</span>
+							</div>
+							<md-switch icons id="rom_props" aria-labelledby="rom_props-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="pif_props-label">Remove Play Integrity Fix properties</span>
+							</div>
+							<md-switch icons id="pif_props" aria-labelledby="pif_props-label"></md-switch>
+						</div>
+					</div>
+
+					<h2 class="section-label">System files</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="spoof_hosts-label">Spoof hosts file</span>
+								<span class="card-row__sub">/system/etc/hosts</span>
+							</div>
+							<md-switch icons id="spoof_hosts" aria-labelledby="spoof_hosts-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="spoof_libstagefright-label">Spoof libstagefright.so</span>
+								<span class="card-row__sub">/system/lib64/libstagefright.so</span>
+							</div>
+							<md-switch icons id="spoof_libstagefright" aria-labelledby="spoof_libstagefright-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_framework_res_apk-label">Hide framework-res.apk</span>
+								<span class="card-row__sub"><span class="chip-exp">Experimental</span></span>
+							</div>
+							<md-switch icons id="hide_framework_res_apk" aria-labelledby="hide_framework_res_apk-label"></md-switch>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<section class="tab-panel" data-panel="tools" id="page-tools" aria-label="Tools" hidden>
+				<div class="sub-nav" role="group" aria-label="Tools">
+					<button data-tab="info" aria-controls="page-info" aria-pressed="true">Diagnostics</button>
+					<button data-tab="advanced" aria-controls="page-advanced" aria-pressed="false">Maintenance</button>
+				</div>
+				<section data-panel="info" id="page-info" aria-label="Diagnostics">
+					<h2 class="section-label">Logging</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="nano_logs-label">Nano logs</span>
+								<span class="card-row__sub">Record module activity.</span>
+							</div>
+							<md-switch icons id="nano_logs" aria-labelledby="nano_logs-label"></md-switch>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="enable_log-label">SUSFS kernel logs</span>
+								<span class="card-row__sub">Record SUSFS activity in the kernel log.</span>
+							</div>
+							<md-switch icons id="enable_log" aria-labelledby="enable_log-label"></md-switch>
+						</div>
+					</div>
+
+					<h2 class="section-label">Nano log output</h2>
+					<div class="card-group">
+						<div class="mono-block" id="logs" tabindex="0" aria-label="Nano log output"></div>
+					</div>
+
+					<h2 class="section-label">Suspicious mounts</h2>
+					<div class="card-group">
+						<div class="mono-block" id="suspicious_mounts" tabindex="0" aria-label="Suspicious mounts"></div>
+					</div>
+				</section>
+
+				<section data-panel="advanced" id="page-advanced" aria-label="Maintenance" hidden>
+					<h2 class="section-label">File system</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="fix_data_local_tmp_inconsistencies-label">Fix /data/local/tmp inconsistencies</span>
+							</div>
+							<md-switch icons id="fix_data_local_tmp_inconsistencies" aria-labelledby="fix_data_local_tmp_inconsistencies-label"></md-switch>
+						</div>
+					</div>
+
+					<h2 class="section-label">Directory cleanup</h2>
+					<div class="card-group">
+						<div class="notice">
+							<strong>Files are permanently deleted</strong>
+							<span>Both options delete matching folders under Android/data, Android/media and Android/obb, including their contents. Back up your files first.</span>
+						</div>
+
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title" id="hide_ksu_directories-label">Delete KernelSU app folders</span>
+							</div>
+							<md-switch icons id="hide_ksu_directories" aria-labelledby="hide_ksu_directories-label"></md-switch>
+						</div>
+
+						<details>
+							<summary class="card-row"><span class="card-row__title">Other app folders</span></summary>
+							<div class="field-stack">
+								<span class="card-row__sub">Enter one package name per line. Nano also deletes matching folders if they are recreated.</span>
+								<md-outlined-text-field id="remove_sus_dir_sdcard_android_data_media_obb_text_field" type="textarea" rows="4" label="Package names"></md-outlined-text-field>
+								<div class="btn-row"><md-filled-button id="remove_sus_dir_sdcard_android_data_media_obb_apply_button">Apply</md-filled-button></div>
+							</div>
+						</details>
+					</div>
+
+					<h2 class="section-label">Reset</h2>
+					<div class="card-group">
+						<div class="card-row">
+							<div class="card-row__body">
+								<span class="card-row__title">Restore default settings</span>
+								<span class="card-row__sub">Saved rule lists are kept.</span>
+							</div>
+							<md-outlined-button id="reset_settings">Reset</md-outlined-button>
+						</div>
+					</div>
+
 					<md-dialog id="dialog">
-						<div slot="headline">Confirm action</div>
-						<form slot="content" id="form-id" method="dialog">Are you sure?</form>
+						<div slot="headline">Reset Nano settings?</div>
+						<form slot="content" id="form-id" method="dialog">This restores the default configuration. Saved rule lists and folder cleanup lists will not change.</form>
 						<div slot="actions">
-							<md-text-button form="form-id" value="cancel">No</md-text-button>
-							<md-text-button form="form-id" value="confirm">Yes</md-text-button>
+							<md-text-button form="form-id" value="cancel">Cancel</md-text-button>
+							<md-text-button form="form-id" value="confirm">Reset</md-text-button>
 						</div>
 					</md-dialog>
-				</div>
+				</section>
 			</section>
-
-			<section class="tab-panel" data-panel="info">
-				<p class="section-label">Suspicious mounts</p>
-				<div class="card-group">
-					<div class="mono-block enabled-config" id="suspicious_mounts"></div>
-				</div>
-
-				<p class="section-label">Nano logs</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Nano logs</span>
-							<span class="card-row__sub">Enable or disable Nano logs</span>
-						</div>
-						<md-switch icons id="nano_logs"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-				<div class="card-group">
-					<div class="mono-block enabled-config" id="logs"></div>
-				</div>
-			</section>
-		</div>
+		</main>
 
 		<script type="module" src="./script.js"></script>
 	</body>
