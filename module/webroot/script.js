@@ -171,34 +171,6 @@ exec('[[ -e /storage/emulated/0/..5.u.S ]] && echo "Abnormal" || echo "Normal"')
 	container.innerText = result.stdout
 })
 
-// Incompatible Modules
-exec('ksud module list').then((result) => {
-	if (result.errno !== 0) return
-
-	const container = document.querySelector('#incompatible-modules')
-	const modules = JSON.parse(result.stdout)
-	const moduleIds = modules.map((mod) => mod.id)
-	const cardRows = container.querySelectorAll('.card-row')
-
-	for (const row of cardRows) {
-		const moduleKey = row.getAttribute('data-module')
-		const statusSpan = row.querySelector('.status-text')
-
-		if (moduleKey === 'playintegrityfix') {
-			if (result.stdout.includes('Integrity-Box')) {
-				statusSpan.innerText = 'Status: Installed'
-				statusSpan.style.color = '#ff0000be'
-			}
-			continue
-		}
-
-		if (moduleIds.includes(moduleKey)) {
-			statusSpan.innerText = 'Status: Installed'
-			statusSpan.style.color = '#ff0000be'
-		}
-	}
-})
-
 // Load enabled features
 exec('susfs show enabled_features').then((result) => {
 	const container = document.getElementById('kernel-features-container')
@@ -308,24 +280,6 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		element.addEventListener('change', () => {
 			updateConfig(`config_${id}`, Number(element.selected))
 			if (action) action(element.selected)
-		})
-	})
-
-	// Check Play Integrity API
-	document.getElementById('check_piapi').addEventListener('click', () => {
-		const PKG = 'gr.nikolasspyr.integritycheck'
-		exec(`cmd package path ${PKG}`).then((result) => {
-			const APP_URL = `https://play.google.com/store/apps/details?id=${PKG}`
-			if (result.stdout.includes('package:')) {
-				exec(`
-					cmd activity force-stop ${PKG}
-					cmd activity start ${PKG}/.MainActivity
-					input keyevent KEYCODE_TAB
-					input keyevent KEYCODE_ENTER
-				`)
-			} else {
-				exec(`cmd activity start -a android.intent.action.VIEW -d ${APP_URL}`)
-			}
 		})
 	})
 
