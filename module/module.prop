@@ -1,7 +1,7 @@
 id=nano
-name=.Nano - SUSFS
+name=Nano - SUSFS
 version=v1.0.0
 versionCode=10000
-author=秋山薰, rrr333nnn333, simonpunk, KOWX712
+author=AkiHaza, rrr333nnn333, simonpunk, KOWX712
 description=A KernelSU module for configuring SUSFS through a WebUI.
 updateJson=https://raw.githubusercontent.com/AkiHaza/Nano_SUSFS/refs/heads/main/update.json
