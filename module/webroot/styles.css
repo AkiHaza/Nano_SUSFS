@@ -84,11 +84,6 @@ summary {
 	color: inherit;
 }
 
-.brand-mark {
-	color: var(--accent);
-	margin-right: 5px;
-}
-
 .item-version,
 #feature-count {
 	padding: 3px 8px;
