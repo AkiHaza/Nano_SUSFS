@@ -30,7 +30,6 @@
 			<button class="tab-btn" data-tab="hiding">Hiding</button>
 			<button class="tab-btn" data-tab="spoofing">Spoofing</button>
 			<button class="tab-btn" data-tab="susfs">SUSFS</button>
-			<button class="tab-btn" data-tab="ksu">KSU</button>
 			<button class="tab-btn" data-tab="rom">ROM</button>
 			<button class="tab-btn" data-tab="advanced">Advanced</button>
 			<button class="tab-btn" data-tab="info">Info</button>
@@ -645,61 +644,6 @@
 							<md-text-button form="form-id" value="confirm">Yes</md-text-button>
 						</div>
 					</md-dialog>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="ksu">
-				<p class="section-label">Features</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">SU compat</span>
-							<span class="card-row__sub">SU Compatibility Mode - allows authorized apps to gain root via traditional 'su' command</span>
-						</div>
-						<md-switch icons id="su_compat"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Kernel umount</span>
-							<span class="card-row__sub">Kernel Umount - controls whether kernel automatically unmounts modules when not needed</span>
-						</div>
-						<md-switch icons id="kernel_umount"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Hide SELinux modification</span>
-							<span class="card-row__sub">SELinux Hide - sanitize /sys/fs/selinux access results for app UIDs</span>
-						</div>
-						<md-switch icons id="selinux_hide"></md-switch>
-						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Manual mode</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Kernel umount</span>
-							<span class="card-row__sub">Adding sus mounts to umount list via built-in KernelSU kernel umount</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">/system/etc/hosts</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-group sus-card">
-						<div class="snap-item">
-							<md-filled-text-field id="custom_kernel_umount_text_field" class="content" type="textarea" rows="12" label="MOUNTS"></md-filled-text-field>
-						</div>
-
-						<div class="sus-footer">
-							<md-filled-button id="kernel_umount_apply_button">APPLY</md-filled-button>
-						</div>
-					</div>
 				</div>
 			</section>
 
