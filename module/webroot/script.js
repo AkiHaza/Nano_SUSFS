@@ -324,7 +324,7 @@ function bindRuleEditor() {
 	const sus_path_uid_filter_field = document.getElementById('custom_sus_path_uid_filter_field')
 	const applyButton = document.getElementById('unified_apply_button')
 	const tabs = document.getElementById('sus_tabs')
-	const scrollContainer = document.getElementById('horizontal_scroll_container')
+	const panels = document.querySelectorAll('.rule-panel')
 
 	// Load all contents
 	exec(`cat ${PERSISTENT_DIR}/custom_sus_map.txt`).then((result) => {
@@ -343,13 +343,10 @@ function bindRuleEditor() {
 		sus_path_uid_filter_field.value = result.errno === 0 ? `${result.stdout}` : ''
 	})
 
-	// Tabs and Scroll Sync
+	// Keep the visible notes and field tied to the selected Material tab.
 	tabs.addEventListener('change', () => {
-		const index = tabs.activeTabIndex
-		const width = scrollContainer.getBoundingClientRect().width
-		scrollContainer.scrollTo({
-			left: width * index,
-			behavior: 'smooth',
+		panels.forEach((panel, index) => {
+			panel.hidden = index !== tabs.activeTabIndex
 		})
 	})
 
@@ -466,19 +463,33 @@ function bindNavigation() {
 
 	// Keep horizontal gestures inside editors, switches and local tab strips.
 	let start
-	document.addEventListener('touchstart', (event) => {
-		const control = event.target.closest('button, a, md-switch, md-tabs, md-dialog, md-outlined-text-field, md-filled-text-field, .snap-container')
-		start = !control && event.touches.length === 1 ? event.touches[0] : null
-	}, { passive: true })
-	document.addEventListener('touchend', (event) => {
-		if (!start) return
-		const dx = event.changedTouches[0].clientX - start.clientX
-		const dy = event.changedTouches[0].clientY - start.clientY
-		start = null
-		if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return
-		const current = primary.findIndex((button) => !panelOf(button).hidden)
-		primary[current + (dx < 0 ? 1 : -1)]?.click()
-	}, { passive: true })
+	document.addEventListener(
+		'touchstart',
+		(event) => {
+			const control = event.target.closest('button, a, md-switch, md-tabs, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
+			start = !control && event.touches.length === 1 ? event.touches[0] : null
+		},
+		{ passive: true },
+	)
+	document.addEventListener(
+		'touchend',
+		(event) => {
+			if (!start) return
+			const dx = event.changedTouches[0].clientX - start.clientX
+			const dy = event.changedTouches[0].clientY - start.clientY
+			start = null
+			if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return
+			const step = dx < 0 ? 1 : -1
+			if (event.target.closest('.rule-editor')) {
+				const tabs = document.getElementById('sus_tabs')
+				tabs.children[tabs.activeTabIndex + step]?.click()
+			} else if (!event.target.closest('md-outlined-text-field')) {
+				const current = primary.findIndex((button) => !panelOf(button).hidden)
+				primary[current + step]?.click()
+			}
+		},
+		{ passive: true },
+	)
 }
 
 bindUnameButtons()

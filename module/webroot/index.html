@@ -158,7 +158,7 @@
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
-					<details class="feature-list">
+					<details>
 						<summary class="card-row">
 							<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
 								<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" />
@@ -192,115 +192,106 @@
 				</div>
 
 				<h2 class="section-label">Custom rules</h2>
-				<div class="card-group">
-					<details>
-						<summary class="card-row"><span class="card-row__title">Rule reference</span></summary>
-						<div class="card-row__body reference">
-							<span class="card-row__title">Important Notes:</span>
-							<span class="card-row__sub">Only effective for umounted process with uid ≥ 10.000</span>
+				<div class="rule-editor">
+					<md-tabs id="sus_tabs" aria-label="Rule type">
+						<md-primary-tab id="tab_sus_map" aria-controls="panel_sus_map" aria-label="SUS MAP">Map</md-primary-tab>
+						<md-primary-tab id="tab_sus_path" aria-controls="panel_sus_path" aria-label="SUS PATH">Path</md-primary-tab>
+						<md-primary-tab id="tab_sus_path_loop" aria-controls="panel_sus_path_loop" aria-label="SUS PATH LOOP">Loop</md-primary-tab>
+						<md-primary-tab id="tab_open_redirect" aria-controls="panel_open_redirect" aria-label="OPEN_REDIRECT">Redirect</md-primary-tab>
+						<md-primary-tab id="tab_sus_path_uid_filter" aria-controls="panel_sus_path_uid_filter" aria-label="SUS_PATH_UID_FILTER">UID</md-primary-tab>
+					</md-tabs>
 
-							<!-- SUS MAP -->
-							<span class="card-row__title">SUS MAP</span>
-							<span class="card-row__sub">Added real file path which gets mmapped will be hidden from /proc/self/[maps|smaps|smaps_rollup|map_files|mem|pagemap]</span>
-							<span class="card-row__sub">Important Notes:</span>
-							<span class="card-row__sub">- It does NOT support hiding for anon memory.</span>
-							<span class="card-row__sub">- It does NOT hide any inline hooks or plt hooks cause by the injected library itself</span>
-							<span class="card-row__sub">- It may not be able to evade detections by apps that implement a good injection detection</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">/system/fonts/Roboto-Regular.ttf</span>
-							<span class="card-row__tag--code">/data/adb/modules/my_module/zygisk/arm64-v8a.so</span>
-							<!-- SUS MAP -->
-
-							<!-- SUS PATH -->
-							<span class="card-row__title">SUS PATH</span>
-							<span class="card-row__sub">Added path and all its sub-paths will be hidden for umounted app process from several syscalls</span>
-							<span class="card-row__sub"
-								>Please be reminded that if the target path has upper mounts then make sure the proper layer is added, otherwise it may not be effective for the target
-								process</span
-							>
-							<span class="card-row__sub">For paths that are read-only all the time, add them via 'add_sus_path'</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">/system/addon.d</span>
-							<span class="card-row__tag--code">/system/bin/install-recovery.sh</span>
-							<!-- SUS PATH -->
-
-							<!-- SUS PATH LOOP -->
-							<span class="card-row__title">SUS PATH LOOP</span>
-							<span class="card-row__sub"
-								>The only difference to add_sus_path is that the added sus_path via this cli will be flagged as SUS_PATH again for the app process when it is being spawned by
-								zygote and marked umounted</span
-							>
-							<span class="card-row__sub">Also it does not check if the path is existed or not, instead it checks for empty string only, so be careful what to add</span>
-							<span class="card-row__sub">For paths that are frequently modified, we can add them via 'add_sus_path_loop'</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">/sdcard/TWRP</span>
-							<span class="card-row__tag--code">/data/local/tmp/main.jar</span>
-							<!-- SUS PATH LOOP -->
-
-							<!-- OPEN_REDIRECT -->
-							<span class="card-row__title">OPEN_REDIRECT</span>
-							<span class="card-row__sub">Redirect the target path to be opened with user defined path and pre-defined uid scheme</span>
-							<span class="card-row__sub">uid_scheme</span>
-							<span class="card-row__sub">0: Effective for non-app processes (uid &lt; 10000)</span>
-							<span class="card-row__sub">1: Effective for non-su processes of which uid is 0 (All root process but not with su domain)</span>
-							<span class="card-row__sub">2: Effective for non-su processes (Use it carefully!)</span>
-							<span class="card-row__sub">3: Effective for processes that are marked umounted with uid >= 10000 (Use it carefully!)</span>
-							<span class="card-row__sub">4: Effective for processes that are marked umounted (include most of the init spawned process, use it carefully!)</span>
-							<span class="card-row__sub">* Important Notes *</span>
-							<span class="card-row__sub">- Both target_pathname and redirected_pathname must be existed before they can be added to open_redirect</span>
-							<span class="card-row__sub">- Users have to take care of the selinux permission of both target_pathname and redirected_pathname by themselves</span>
-							<span class="card-row__sub">- Only effective for current process that matches the pre-defined uid scheme</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">/system/etc/hosts /data/local/tmp/hosts 3</span>
-							<!-- OPEN_REDIRECT -->
-
-							<!-- SUS_PATH_UID_FILTER -->
-							<span class="card-row__title">SUS_PATH_UID_FILTER</span>
-							<span class="card-row__sub">Only uids of added package name will be visible to sus paths, and vice versa</span>
-							<span class="card-row__sub">* Important Notes *</span>
-							<span class="card-row__sub">- App uid is resolved from /data/system/packages.list</span>
-							<span class="card-row__sub">- Only effective for all processes with uid >= 10000</span>
-							<span class="card-row__tag--code">Example:</span>
-							<span class="card-row__tag--code">com.brave.browser</span>
-							<!-- SUS_PATH_UID_FILTER -->
-						</div>
-					</details>
-
-					<div class="card-group sus-card">
-						<md-tabs id="sus_tabs">
-							<md-primary-tab id="tab_sus_map" aria-controls="panel_sus_map">MAP</md-primary-tab>
-							<md-primary-tab id="tab_sus_path" aria-controls="panel_sus_path">PATH</md-primary-tab>
-							<md-primary-tab id="tab_sus_path_loop" aria-controls="panel_sus_path_loop">PATH LOOP</md-primary-tab>
-							<md-primary-tab id="tab_open_redirect" aria-controls="panel_open_redirect">OPEN_REDIRECT</md-primary-tab>
-							<md-primary-tab id="tab_sus_path_uid_filter" aria-controls="panel_sus_path_uid_filter">SUS_PATH_UID_FILTER</md-primary-tab>
-						</md-tabs>
-
-						<div class="snap-container" id="horizontal_scroll_container">
-							<div class="snap-item">
-								<md-filled-text-field class="content" id="custom_sus_map_text_field" type="textarea" rows="12" label="SUS MAP"></md-filled-text-field>
+					<section class="rule-panel" role="tabpanel" id="panel_sus_map" aria-labelledby="tab_sus_map">
+						<details>
+							<summary>Notes and examples</summary>
+							<div class="reference">
+								<span class="card-row__sub">Added real file path which gets mmapped will be hidden from /proc/self/[maps|smaps|smaps_rollup|map_files|mem|pagemap]</span>
+								<span class="card-row__sub">Important Notes:</span>
+								<span class="card-row__sub">- It does NOT support hiding for anon memory.</span>
+								<span class="card-row__sub">- It does NOT hide any inline hooks or plt hooks cause by the injected library itself</span>
+								<span class="card-row__sub">- It may not be able to evade detections by apps that implement a good injection detection</span>
+								<span class="example">Example:</span>
+								<span class="example">/system/fonts/Roboto-Regular.ttf</span>
+								<span class="example">/data/adb/modules/my_module/zygisk/arm64-v8a.so</span>
 							</div>
+						</details>
+						<md-outlined-text-field id="custom_sus_map_text_field" type="textarea" rows="6" label="SUS MAP"></md-outlined-text-field>
+					</section>
 
-							<div class="snap-item">
-								<md-filled-text-field class="content" id="custom_sus_path_text_field" type="textarea" rows="12" label="SUS PATH"></md-filled-text-field>
+					<section class="rule-panel" role="tabpanel" id="panel_sus_path" aria-labelledby="tab_sus_path" hidden>
+						<details>
+							<summary>Notes and examples</summary>
+							<div class="reference">
+								<span class="card-row__sub">Added path and all its sub-paths will be hidden for umounted app process from several syscalls</span>
+								<span class="card-row__sub"
+									>Please be reminded that if the target path has upper mounts then make sure the proper layer is added, otherwise it may not be effective for the target
+									process</span
+								>
+								<span class="card-row__sub">For paths that are read-only all the time, add them via 'add_sus_path'</span>
+								<span class="example">Example:</span>
+								<span class="example">/system/addon.d</span>
+								<span class="example">/system/bin/install-recovery.sh</span>
 							</div>
+						</details>
+						<md-outlined-text-field id="custom_sus_path_text_field" type="textarea" rows="6" label="SUS PATH"></md-outlined-text-field>
+					</section>
 
-							<div class="snap-item">
-								<md-filled-text-field class="content" id="custom_sus_path_loop_text_field" type="textarea" rows="12" label="SUS PATH LOOP"></md-filled-text-field>
+					<section class="rule-panel" role="tabpanel" id="panel_sus_path_loop" aria-labelledby="tab_sus_path_loop" hidden>
+						<details>
+							<summary>Notes and examples</summary>
+							<div class="reference">
+								<span class="card-row__sub"
+									>The only difference to add_sus_path is that the added sus_path via this cli will be flagged as SUS_PATH again for the app process when it is being spawned by
+									zygote and marked umounted</span
+								>
+								<span class="card-row__sub">Also it does not check if the path is existed or not, instead it checks for empty string only, so be careful what to add</span>
+								<span class="card-row__sub">For paths that are frequently modified, we can add them via 'add_sus_path_loop'</span>
+								<span class="example">Example:</span>
+								<span class="example">/sdcard/TWRP</span>
+								<span class="example">/data/local/tmp/main.jar</span>
 							</div>
+						</details>
+						<md-outlined-text-field id="custom_sus_path_loop_text_field" type="textarea" rows="6" label="SUS PATH LOOP"></md-outlined-text-field>
+					</section>
 
-							<div class="snap-item">
-								<md-filled-text-field class="content" id="custom_open_redirect_text_field" type="textarea" rows="12" label="OPEN_REDIRECT"></md-filled-text-field>
+					<section class="rule-panel" role="tabpanel" id="panel_open_redirect" aria-labelledby="tab_open_redirect" hidden>
+						<details>
+							<summary>Notes and examples</summary>
+							<div class="reference">
+								<span class="card-row__sub">Redirect the target path to be opened with user defined path and pre-defined uid scheme</span>
+								<span class="card-row__sub">uid_scheme</span>
+								<span class="card-row__sub">0: Effective for non-app processes (uid &lt; 10000)</span>
+								<span class="card-row__sub">1: Effective for non-su processes of which uid is 0 (All root process but not with su domain)</span>
+								<span class="card-row__sub">2: Effective for non-su processes (Use it carefully!)</span>
+								<span class="card-row__sub">3: Effective for processes that are marked umounted with uid >= 10000 (Use it carefully!)</span>
+								<span class="card-row__sub">4: Effective for processes that are marked umounted (include most of the init spawned process, use it carefully!)</span>
+								<span class="card-row__sub">* Important Notes *</span>
+								<span class="card-row__sub">- Both target_pathname and redirected_pathname must be existed before they can be added to open_redirect</span>
+								<span class="card-row__sub">- Users have to take care of the selinux permission of both target_pathname and redirected_pathname by themselves</span>
+								<span class="card-row__sub">- Only effective for current process that matches the pre-defined uid scheme</span>
+								<span class="example">Example:</span>
+								<span class="example">/system/etc/hosts /data/local/tmp/hosts 3</span>
 							</div>
+						</details>
+						<md-outlined-text-field id="custom_open_redirect_text_field" type="textarea" rows="6" label="OPEN_REDIRECT"></md-outlined-text-field>
+					</section>
 
-							<div class="snap-item">
-								<md-filled-text-field class="content" id="custom_sus_path_uid_filter_field" type="textarea" rows="12" label="SUS_PATH_UID_FILTER"></md-filled-text-field>
+					<section class="rule-panel" role="tabpanel" id="panel_sus_path_uid_filter" aria-labelledby="tab_sus_path_uid_filter" hidden>
+						<details>
+							<summary>Notes and examples</summary>
+							<div class="reference">
+								<span class="card-row__sub">Only uids of added package name will be visible to sus paths, and vice versa</span>
+								<span class="card-row__sub">* Important Notes *</span>
+								<span class="card-row__sub">- App uid is resolved from /data/system/packages.list</span>
+								<span class="card-row__sub">- Only effective for all processes with uid >= 10000</span>
+								<span class="example">Example:</span>
+								<span class="example">com.brave.browser</span>
 							</div>
-						</div>
+						</details>
+						<md-outlined-text-field id="custom_sus_path_uid_filter_field" type="textarea" rows="6" label="SUS_PATH_UID_FILTER"></md-outlined-text-field>
+					</section>
 
-						<div class="sus-footer">
-							<md-filled-button id="unified_apply_button">APPLY</md-filled-button>
-						</div>
-					</div>
+					<div class="btn-row"><md-filled-button id="unified_apply_button">Apply</md-filled-button></div>
 				</div>
 			</section>
 
