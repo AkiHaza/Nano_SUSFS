@@ -78,9 +78,8 @@ exec('resetprop ro.build.version.release && resetprop ro.build.version.sdk').the
 		container.innerText = 'Failed to load'
 		return
 	}
-	const results = result.stdout.replaceAll('\n', ' ')
-	const splits = results.split(' ')
-	container.innerText = `${splits[0]} (API ${splits[1]}) | SDK ${splits[1]}`
+	const [release, api] = result.stdout.trim().split(/\s+/)
+	container.innerText = api ? `${release} · API ${api}` : release
 })
 
 // Load SUSFS Variant
@@ -91,7 +90,7 @@ exec('susfs show variant').then((result) => {
 		container.innerText = 'Failed to load'
 		return
 	}
-	container.innerText = result.stdout
+	container.innerText = result.stdout.trim()
 })
 
 // Load Kernel Version
@@ -103,12 +102,8 @@ exec("cat /proc/version | awk '{print $3}' && uname -r").then((result) => {
 		return
 	}
 
-	const [procVersion, uname] = result.stdout.split('\n')
-	if (procVersion === uname) {
-		container.innerText = `Default: ${procVersion}`
-	} else {
-		container.innerText = `Default: ${procVersion}\nSpoofed: ${uname}`
-	}
+	const [procVersion, uname] = result.stdout.trim().split('\n')
+	container.innerText = uname && procVersion !== uname ? `Default: ${procVersion}\nCurrent: ${uname}` : procVersion
 })
 
 // Load Device Model Status
@@ -120,18 +115,13 @@ exec('resetprop ro.product.manufacturer && resetprop ro.product.model && resetpr
 		return
 	}
 
-	let model
-	const splits = result.stdout.split('\n')
-
-	exec('resetprop ro.product.marketname')
-		.then((result) => {
-			if (result.errno !== 0) return
-			model = result.stdout
-		})
-		.then(() => {
-			model = model || splits[1]
-			container.innerText = `${splits[0]} ${model} | ${splits[2]}`
-		})
+	const [manufacturer, model, code] = result.stdout.trim().split('\n')
+	exec('resetprop ro.product.marketname').then((market) => {
+		const name = (market.errno === 0 && market.stdout.trim()) || model || ''
+		const includeBrand = manufacturer && !name.toLowerCase().startsWith(manufacturer.toLowerCase())
+		container.innerText = includeBrand ? [manufacturer, name].join(' ').trim() : name
+		document.getElementById('device-code').innerText = code || ''
+	})
 })
 
 // Load Custom ROM Status
@@ -142,7 +132,7 @@ exec('[[ -n "$(find /system -iname "*lineage*")" ]] && echo "Yes" || echo "No"')
 		container.innerText = 'Failed to load'
 		return
 	}
-	container.innerText = result.stdout
+	container.innerText = result.stdout.trim()
 })
 
 // Load ..5.u.S Status
@@ -153,18 +143,22 @@ exec('[[ -e /storage/emulated/0/..5.u.S ]] && echo "Abnormal" || echo "Normal"')
 		container.innerText = 'Failed to load'
 		return
 	}
-	container.innerText = result.stdout
+	container.innerText = result.stdout.trim()
 })
 
 // Load enabled features
 exec('susfs show enabled_features').then((result) => {
 	const container = document.getElementById('kernel-features-container')
-
+	const count = document.getElementById('feature-count')
 	if (result.errno !== 0) {
 		container.innerText = 'Failed to load'
+		count.innerText = '—'
 		return
 	}
-	container.innerText = result.stdout.replaceAll('CONFIG_KSU_SUSFS_', '')
+
+	const features = result.stdout.replaceAll('CONFIG_KSU_SUSFS_', '').trim().split('\n').filter(Boolean)
+	count.innerText = features.length
+	container.innerText = features.join('\n') || 'No features reported'
 })
 
 // Load Suspicious Mounts
@@ -191,13 +185,13 @@ Promise.all([exec(`cat ${PERSISTENT_DIR}/log.txt`), exec(`cat ${PERSISTENT_DIR}/
 // Load Nano version
 exec(`grep "^version=" ${MODDIR}/module.prop | cut -d'=' -f2`).then((result) => {
 	const element = document.getElementById('nano-version')
-	element.innerText = result.errno === 0 ? result.stdout : 'unknown'
+	element.innerText = result.errno === 0 ? result.stdout.trim() : 'unknown'
 })
 
 // Load SUSFS version
 exec('susfs show version').then((result) => {
 	const element = document.getElementById('susfs-version')
-	element.innerText = result.errno === 0 ? `${result.stdout}` : 'unknown'
+	element.innerText = result.errno === 0 ? result.stdout.trim() : 'unknown'
 })
 
 function updateConfig(config, value) {
