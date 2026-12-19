@@ -327,26 +327,6 @@ if [[ "${config_hide_addon_d}" == "1" ]]; then
 	nano_sus_path_loop "/system/addon.d"
 fi
 
-# Hide Gapps
-if [[ "${config_hide_gapps}" == "1" ]]; then
-	keyword="gapps"
-
-	find /system /system_ext /vendor /product -iname "*${keyword}*" | while read -r path; do
-		nano_sus_map "${path}"
-		nano_sus_path_loop "${path}"
-	done
-
-	find /data -maxdepth 1 -iname "*${keyword}*" | while read -r path; do
-		nano_sus_map "${path}"
-		nano_sus_path_loop "${path}"
-	done
-
-	find /data/misc /data/dalvik-cache /data/resource-cache -iname "*${keyword}*" | while read -r path; do
-		nano_sus_map "${path}"
-		nano_sus_path_loop "${path}"
-	done
-fi
-
 # Hide Custom ROM Paths
 if [[ "${config_hide_custom_rom_paths}" == "1" ]]; then
 	for i in ${CUSTOM_ROM_NAMES//|/ }; do

@@ -19,7 +19,6 @@ config_hide_vector_injection=1
 
 config_pif_props=0
 config_rom_props=0
-config_hide_gapps=0
 config_nano_logs=0
 config_enable_log=0
 config_spoof_hosts=0
