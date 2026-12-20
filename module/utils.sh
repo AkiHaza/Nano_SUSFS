@@ -115,8 +115,6 @@ spoof_system_properties() {
 	else
 		if_prop_exits_resetprop_n "sys.oem_unlock_allowed" "0"
 	fi
-
-	resetprop -c --force
 }
 
 update_module_description() {

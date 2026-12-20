@@ -5,7 +5,20 @@ source "${MODDIR}/utils.sh" || exit 1
 CUSTOM_ROM_NAMES="lineage|infinity|evolution|crdroid|mistos|axion|pixelos|rising|lunaris|halcyon|havoc|alphadroid|bliss|calyx|derpfest|graphene|lmodroid|lumine|matrixx|clover|yaap|aospa"
 [[ -e "${PERSISTENT_DIR}/config.sh" ]] && source "${PERSISTENT_DIR}/config.sh"
 
-until [[ -e "/storage/emulated/0/Android" ]]; do sleep 1; done
+# Shared storage can stay locked until the first unlock after reboot.
+storage_wait=120
+while [[ ! -d /storage/emulated/0/Android && "${storage_wait}" -gt 0 ]]; do
+	sleep 1
+	storage_wait=$((storage_wait - 1))
+done
+
+post_boot_status="Active ✅"
+if [[ ! -d /storage/emulated/0/Android ]]; then
+	# Skip only the shared storage scans for this boot.
+	config_paths_hiding__non_standard_sdcard=0
+	config_paths_hiding__non_standard_sdcard_android=0
+	post_boot_status="Shared storage unavailable"
+fi
 
 # Spoof System Properties
 if [[ "${config_spoof_system_properties}" == "1" ]]; then
@@ -396,8 +409,7 @@ if [[ "${config_hide_vector_injection}" == "1" ]]; then
 	done
 fi
 
-resetprop -c --force
-update_module_description "Active ✅"
+update_module_description "${post_boot_status}"
 
 if [[ "${config_nano_logs}" == "1" ]]; then
 	echo "✅ post-boot.sh" >> "${PERSISTENT_DIR}/log.txt"

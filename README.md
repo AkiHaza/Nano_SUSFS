@@ -19,6 +19,8 @@ Nano aims to keep SUSFS configuration simple. Future changes will focus on makin
 
 **Tools** lets you configure logging, view Nano logs, inspect suspicious mounts, and reset settings. Resetting settings keeps your saved rules and exceptions.
 
+At boot, Nano waits up to two minutes for shared storage. If it is still locked, Nano skips the shared storage scans for that boot and reports **Shared storage unavailable** in KernelSU. Your saved settings stay unchanged.
+
 Nano stores its settings in `/data/adb/nano/config.sh` and custom rules in the same directory. Uninstalling Nano deletes that directory. Back it up first if you want to keep your configuration.
 
 ## Credits
