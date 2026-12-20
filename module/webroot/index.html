@@ -211,7 +211,10 @@
 								<span class="example">/data/adb/modules/my_module/zygisk/arm64-v8a.so</span>
 							</div>
 						</details>
-						<md-outlined-text-field id="custom_sus_map_text_field" type="textarea" rows="6" label="SUS MAP"></md-outlined-text-field>
+						<label class="field">
+							<textarea id="custom_sus_map_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+							<span>SUS MAP</span>
+						</label>
 					</section>
 
 					<section class="rule-panel" role="tabpanel" id="panel_sus_path" aria-labelledby="tab_sus_path" hidden>
@@ -229,7 +232,10 @@
 								<span class="example">/system/bin/install-recovery.sh</span>
 							</div>
 						</details>
-						<md-outlined-text-field id="custom_sus_path_text_field" type="textarea" rows="6" label="SUS PATH"></md-outlined-text-field>
+						<label class="field">
+							<textarea id="custom_sus_path_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+							<span>SUS PATH</span>
+						</label>
 					</section>
 
 					<section class="rule-panel" role="tabpanel" id="panel_sus_path_loop" aria-labelledby="tab_sus_path_loop" hidden>
@@ -247,7 +253,10 @@
 								<span class="example">/data/local/tmp/main.jar</span>
 							</div>
 						</details>
-						<md-outlined-text-field id="custom_sus_path_loop_text_field" type="textarea" rows="6" label="SUS PATH LOOP"></md-outlined-text-field>
+						<label class="field">
+							<textarea id="custom_sus_path_loop_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+							<span>SUS PATH LOOP</span>
+						</label>
 					</section>
 
 					<section class="rule-panel" role="tabpanel" id="panel_open_redirect" aria-labelledby="tab_open_redirect" hidden>
@@ -269,7 +278,10 @@
 								<span class="example">/system/etc/hosts /data/local/tmp/hosts 3</span>
 							</div>
 						</details>
-						<md-outlined-text-field id="custom_open_redirect_text_field" type="textarea" rows="6" label="OPEN_REDIRECT"></md-outlined-text-field>
+						<label class="field">
+							<textarea id="custom_open_redirect_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+							<span>OPEN_REDIRECT</span>
+						</label>
 					</section>
 
 					<section class="rule-panel" role="tabpanel" id="panel_sus_path_uid_filter" aria-labelledby="tab_sus_path_uid_filter" hidden>
@@ -284,10 +296,13 @@
 								<span class="example">com.brave.browser</span>
 							</div>
 						</details>
-						<md-outlined-text-field id="custom_sus_path_uid_filter_field" type="textarea" rows="6" label="SUS_PATH_UID_FILTER"></md-outlined-text-field>
+						<label class="field">
+							<textarea id="custom_sus_path_uid_filter_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+							<span>SUS_PATH_UID_FILTER</span>
+						</label>
 					</section>
 
-					<div class="btn-row"><md-filled-button id="unified_apply_button">Apply</md-filled-button></div>
+					<div class="btn-row"><button class="action" id="unified_apply_button">Apply</button></div>
 				</div>
 			</section>
 
@@ -357,8 +372,11 @@
 						<summary class="card-row"><span class="card-row__title">Path exceptions</span></summary>
 						<div class="field-stack">
 							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
-							<md-outlined-text-field id="data_local_tmp_exceptions_text_field" type="textarea" rows="4" label="Exceptions"></md-outlined-text-field>
-							<div class="btn-row"><md-filled-button id="data_local_tmp_exceptions_apply_button">Apply</md-filled-button></div>
+							<label class="field">
+								<textarea id="data_local_tmp_exceptions_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+								<span>Exceptions</span>
+							</label>
+							<div class="btn-row"><button class="action" id="data_local_tmp_exceptions_apply_button">Apply</button></div>
 						</div>
 					</details>
 				</div>
@@ -376,8 +394,11 @@
 						<summary class="card-row"><span class="card-row__title">Storage exceptions</span></summary>
 						<div class="field-stack">
 							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
-							<md-outlined-text-field id="hide_non_standard_sdcard_paths_exceptions_text_field" type="textarea" rows="4" label="Exceptions"></md-outlined-text-field>
-							<div class="btn-row"><md-filled-button id="hide_non_standard_sdcard_paths_exceptions_apply_button">Apply</md-filled-button></div>
+							<label class="field">
+								<textarea id="hide_non_standard_sdcard_paths_exceptions_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+								<span>Exceptions</span>
+							</label>
+							<div class="btn-row"><button class="action" id="hide_non_standard_sdcard_paths_exceptions_apply_button">Apply</button></div>
 						</div>
 						<p class="note">Standard folders: Alarms, Android, Audiobooks, DCIM, Documents, Download, Movies, Music, Notifications, Pictures, Podcasts, Recordings and Ringtones.</p>
 					</details>
@@ -463,11 +484,17 @@
 						</div>
 
 						<div class="field-stack">
-							<md-outlined-text-field label="Kernel release" id="custom_uname_release"></md-outlined-text-field>
-							<md-outlined-text-field label="Kernel version" id="custom_uname_version"></md-outlined-text-field>
+							<label class="field">
+								<input id="custom_uname_release" type="text" autocapitalize="off" spellcheck="false" placeholder=" " />
+								<span>Kernel release</span>
+							</label>
+							<label class="field">
+								<input id="custom_uname_version" type="text" autocapitalize="off" spellcheck="false" placeholder=" " />
+								<span>Kernel version</span>
+							</label>
 							<div class="btn-row">
-								<md-outlined-button id="button_custom_uname_reset">Reset</md-outlined-button>
-								<md-filled-button id="button_custom_uname_apply">Apply</md-filled-button>
+								<button class="action tonal" id="button_custom_uname_reset">Reset</button>
+								<button class="action" id="button_custom_uname_apply">Apply</button>
 							</div>
 						</div>
 					</div>
@@ -493,8 +520,11 @@
 					<h2 class="section-label">Verified boot</h2>
 					<div class="card-group">
 						<div class="field-stack">
-							<md-outlined-text-field id="vbh_text_field" type="textarea" rows="3" label="Verified boot hash"></md-outlined-text-field>
-							<div class="btn-row"><md-filled-button id="vbh_button">Apply</md-filled-button></div>
+							<label class="field">
+								<textarea id="vbh_text_field" rows="3" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+								<span>Verified boot hash</span>
+							</label>
+							<div class="btn-row"><button class="action" id="vbh_button">Apply</button></div>
 						</div>
 					</div>
 				</section>
@@ -643,8 +673,11 @@
 							<summary class="card-row"><span class="card-row__title">Other app folders</span></summary>
 							<div class="field-stack">
 								<span class="card-row__sub">Enter one package name per line. Nano also deletes matching folders if they are recreated.</span>
-								<md-outlined-text-field id="remove_sus_dir_sdcard_android_data_media_obb_text_field" type="textarea" rows="4" label="Package names"></md-outlined-text-field>
-								<div class="btn-row"><md-filled-button id="remove_sus_dir_sdcard_android_data_media_obb_apply_button">Apply</md-filled-button></div>
+								<label class="field">
+									<textarea id="remove_sus_dir_sdcard_android_data_media_obb_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
+									<span>Package names</span>
+								</label>
+								<div class="btn-row"><button class="action" id="remove_sus_dir_sdcard_android_data_media_obb_apply_button">Apply</button></div>
 							</div>
 						</details>
 					</div>
@@ -656,18 +689,18 @@
 								<span class="card-row__title">Restore default settings</span>
 								<span class="card-row__sub">Saved rule lists are kept.</span>
 							</div>
-							<md-outlined-button id="reset_settings">Reset</md-outlined-button>
+							<button class="action tonal" id="reset_settings">Reset</button>
 						</div>
 					</div>
 
-					<md-dialog id="dialog">
-						<div slot="headline">Reset Nano settings?</div>
-						<form slot="content" id="form-id" method="dialog">This restores the default configuration. Saved rule lists and folder cleanup lists will not change.</form>
-						<div slot="actions">
-							<md-text-button form="form-id" value="cancel">Cancel</md-text-button>
-							<md-text-button form="form-id" value="confirm">Reset</md-text-button>
-						</div>
-					</md-dialog>
+					<dialog id="dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+						<h2 id="reset-title">Reset Nano settings?</h2>
+						<p id="reset-description">This restores the default configuration. Saved rule lists and folder cleanup lists will not change.</p>
+						<form method="dialog" class="btn-row">
+							<button class="action tonal" value="cancel" autofocus>Cancel</button>
+							<button class="action danger" value="confirm">Reset</button>
+						</form>
+					</dialog>
 				</section>
 			</section>
 		</main>

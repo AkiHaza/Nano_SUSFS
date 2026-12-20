@@ -1,5 +1,4 @@
 import { exec, toast } from './assets/kernelsu.js'
-import './assets/mwc.js'
 
 const MODDIR = '/data/adb/modules/nano'
 const PERSISTENT_DIR = '/data/adb/nano'
@@ -263,7 +262,11 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 
 	// Reset settings
 	const dialog = document.getElementById('dialog')
-	document.getElementById('reset_settings').addEventListener('click', () => dialog.show())
+	document.getElementById('reset_settings').addEventListener('click', () => {
+		// Back and Escape keep the previous return value on native dialogs.
+		dialog.returnValue = 'cancel'
+		dialog.showModal()
+	})
 	dialog.addEventListener('close', () => {
 		if (dialog.returnValue !== 'confirm') return
 
@@ -485,7 +488,7 @@ function bindNavigation() {
 	document.addEventListener(
 		'touchstart',
 		(event) => {
-			const control = event.target.closest('button, a, input, .button-group, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
+			const control = event.target.closest('button, a, [role="switch"], .button-group, dialog, .field:focus-within')
 			start = !control && event.touches.length === 1 ? event.touches[0] : null
 		},
 		{ passive: true },
@@ -499,7 +502,7 @@ function bindNavigation() {
 			start = null
 			if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return
 			const editor = event.target.closest('.rule-editor')
-			if (!editor && event.target.closest('md-outlined-text-field')) return
+			if (!editor && event.target.closest('.field')) return
 			const current = editor ? editor.querySelector('[aria-selected="true"]') : primary.find((button) => !panelOf(button).hidden)
 			const next = dx < 0 ? current.nextElementSibling : current.previousElementSibling
 			if (current === document.activeElement) next?.focus({ preventScroll: true })
