@@ -282,74 +282,17 @@ details[open] > summary::after {
 	z-index: 3;
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
-	padding: 8px max(4px, (100% - var(--page-width)) / 2) calc(9px + var(--bottom-inset));
-	background: var(--md-sys-color-surface-container-low);
-	border-top: 1px solid var(--md-sys-color-outline-variant);
+	padding: 0 max(4px, (100% - var(--page-width)) / 2) var(--bottom-inset);
+	background: var(--md-sys-color-surface-container);
 }
 
-.tab-btn {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 4px;
-	border: 0;
-	padding: 0;
-	background: none;
-	color: var(--muted);
-	font-size: 0.75rem;
-	font-weight: 500;
-}
-
-.tab-btn span {
-	display: grid;
-	place-items: center;
-	width: min(100%, 62px);
-	height: 32px;
-	border-radius: 24px;
-}
-
-.tab-btn[aria-current='page'] {
-	color: var(--md-sys-color-on-surface);
-	font-weight: 650;
-}
-
-.tab-btn[aria-current='page'] span,
-.tab-btn:active span {
-	background: var(--md-sys-color-secondary-container);
-	color: var(--md-sys-color-on-secondary-container);
-}
-
-.sub-nav {
-	display: flex;
-	padding: 4px;
+.tab-panel > .button-group {
 	margin-top: 6px;
-	border-radius: 26px;
-	background: var(--card);
 }
 
-.sub-nav button {
-	flex: 1;
-	min-width: 0;
-	padding: 4px;
-	font-size: 0.875rem;
-	font-weight: 550;
-	border-radius: 22px;
-	border: 0;
-	min-height: 44px;
-	color: var(--muted);
-	background: none;
-}
-
-.sub-nav [aria-pressed='true'] {
-	background: var(--accent);
-	color: var(--md-sys-color-on-primary);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.tab-btn span,
-	.sub-nav button {
-		transition: background-color 0.16s, color 0.16s;
-	}
+.tab-panel > .button-group button {
+	flex-basis: 0;
+	min-width: max-content;
 }
 
 /* Editors and maintenance */
@@ -424,24 +367,14 @@ md-outlined-text-field {
 }
 
 /* Rule editor */
-.rule-editor {
-	border-radius: var(--group-corner);
-	background: var(--card);
-	overflow: hidden;
-}
-
-md-tabs {
-	--md-sys-color-surface: var(--card);
-}
-
-md-primary-tab {
-	min-width: max-content;
-	padding-inline: 6px;
-	font-size: 0.8125rem;
+.rule-editor .button-group {
+	margin-bottom: 12px;
 }
 
 .rule-panel {
 	padding: 0 var(--row-padding);
+	background: var(--card);
+	border-radius: var(--group-corner) var(--group-corner) 0 0;
 }
 
 .rule-panel summary {
@@ -466,5 +399,7 @@ md-primary-tab {
 }
 
 .rule-editor .btn-row {
+	background: var(--card);
+	border-radius: 0 0 var(--group-corner) var(--group-corner);
 	padding: 12px var(--row-padding) var(--row-padding);
 }

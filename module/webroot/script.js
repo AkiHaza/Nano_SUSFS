@@ -323,8 +323,7 @@ function bindRuleEditor() {
 	const openRedirectField = document.getElementById('custom_open_redirect_text_field')
 	const sus_path_uid_filter_field = document.getElementById('custom_sus_path_uid_filter_field')
 	const applyButton = document.getElementById('unified_apply_button')
-	const tabs = document.getElementById('sus_tabs')
-	const panels = document.querySelectorAll('.rule-panel')
+	const panels = [...document.querySelectorAll('.rule-panel')]
 
 	// Load all contents
 	exec(`cat ${PERSISTENT_DIR}/custom_sus_map.txt`).then((result) => {
@@ -343,15 +342,8 @@ function bindRuleEditor() {
 		sus_path_uid_filter_field.value = result.errno === 0 ? `${result.stdout}` : ''
 	})
 
-	// Keep the visible notes and field tied to the selected Material tab.
-	tabs.addEventListener('change', () => {
-		panels.forEach((panel, index) => {
-			panel.hidden = index !== tabs.activeTabIndex
-		})
-	})
-
 	applyButton.onclick = () => {
-		const index = tabs.activeTabIndex
+		const index = panels.findIndex((panel) => !panel.hidden)
 		let file = ''
 		let content = ''
 
@@ -427,27 +419,37 @@ function bindTextFileEditor(id, filename = `${id}.txt`) {
 
 function bindNavigation() {
 	const primary = [...document.querySelectorAll('.tab-btn')]
-	const buttons = [...document.querySelectorAll('[data-tab]')]
+	const buttons = [...document.querySelectorAll('.tab-btn, [role="tab"]')]
 	const panelOf = (button) => document.getElementById(button.getAttribute('aria-controls'))
 
 	function select(button) {
 		const isPrimary = button.classList.contains('tab-btn')
-		for (const item of button.parentElement.children) {
+		const group = button.parentElement
+		for (const item of group.children) {
 			const selected = item === button
 			panelOf(item).hidden = !selected
-			if (isPrimary) item.setAttribute('aria-current', selected ? 'page' : 'false')
-			else item.setAttribute('aria-pressed', String(selected))
+			if (isPrimary) {
+				item.setAttribute('aria-current', selected ? 'page' : 'false')
+			} else {
+				item.setAttribute('aria-selected', String(selected))
+				item.tabIndex = selected ? 0 : -1
+			}
+		}
+		if (!isPrimary && group.scrollWidth > group.clientWidth) {
+			group.scrollLeft = button.offsetLeft - (group.clientWidth - button.offsetWidth) / 2
 		}
 	}
 
 	function activate(button) {
 		select(button)
+		// Local rule changes must not reset the page scroll or navigation history.
+		if (!button.dataset.tab) return
 		const page = panelOf(button).closest('.tab-panel')
 		const parent = primary.find((item) => panelOf(item) === page)
 		if (parent !== button) select(parent)
 
 		// Store the most specific page so previous single-level tabs still resolve.
-		const selected = page.querySelector('.sub-nav [aria-pressed="true"]') || button
+		const selected = page.querySelector('[data-tab][aria-selected="true"]') || button
 		try {
 			sessionStorage.setItem('nano_tab', selected.dataset.tab)
 		} catch {}
@@ -455,6 +457,23 @@ function bindNavigation() {
 	}
 
 	for (const button of buttons) button.addEventListener('click', () => activate(button))
+	for (const group of document.querySelectorAll('[role="tablist"]')) {
+		const tabs = [...group.children]
+		group.addEventListener('keydown', (event) => {
+			const index = tabs.indexOf(event.target)
+			const next = {
+				ArrowLeft: tabs[(index + tabs.length - 1) % tabs.length],
+				ArrowRight: tabs[(index + 1) % tabs.length],
+				Home: tabs[0],
+				End: tabs[tabs.length - 1],
+			}[event.key]
+			if (!next) return
+			event.preventDefault()
+			activate(next)
+			next.focus({ preventScroll: true })
+		})
+	}
+
 	try {
 		const saved = sessionStorage.getItem('nano_tab')
 		const button = buttons.find((item) => item.dataset.tab === saved)
@@ -466,7 +485,7 @@ function bindNavigation() {
 	document.addEventListener(
 		'touchstart',
 		(event) => {
-			const control = event.target.closest('button, a, input, md-tabs, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
+			const control = event.target.closest('button, a, input, .button-group, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
 			start = !control && event.touches.length === 1 ? event.touches[0] : null
 		},
 		{ passive: true },
@@ -479,14 +498,12 @@ function bindNavigation() {
 			const dy = event.changedTouches[0].clientY - start.clientY
 			start = null
 			if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return
-			const step = dx < 0 ? 1 : -1
-			if (event.target.closest('.rule-editor')) {
-				const tabs = document.getElementById('sus_tabs')
-				tabs.children[tabs.activeTabIndex + step]?.click()
-			} else if (!event.target.closest('md-outlined-text-field')) {
-				const current = primary.findIndex((button) => !panelOf(button).hidden)
-				primary[current + step]?.click()
-			}
+			const editor = event.target.closest('.rule-editor')
+			if (!editor && event.target.closest('md-outlined-text-field')) return
+			const current = editor ? editor.querySelector('[aria-selected="true"]') : primary.find((button) => !panelOf(button).hidden)
+			const next = dx < 0 ? current.nextElementSibling : current.previousElementSibling
+			if (current === document.activeElement) next?.focus({ preventScroll: true })
+			next?.click()
 		},
 		{ passive: true },
 	)

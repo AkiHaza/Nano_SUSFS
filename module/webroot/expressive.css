@@ -96,3 +96,121 @@ button:disabled {
 	opacity: 0.38;
 	cursor: not-allowed;
 }
+
+/* Short navigation bar: only the indicator stretches, not the icon. */
+.tab-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-height: 64px;
+	padding: 4px 0;
+	border: 0;
+	border-radius: 16px;
+	background: none;
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-weight: 500;
+	transition: color var(--motion-effects);
+}
+
+.tab-btn span {
+	display: grid;
+	place-items: center;
+	position: relative;
+	isolation: isolate;
+	width: min(100%, 56px);
+	height: 32px;
+	transition: color var(--motion-effects);
+}
+
+.tab-btn span::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: 16px;
+	background: var(--md-sys-color-secondary-container);
+	opacity: 0;
+	transform: scaleX(0.5);
+	transition: transform var(--motion-spatial), opacity var(--motion-effects), border-radius var(--motion-spatial);
+}
+
+.tab-btn[aria-current='page'] {
+	color: var(--md-sys-color-on-surface);
+	font-weight: 700;
+}
+
+.tab-btn[aria-current='page'] span {
+	color: var(--md-sys-color-on-secondary-container);
+}
+
+.tab-btn[aria-current='page'] .icon {
+	stroke-width: 2.2;
+}
+
+.tab-btn[aria-current='page'] span::before {
+	opacity: 1;
+	transform: scaleX(1);
+}
+
+.tab-btn:active span::before {
+	opacity: 0.8;
+	transform: scaleX(0.86);
+	border-radius: 10px;
+	transition-duration: var(--press-duration);
+}
+
+/* Connected single-select buttons. Preserve label widths as the corners change. */
+.button-group {
+	display: flex;
+	position: relative;
+	gap: var(--group-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.button-group::-webkit-scrollbar {
+	display: none;
+}
+
+.button-group button {
+	flex: 1 0 auto;
+	min-width: 48px;
+	min-height: 48px;
+	border: 0;
+	border-radius: 8px;
+	padding: 0 8px;
+	white-space: nowrap;
+	font-size: 0.875rem;
+	font-weight: 600;
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	transition: border-radius var(--motion-spatial), background-color var(--motion-effects), color var(--motion-effects);
+}
+
+.button-group button:first-child {
+	border-radius: 24px 8px 8px 24px;
+}
+
+.button-group button:last-child {
+	border-radius: 8px 24px 24px 8px;
+}
+
+.button-group button[aria-selected='true'] {
+	border-radius: 24px;
+	color: var(--md-sys-color-on-primary);
+	background: var(--accent);
+}
+
+.button-group button:enabled:active {
+	border-radius: 12px;
+	transition-duration: var(--press-duration);
+}
+
+.button-group button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}

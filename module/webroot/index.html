@@ -189,13 +189,13 @@
 
 				<h2 class="section-label">Custom rules</h2>
 				<div class="rule-editor">
-					<md-tabs id="sus_tabs" aria-label="Rule type">
-						<md-primary-tab id="tab_sus_map" aria-controls="panel_sus_map" aria-label="SUS MAP">Map</md-primary-tab>
-						<md-primary-tab id="tab_sus_path" aria-controls="panel_sus_path" aria-label="SUS PATH">Path</md-primary-tab>
-						<md-primary-tab id="tab_sus_path_loop" aria-controls="panel_sus_path_loop" aria-label="SUS PATH LOOP">Loop</md-primary-tab>
-						<md-primary-tab id="tab_open_redirect" aria-controls="panel_open_redirect" aria-label="OPEN_REDIRECT">Redirect</md-primary-tab>
-						<md-primary-tab id="tab_sus_path_uid_filter" aria-controls="panel_sus_path_uid_filter" aria-label="SUS_PATH_UID_FILTER">UID</md-primary-tab>
-					</md-tabs>
+					<div class="button-group" role="tablist" id="sus_tabs" aria-label="Rule type">
+						<button role="tab" id="tab_sus_map" aria-controls="panel_sus_map" aria-label="SUS MAP" aria-selected="true">Map</button>
+						<button role="tab" id="tab_sus_path" aria-controls="panel_sus_path" aria-label="SUS PATH" aria-selected="false" tabindex="-1">Path</button>
+						<button role="tab" id="tab_sus_path_loop" aria-controls="panel_sus_path_loop" aria-label="SUS PATH LOOP" aria-selected="false" tabindex="-1">Loop</button>
+						<button role="tab" id="tab_open_redirect" aria-controls="panel_open_redirect" aria-label="OPEN_REDIRECT" aria-selected="false" tabindex="-1">Redirect</button>
+						<button role="tab" id="tab_sus_path_uid_filter" aria-controls="panel_sus_path_uid_filter" aria-label="SUS_PATH_UID_FILTER" aria-selected="false" tabindex="-1">UID</button>
+					</div>
 
 					<section class="rule-panel" role="tabpanel" id="panel_sus_map" aria-labelledby="tab_sus_map">
 						<details>
@@ -393,12 +393,12 @@
 			</section>
 
 			<section class="tab-panel" data-panel="system" id="page-system" aria-label="System" hidden>
-				<div class="sub-nav" role="group" aria-label="System settings">
-					<button data-tab="android" aria-controls="page-android" aria-pressed="true">Android</button>
-					<button data-tab="spoofing" aria-controls="page-spoofing" aria-pressed="false">Spoofing</button>
-					<button data-tab="rom" aria-controls="page-rom" aria-pressed="false">ROM</button>
+				<div class="button-group" role="tablist" aria-label="System settings">
+					<button role="tab" data-tab="android" aria-controls="page-android" aria-selected="true">Android</button>
+					<button role="tab" data-tab="spoofing" aria-controls="page-spoofing" aria-selected="false" tabindex="-1">Spoofing</button>
+					<button role="tab" data-tab="rom" aria-controls="page-rom" aria-selected="false" tabindex="-1">ROM</button>
 				</div>
-				<section data-panel="android" id="page-android" aria-label="Android">
+				<section role="tabpanel" data-panel="android" id="page-android" aria-label="Android">
 					<h2 class="section-label">Developer settings</h2>
 					<div class="card-group">
 						<div class="card-row">
@@ -443,7 +443,7 @@
 					</div>
 				</section>
 
-				<section data-panel="spoofing" id="page-spoofing" aria-label="Spoofing" hidden>
+				<section role="tabpanel" data-panel="spoofing" id="page-spoofing" aria-label="Spoofing" hidden>
 					<h2 class="section-label">Kernel identity</h2>
 					<div class="card-group">
 						<div class="card-row">
@@ -499,7 +499,7 @@
 					</div>
 				</section>
 
-				<section data-panel="rom" id="page-rom" aria-label="ROM" hidden>
+				<section role="tabpanel" data-panel="rom" id="page-rom" aria-label="ROM" hidden>
 					<h2 class="section-label">ROM paths</h2>
 					<div class="card-group">
 						<div class="card-row">
@@ -579,11 +579,11 @@
 			</section>
 
 			<section class="tab-panel" data-panel="tools" id="page-tools" aria-label="Tools" hidden>
-				<div class="sub-nav" role="group" aria-label="Tools">
-					<button data-tab="info" aria-controls="page-info" aria-pressed="true">Diagnostics</button>
-					<button data-tab="advanced" aria-controls="page-advanced" aria-pressed="false">Maintenance</button>
+				<div class="button-group" role="tablist" aria-label="Tools">
+					<button role="tab" data-tab="info" aria-controls="page-info" aria-selected="true">Diagnostics</button>
+					<button role="tab" data-tab="advanced" aria-controls="page-advanced" aria-selected="false" tabindex="-1">Maintenance</button>
 				</div>
-				<section data-panel="info" id="page-info" aria-label="Diagnostics">
+				<section role="tabpanel" data-panel="info" id="page-info" aria-label="Diagnostics">
 					<h2 class="section-label">Logging</h2>
 					<div class="card-group">
 						<div class="card-row">
@@ -614,7 +614,7 @@
 					</div>
 				</section>
 
-				<section data-panel="advanced" id="page-advanced" aria-label="Maintenance" hidden>
+				<section role="tabpanel" data-panel="advanced" id="page-advanced" aria-label="Maintenance" hidden>
 					<h2 class="section-label">File system</h2>
 					<div class="card-group">
 						<div class="card-row">
