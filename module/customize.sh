@@ -3,14 +3,15 @@
 KSU_MODULES_DIR=/data/adb/modules
 source "${MODPATH}/utils.sh" || abort '[❌] Failed to load utils.sh'
 
-echo ""
-echo "███╗   ██╗ █████╗ ███╗   ██╗ ██████╗"
-echo "████╗  ██║██╔══██╗████╗  ██║██╔═══██╗"
-echo "██╔██╗ ██║███████║██╔██╗ ██║██║   ██║"
-echo "██║╚██╗██║██╔══██║██║╚██╗██║██║   ██║"
-echo "██║ ╚████║██║  ██║██║ ╚████║╚██████╔╝"
-echo "╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝"
-echo ""
+# Keep the banner within 31 ASCII columns on narrow installer screens.
+cat <<'NANO'
+
+ _   _    ___    _   _    ___
+| \ | |  / _ \  | \ | |  / _ \
+|  \| | | |_| | |  \| | | | | |
+| |\  | |  _  | | |\  | | |_| |
+|_| \_| |_| |_| |_| \_|  \___/
+NANO
 
 # Check Compatibility
 if [[ -z "${KSU}" ]]; then
