@@ -6,11 +6,9 @@ config_paths_hiding__non_standard_sdcard_android=1
 
 config_spoof_uname=1
 config_hide_custom_recovery=1
-config_hide_ksu_directories=1
 config_hide_third_party_apps=1
 config_enable_avc_log_spoofing=1
 config_hide_sus_mnts_for_non_su_procs=1
-config_fix_data_local_tmp_inconsistencies=1
 config_spoof_system_properties=1
 config_hide_oem_unlocking_toggle=1
 config_hide_vector_injection=1

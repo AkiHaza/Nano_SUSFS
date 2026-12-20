@@ -24,8 +24,7 @@ source "${MODPATH}/utils.sh" || abort '! Failed to load utils.sh.'
 [[ -d "${DEST_BIN_DIR}" ]] || abort "! Missing directory: ${DEST_BIN_DIR}"
 
 cp -f "${MODPATH}/tools/susfs" "${DEST_BIN_DIR}" || abort '! Failed to install the SUSFS tool.'
-chmod 755 "${SUSFS_BIN}" "${MODPATH}/inotify.sh" "${MODPATH}/post-boot.sh" \
-	"${MODPATH}/remove_sus_dir.sh" "${MODPATH}/remove_ksu_directory.sh" || abort '! Failed to set executable permissions.'
+chmod 755 "${SUSFS_BIN}" "${MODPATH}/post-boot.sh" || abort '! Failed to set executable permissions.'
 ln -sf "${SUSFS_BIN}" "${DEST_BIN_DIR}/sus"       # For development
 ln -sf "${SUSFS_BIN}" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
 
@@ -53,7 +52,6 @@ custom_sus_path.txt
 custom_sus_path_loop.txt
 custom_open_redirect.txt
 custom_sus_path_uid_filter.txt
-remove_sus_dir_sdcard_android_data_media_obb.txt
 hide_data_local_tmp_exceptions.txt
 hide_non_standard_sdcard_paths_exceptions.txt
 "

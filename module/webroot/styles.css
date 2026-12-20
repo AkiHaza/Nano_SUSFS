@@ -206,11 +206,6 @@ html {
 	font-size: 0.875rem;
 }
 
-code {
-	font: 0.85em ui-monospace, monospace;
-	color: var(--muted);
-}
-
 .overview .icon {
 	color: var(--accent);
 }
@@ -296,7 +291,7 @@ details[open] > summary::after {
 	min-width: max-content;
 }
 
-/* Editors and maintenance */
+/* Editors and notes */
 .tab-panel > .section-label:first-child {
 	margin-top: 8px;
 }
@@ -326,25 +321,12 @@ summary.card-row .card-row__title {
 }
 
 .note,
-.notice,
 .reference {
 	font-size: 0.875rem;
 	color: var(--muted);
 	margin: 0;
 	padding: var(--row-padding);
 	background: var(--card);
-}
-
-.notice {
-	background: var(--md-sys-color-error-container);
-	color: var(--md-sys-color-on-error-container);
-	border-radius: var(--item-corner);
-}
-
-.notice strong {
-	display: block;
-	margin-bottom: 5px;
-	font-weight: 600;
 }
 
 .chip-exp {

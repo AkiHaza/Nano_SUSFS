@@ -17,7 +17,7 @@ Nano aims to keep SUSFS configuration simple. Future changes will focus on makin
 2. Open Nano's WebUI from the module list. Review enabled kernel features on **Home**, then open **SUSFS** to adjust settings and edit rules.
 3. After editing custom rules, tap **APPLY** to save them. Some changes take effect immediately. Others require a reboot.
 
-**Tools → Diagnostics** contains the log settings and output. **Tools → Maintenance** contains directory cleanup and reset controls. Directory cleanup permanently deletes files. Resetting settings does not clear saved rule or cleanup lists.
+**Tools** lets you configure logging, view Nano logs, inspect suspicious mounts, and reset settings. Resetting settings keeps your saved rules and exceptions.
 
 Nano stores its settings in `/data/adb/nano/config.sh` and custom rules in the same directory. Uninstalling Nano deletes that directory. Back it up first if you want to keep your configuration.
 

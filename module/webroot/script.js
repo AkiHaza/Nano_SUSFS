@@ -23,7 +23,6 @@ const configs = [
 	{ id: 'hide_custom_recovery' },
 	{ id: 'hide_lineage_strings' },
 	{ id: 'spoof_libstagefright' },
-	{ id: 'hide_ksu_directories' },
 	{ id: 'hide_vector_injection' },
 	{ id: 'hide_third_party_apps' },
 	{ id: 'hide_custom_rom_paths' },
@@ -32,7 +31,6 @@ const configs = [
 	{ id: 'enable_avc_log_spoofing' },
 	{ id: 'spoof_cmdline_or_bootconfig' },
 	{ id: 'hide_all_apps_with_uid_10000_and_above' },
-	{ id: 'fix_data_local_tmp_inconsistencies' },
 	{ id: 'spoof_system_properties' },
 
 	{ id: 'paths_hiding__non_standard_sdcard' },
@@ -100,17 +98,6 @@ exec('resetprop ro.product.manufacturer && resetprop ro.product.model && resetpr
 		container.innerText = includeBrand ? [manufacturer, name].join(' ').trim() : name
 		document.getElementById('device-code').innerText = code || ''
 	})
-})
-
-// Load ..5.u.S Status
-exec('[[ -e /storage/emulated/0/..5.u.S ]] && echo "Abnormal" || echo "Normal"').then((result) => {
-	const container = document.querySelector('#sus-status .card-row__sub')
-
-	if (result.errno !== 0) {
-		container.innerText = 'Failed to load'
-		return
-	}
-	container.innerText = result.stdout.trim()
 })
 
 // Load enabled features
@@ -485,7 +472,6 @@ function bindNavigation() {
 bindUnameButtons()
 bindBootHashButton()
 bindRuleEditor()
-bindTextFileEditor('remove_sus_dir_sdcard_android_data_media_obb')
 bindTextFileEditor('hide_non_standard_sdcard_paths_exceptions')
 bindTextFileEditor('data_local_tmp_exceptions', 'hide_data_local_tmp_exceptions.txt')
 bindNavigation()

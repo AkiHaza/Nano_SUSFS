@@ -15,36 +15,6 @@ if [[ "${config_spoof_system_properties}" == "1" ]]; then
 	if_prop_exits_resetprop_n "ro.crypto.state" "encrypted"
 fi
 
-# Remove "..5.u.S"
-TARGET="..5.u.S"
-TARGET1="/storage/emulated/0/${TARGET}"
-TARGET2="/storage/emulated/0/Android/data/${TARGET}"
-TARGET3="/storage/emulated/0/Android/media/${TARGET}"
-TARGET4="/storage/emulated/0/Android/obb/${TARGET}"
-rm -rf "${TARGET1}" "${TARGET2}" "${TARGET3}" "${TARGET4}"
-inotifyd "${MODDIR}/inotify.sh" /storage/emulated/0:n &
-
-# Hide KernelSU directories
-if [[ "${config_hide_ksu_directories}" == "1" ]]; then
-	sh "${MODDIR}/remove_ksu_directory.sh"
-	inotifyd "${MODDIR}/remove_ksu_directory.sh" /storage/emulated/0/Android/data:n &
-	inotifyd "${MODDIR}/remove_ksu_directory.sh" /storage/emulated/0/Android/media:n &
-	inotifyd "${MODDIR}/remove_ksu_directory.sh" /storage/emulated/0/Android/obb:n &
-fi
-
-# Remove suspicious directories in /sdcard/Android/[data | media | obb]
-if [[ -e "${PERSISTENT_DIR}/remove_sus_dir_sdcard_android_data_media_obb.txt" ]]; then
-	sh "${MODDIR}/remove_sus_dir.sh"
-	inotifyd "${MODDIR}/remove_sus_dir.sh" /storage/emulated/0/Android/data:n &
-	inotifyd "${MODDIR}/remove_sus_dir.sh" /storage/emulated/0/Android/media:n &
-	inotifyd "${MODDIR}/remove_sus_dir.sh" /storage/emulated/0/Android/obb:n &
-fi
-
-## For paths that are frequently modified, we can add them via 'add_sus_path_loop' ##
-## Be reminded that without HMA's vold app data enabled, added sus_paths are still vulnerable to zwc exploit, so in this case users also have to add its underlying path as well ##
-
-# Paths Hiding
-
 # Hide Custom Recovery
 if [[ "${config_hide_custom_recovery}" == "1" ]]; then
 	if [[ "${config_nano_logs}" == "1" ]]; then
@@ -283,20 +253,6 @@ if [[ "${config_pif_props}" == "1" ]]; then
 	resetprop | grep -iE "pihook|pixelprops|spoof" | awk -F'[][]' '{print $2}' | while read -r prop; do
 		resetprop -d -p "${prop}"
 	done
-fi
-
-# Fix /data/local/tmp Inconsistencies
-if [[ "${config_fix_data_local_tmp_inconsistencies}" == "1" ]]; then
-	target_folder="/data/local/tmp"
-
-	mkdir -p "${target_folder}"
-	chmod 0771 "${target_folder}"
-	chown shell:shell "${target_folder}"
-	chcon u:object_r:shell_data_file:s0 "${target_folder}"
-	# add_sus_kstat_statically </path/of/file_or_directory> <ino> <dev> <nlink> <size> <atime> <atime_nsec> <mtime> <mtime_nsec> <ctime> <ctime_nsec> <blocks> <blksize>
-	# ino -> %i, dev -> %d, nlink -> %h, atime -> %X, mtime -> %Y, ctime -> %Z, size -> %s, blocks -> %b, blksize -> %B
-	# Example: stat -c %i <path>
-	${SUSFS_BIN} add_sus_kstat_statically "${target_folder}" '100' 'default' 'default' '4096' 'default' 'default' 'default' 'default' 'default' 'default' '8' '4096'
 fi
 
 # Spoof /system/etc/hosts

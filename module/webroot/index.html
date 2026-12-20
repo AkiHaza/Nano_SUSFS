@@ -136,15 +136,6 @@
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
-					<div class="card-row" id="sus-status">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-							<path d="M12 2.5 4 6v5c0 5 3 8.4 8 10.5 5-2.1 8-5.5 8-10.5V6l-8-3.5ZM8.8 12l2.2 2.2 4.5-4.5" />
-						</svg>
-						<div class="card-row__body">
-							<span class="card-row__title">Path status <code>..5.u.S</code></span>
-							<span class="card-row__sub">…</span>
-						</div>
-					</div>
 					<details>
 						<summary class="card-row">
 							<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
@@ -554,99 +545,54 @@
 			</section>
 
 			<section class="tab-panel" data-panel="tools" id="page-tools" aria-label="Tools" hidden>
-				<div class="button-group" role="tablist" aria-label="Tools">
-					<button role="tab" data-tab="info" aria-controls="page-info" aria-selected="true">Diagnostics</button>
-					<button role="tab" data-tab="advanced" aria-controls="page-advanced" aria-selected="false" tabindex="-1">Maintenance</button>
+				<h2 class="section-label">Logging</h2>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title" id="nano_logs-label">Nano logs</span>
+							<span class="card-row__sub">Record module activity.</span>
+						</div>
+						<input type="checkbox" role="switch" id="nano_logs" aria-labelledby="nano_logs-label" />
+					</div>
+
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title" id="enable_log-label">SUSFS kernel logs</span>
+							<span class="card-row__sub">Record SUSFS activity in the kernel log.</span>
+						</div>
+						<input type="checkbox" role="switch" id="enable_log" aria-labelledby="enable_log-label" />
+					</div>
 				</div>
-				<section role="tabpanel" data-panel="info" id="page-info" aria-label="Diagnostics">
-					<h2 class="section-label">Logging</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="nano_logs-label">Nano logs</span>
-								<span class="card-row__sub">Record module activity.</span>
-							</div>
-							<input type="checkbox" role="switch" id="nano_logs" aria-labelledby="nano_logs-label" />
+
+				<h2 class="section-label">Nano log output</h2>
+				<div class="card-group">
+					<div class="mono-block" id="logs" tabindex="0" aria-label="Nano log output"></div>
+				</div>
+
+				<h2 class="section-label">Suspicious mounts</h2>
+				<div class="card-group">
+					<div class="mono-block" id="suspicious_mounts" tabindex="0" aria-label="Suspicious mounts"></div>
+				</div>
+
+				<h2 class="section-label">Reset</h2>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__title">Restore default settings</span>
+							<span class="card-row__sub">Saved rules and exceptions are kept.</span>
 						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="enable_log-label">SUSFS kernel logs</span>
-								<span class="card-row__sub">Record SUSFS activity in the kernel log.</span>
-							</div>
-							<input type="checkbox" role="switch" id="enable_log" aria-labelledby="enable_log-label" />
-						</div>
+						<button class="action tonal" id="reset_settings">Reset</button>
 					</div>
+				</div>
 
-					<h2 class="section-label">Nano log output</h2>
-					<div class="card-group">
-						<div class="mono-block" id="logs" tabindex="0" aria-label="Nano log output"></div>
-					</div>
-
-					<h2 class="section-label">Suspicious mounts</h2>
-					<div class="card-group">
-						<div class="mono-block" id="suspicious_mounts" tabindex="0" aria-label="Suspicious mounts"></div>
-					</div>
-				</section>
-
-				<section role="tabpanel" data-panel="advanced" id="page-advanced" aria-label="Maintenance" hidden>
-					<h2 class="section-label">File system</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="fix_data_local_tmp_inconsistencies-label">Fix /data/local/tmp inconsistencies</span>
-							</div>
-							<input type="checkbox" role="switch" id="fix_data_local_tmp_inconsistencies" aria-labelledby="fix_data_local_tmp_inconsistencies-label" />
-						</div>
-					</div>
-
-					<h2 class="section-label">Directory cleanup</h2>
-					<div class="card-group">
-						<div class="notice">
-							<strong>Files are permanently deleted</strong>
-							<span>Both options delete matching folders under Android/data, Android/media and Android/obb, including their contents. Back up your files first.</span>
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_ksu_directories-label">Delete KernelSU app folders</span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_ksu_directories" aria-labelledby="hide_ksu_directories-label" />
-						</div>
-
-						<details>
-							<summary class="card-row"><span class="card-row__title">Other app folders</span></summary>
-							<div class="field-stack">
-								<span class="card-row__sub">Enter one package name per line. Nano also deletes matching folders if they are recreated.</span>
-								<label class="field">
-									<textarea id="remove_sus_dir_sdcard_android_data_media_obb_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-									<span>Package names</span>
-								</label>
-								<div class="btn-row"><button class="action" id="remove_sus_dir_sdcard_android_data_media_obb_apply_button">Apply</button></div>
-							</div>
-						</details>
-					</div>
-
-					<h2 class="section-label">Reset</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title">Restore default settings</span>
-								<span class="card-row__sub">Saved rule lists are kept.</span>
-							</div>
-							<button class="action tonal" id="reset_settings">Reset</button>
-						</div>
-					</div>
-
-					<dialog id="dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
-						<h2 id="reset-title">Reset Nano settings?</h2>
-						<p id="reset-description">This restores the default configuration. Saved rule lists and folder cleanup lists will not change.</p>
-						<form method="dialog" class="btn-row">
-							<button class="action tonal" value="cancel" autofocus>Cancel</button>
-							<button class="action danger" value="confirm">Reset</button>
-						</form>
-					</dialog>
-				</section>
+				<dialog id="dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+					<h2 id="reset-title">Reset Nano settings?</h2>
+					<p id="reset-description">This restores the default configuration. Saved rules and exceptions will not change.</p>
+					<form method="dialog" class="btn-row">
+						<button class="action tonal" value="cancel" autofocus>Cancel</button>
+						<button class="action danger" value="confirm">Reset</button>
+					</form>
+				</dialog>
 			</section>
 		</main>
 
