@@ -18,6 +18,17 @@ if [[ ! -d /storage/emulated/0/Android ]]; then
 	config_paths_hiding__non_standard_sdcard=0
 	config_paths_hiding__non_standard_sdcard_android=0
 	post_boot_status="Shared storage unavailable"
+else
+	# Remove legacy SUSFS marker directories once after shared storage is ready.
+	for marker in \
+		/storage/emulated/0/..5.u.S \
+		/storage/emulated/0/Android/data/..5.u.S \
+		/storage/emulated/0/Android/media/..5.u.S \
+		/storage/emulated/0/Android/obb/..5.u.S; do
+		if [[ -e "${marker}" || -L "${marker}" ]]; then
+			rm -rf "${marker}"
+		fi
+	done
 fi
 
 # Spoof System Properties

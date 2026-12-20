@@ -21,7 +21,7 @@ If `susfs4ksu`, `susfs_manager`, or `ReSuSFS` is enabled, the installer stops an
 
 **Tools** lets you configure logging, view Nano logs, inspect suspicious mounts, and reset settings. Resetting settings keeps your saved rules and exceptions.
 
-At boot, Nano waits up to two minutes for shared storage. If it is still locked, Nano skips the shared storage scans for that boot and reports **Shared storage unavailable** in KernelSU. Your saved settings stay unchanged.
+At boot, Nano waits up to two minutes for shared storage. If it is still locked, Nano skips the shared storage scans for that boot and reports **Shared storage unavailable** in KernelSU. Your saved settings stay unchanged. When shared storage is ready, Nano removes any `..5.u.S` directories from the shared storage root and `Android/data`, `Android/media`, and `Android/obb` once during boot.
 
 Nano stores its settings in `/data/adb/nano/config.sh` and custom rules in the same directory. Uninstalling Nano deletes that directory. Back it up first if you want to keep your configuration.
 
