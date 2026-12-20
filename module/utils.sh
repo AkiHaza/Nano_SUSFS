@@ -6,6 +6,12 @@ SUSFS_BIN="${DEST_BIN_DIR}/susfs"
 PERSISTENT_DIR=/data/adb/nano
 PATH="${DEST_BIN_DIR}:$PATH"
 
+# Do not replace a compatibility command provided by another module.
+link_ksu_susfs() {
+	local link="${DEST_BIN_DIR}/ksu_susfs"
+	[[ -e "${link}" || -L "${link}" ]] || ln -s "${SUSFS_BIN}" "${link}"
+}
+
 ## nano_clone_perm <file/or/dir/perm/to/be/changed> <file/or/dir/to/clone/from>
 nano_clone_perm() {
 	# Always use busybox to maintain consistency

@@ -11,9 +11,11 @@ Nano aims to keep SUSFS configuration simple. Future changes will focus on makin
 
 ## Installation and setup
 
-> **Before installing**, back up any settings you want to keep. Nano uses its own configuration directory and does not import settings from other modules. The installer disables `susfs4ksu`, `susfs_manager`, and `ReSuSFS` if present.
+> **Before installing**, back up any settings you want to keep. Nano does not import settings from other modules.
 
-1. Install the Nano ZIP in KernelSU Manager and reboot your device.
+If `susfs4ksu`, `susfs_manager`, or `ReSuSFS` is enabled, the installer stops and lists the conflicts without changing those modules. Disable the listed modules in KernelSU Manager before retrying.
+
+1. Install the Nano ZIP in KernelSU Manager. Reboot after each installation or upgrade.
 2. Open Nano's WebUI from the module list. Review enabled kernel features on **Home**, then open **SUSFS** to adjust settings and edit rules.
 3. After editing custom rules, tap **APPLY** to save them. Some changes take effect immediately. Others require a reboot.
 

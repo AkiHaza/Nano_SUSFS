@@ -2,13 +2,12 @@
 # shellcheck disable=SC2154
 MODDIR=${0%/*}
 source "${MODDIR}/utils.sh" || exit 1
-SUSFS_VARIANT=$(${SUSFS_BIN} show variant)
 [[ -e "${PERSISTENT_DIR}/config.sh" ]] && source "${PERSISTENT_DIR}/config.sh"
 
 # Restore SUSFS binary
 cp -pf "${PERSISTENT_DIR}/susfs" "${DEST_BIN_DIR}"
-ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/sus"       # For development
-ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
+link_ksu_susfs
+SUSFS_VARIANT=$("${SUSFS_BIN}" show variant)
 
 # Clear logs
 true > "${PERSISTENT_DIR}/log.txt"
