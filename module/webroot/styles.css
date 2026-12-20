@@ -1,4 +1,5 @@
 @import './theme.css';
+@import './expressive.css';
 
 *,
 *::before,
@@ -120,8 +121,8 @@ html {
 .card-group {
 	display: flex;
 	flex-direction: column;
-	gap: 3px;
-	border-radius: 22px;
+	gap: var(--group-gap);
+	border-radius: var(--group-corner);
 	overflow: hidden;
 }
 
@@ -132,7 +133,7 @@ html {
 	gap: 14px;
 	min-height: 62px;
 	background: var(--card);
-	border-radius: 5px;
+	border-radius: var(--item-corner);
 }
 
 .card-row__body {
@@ -152,10 +153,6 @@ html {
 .card-row__sub {
 	font-size: 0.875rem;
 	color: var(--muted);
-}
-
-md-switch {
-	flex: none;
 }
 
 /* Device overview */
@@ -239,6 +236,14 @@ code {
 
 summary {
 	list-style: none;
+	user-select: none;
+	transition: border-radius var(--motion-spatial), background-color var(--motion-effects);
+}
+
+summary.card-row:active {
+	border-radius: var(--group-corner);
+	background: var(--md-sys-color-surface-container-highest);
+	transition-duration: var(--press-duration);
 }
 
 summary::-webkit-details-marker {
@@ -250,16 +255,16 @@ summary::after {
 	width: 9px;
 	height: 9px;
 	flex: none;
-	margin: -4px 3px 0 0;
+	margin-right: 3px;
 	border-right: 2px solid;
 	border-bottom: 2px solid;
-	transform: rotate(45deg);
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform var(--motion-spatial);
 	color: var(--muted);
 }
 
 details[open] > summary::after {
-	transform: rotate(225deg);
-	margin-top: 4px;
+	transform: translateY(2px) rotate(225deg);
 }
 
 .mono-block {
@@ -361,7 +366,7 @@ summary.card-row .card-row__title {
 	grid-template-columns: minmax(0, 1fr);
 	gap: 14px;
 	background: var(--card);
-	border-radius: 5px;
+	border-radius: var(--item-corner);
 	padding: var(--row-padding);
 }
 
@@ -394,7 +399,7 @@ md-outlined-text-field {
 .notice {
 	background: var(--md-sys-color-error-container);
 	color: var(--md-sys-color-on-error-container);
-	border-radius: 5px;
+	border-radius: var(--item-corner);
 }
 
 .notice strong {
@@ -420,7 +425,7 @@ md-outlined-text-field {
 
 /* Rule editor */
 .rule-editor {
-	border-radius: 22px;
+	border-radius: var(--group-corner);
 	background: var(--card);
 	overflow: hidden;
 }

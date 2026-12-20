@@ -238,7 +238,7 @@ function renderConfig(text) {
 
 		const value = configValues[configId]
 		if (value !== undefined) {
-			element.selected = parseInt(value) === 1
+			element.checked = parseInt(value) === 1
 		}
 	})
 }
@@ -256,8 +256,8 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		if (!element) return
 
 		element.addEventListener('change', () => {
-			updateConfig(`config_${id}`, Number(element.selected))
-			if (action) action(element.selected)
+			updateConfig(`config_${id}`, Number(element.checked))
+			if (action) action(element.checked)
 		})
 	})
 
@@ -466,7 +466,7 @@ function bindNavigation() {
 	document.addEventListener(
 		'touchstart',
 		(event) => {
-			const control = event.target.closest('button, a, md-switch, md-tabs, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
+			const control = event.target.closest('button, a, input, md-tabs, md-dialog, md-filled-button, md-outlined-button, md-outlined-text-field:focus-within')
 			start = !control && event.touches.length === 1 ? event.touches[0] : null
 		},
 		{ passive: true },

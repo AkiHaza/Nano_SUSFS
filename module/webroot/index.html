@@ -175,7 +175,7 @@
 							<span class="card-row__title" id="hide_sus_mnts_for_non_su_procs-label">Hide suspicious mounts</span>
 							<span class="card-row__sub">For non-SU processes.</span>
 						</div>
-						<md-switch icons id="hide_sus_mnts_for_non_su_procs" aria-labelledby="hide_sus_mnts_for_non_su_procs-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_sus_mnts_for_non_su_procs" aria-labelledby="hide_sus_mnts_for_non_su_procs-label" />
 					</div>
 
 					<div class="card-row">
@@ -183,7 +183,7 @@
 							<span class="card-row__title" id="enable_avc_log_spoofing-label">AVC log spoofing</span>
 							<span class="card-row__sub">Modified logs can make SELinux permission issues harder to diagnose.</span>
 						</div>
-						<md-switch icons id="enable_avc_log_spoofing" aria-labelledby="enable_avc_log_spoofing-label"></md-switch>
+						<input type="checkbox" role="switch" id="enable_avc_log_spoofing" aria-labelledby="enable_avc_log_spoofing-label" />
 					</div>
 				</div>
 
@@ -299,7 +299,7 @@
 							<span class="card-row__title" id="hide_third_party_apps-label">Hide third-party apps</span>
 							<span class="card-row__sub">Requires HMA-OSS.</span>
 						</div>
-						<md-switch icons id="hide_third_party_apps" aria-labelledby="hide_third_party_apps-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_third_party_apps" aria-labelledby="hide_third_party_apps-label" />
 					</div>
 
 					<div class="card-row">
@@ -307,7 +307,7 @@
 							<span class="card-row__title" id="hide_all_apps_with_uid_10000_and_above-label">Hide apps with UID ≥ 10000</span>
 							<span class="card-row__sub">Requires HMA-OSS.</span>
 						</div>
-						<md-switch icons id="hide_all_apps_with_uid_10000_and_above" aria-labelledby="hide_all_apps_with_uid_10000_and_above-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_all_apps_with_uid_10000_and_above" aria-labelledby="hide_all_apps_with_uid_10000_and_above-label" />
 					</div>
 
 					<div class="card-row">
@@ -315,7 +315,7 @@
 							<span class="card-row__title" id="hide_vector_injection-label">Hide Vector Injection</span>
 							<span class="card-row__sub">Xposed Framework</span>
 						</div>
-						<md-switch icons id="hide_vector_injection" aria-labelledby="hide_vector_injection-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_vector_injection" aria-labelledby="hide_vector_injection-label" />
 					</div>
 				</div>
 
@@ -326,21 +326,21 @@
 							<span class="card-row__title" id="hide_custom_recovery-label">Hide custom recovery</span>
 							<span class="card-row__sub">TWRP and OrangeFox</span>
 						</div>
-						<md-switch icons id="hide_custom_recovery" aria-labelledby="hide_custom_recovery-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_custom_recovery" aria-labelledby="hide_custom_recovery-label" />
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
 							<span class="card-row__title" id="hide_oem_unlocking_toggle-label">Hide OEM unlocking toggle</span>
 						</div>
-						<md-switch icons id="hide_oem_unlocking_toggle" aria-labelledby="hide_oem_unlocking_toggle-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_oem_unlocking_toggle" aria-labelledby="hide_oem_unlocking_toggle-label" />
 					</div>
 
 					<div class="card-row">
 						<div class="card-row__body">
 							<span class="card-row__title" id="hide_suspicious_pty-label">Hide suspicious PTYs</span>
 						</div>
-						<md-switch icons id="hide_suspicious_pty" aria-labelledby="hide_suspicious_pty-label"></md-switch>
+						<input type="checkbox" role="switch" id="hide_suspicious_pty" aria-labelledby="hide_suspicious_pty-label" />
 					</div>
 				</div>
 
@@ -350,7 +350,7 @@
 						<div class="card-row__body">
 							<span class="card-row__title" id="paths_hiding__data_local_tmp-label">Hide /data/local/tmp paths</span>
 						</div>
-						<md-switch icons id="paths_hiding__data_local_tmp" aria-labelledby="paths_hiding__data_local_tmp-label"></md-switch>
+						<input type="checkbox" role="switch" id="paths_hiding__data_local_tmp" aria-labelledby="paths_hiding__data_local_tmp-label" />
 					</div>
 
 					<details>
@@ -369,7 +369,7 @@
 						<div class="card-row__body">
 							<span class="card-row__title" id="paths_hiding__non_standard_sdcard-label">Hide non-standard /sdcard paths</span>
 						</div>
-						<md-switch icons id="paths_hiding__non_standard_sdcard" aria-labelledby="paths_hiding__non_standard_sdcard-label"></md-switch>
+						<input type="checkbox" role="switch" id="paths_hiding__non_standard_sdcard" aria-labelledby="paths_hiding__non_standard_sdcard-label" />
 					</div>
 
 					<details>
@@ -387,7 +387,7 @@
 							<span class="card-row__title" id="paths_hiding__non_standard_sdcard_android-label">Hide non-standard /sdcard/Android paths</span>
 							<span class="card-row__sub">Standard folders: data, media and obb.</span>
 						</div>
-						<md-switch icons id="paths_hiding__non_standard_sdcard_android" aria-labelledby="paths_hiding__non_standard_sdcard_android-label"></md-switch>
+						<input type="checkbox" role="switch" id="paths_hiding__non_standard_sdcard_android" aria-labelledby="paths_hiding__non_standard_sdcard_android-label" />
 					</div>
 				</div>
 			</section>
@@ -405,21 +405,21 @@
 							<div class="card-row__body">
 								<span class="card-row__title" id="developer_options-label">Developer options</span>
 							</div>
-							<md-switch icons id="developer_options" aria-labelledby="developer_options-label"></md-switch>
+							<input type="checkbox" role="switch" id="developer_options" aria-labelledby="developer_options-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="usb_debugging-label">USB debugging</span>
 							</div>
-							<md-switch icons id="usb_debugging" aria-labelledby="usb_debugging-label"></md-switch>
+							<input type="checkbox" role="switch" id="usb_debugging" aria-labelledby="usb_debugging-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="wireless_debugging-label">Wireless debugging</span>
 							</div>
-							<md-switch icons id="wireless_debugging" aria-labelledby="wireless_debugging-label"></md-switch>
+							<input type="checkbox" role="switch" id="wireless_debugging" aria-labelledby="wireless_debugging-label" />
 						</div>
 					</div>
 
@@ -430,7 +430,7 @@
 								<span class="card-row__title" id="shrink_buffer_size-label">Limit Logcat buffer</span>
 								<span class="card-row__sub">Set the buffer size to 64 KiB.</span>
 							</div>
-							<md-switch icons id="shrink_buffer_size" aria-labelledby="shrink_buffer_size-label"></md-switch>
+							<input type="checkbox" role="switch" id="shrink_buffer_size" aria-labelledby="shrink_buffer_size-label" />
 						</div>
 
 						<div class="card-row">
@@ -438,7 +438,7 @@
 								<span class="card-row__title" id="disable_child_process_restrictions-label">Disable child process restrictions</span>
 								<span class="card-row__sub">Remove resource limits for app child processes.</span>
 							</div>
-							<md-switch icons id="disable_child_process_restrictions" aria-labelledby="disable_child_process_restrictions-label"></md-switch>
+							<input type="checkbox" role="switch" id="disable_child_process_restrictions" aria-labelledby="disable_child_process_restrictions-label" />
 						</div>
 					</div>
 				</section>
@@ -451,7 +451,7 @@
 								<span class="card-row__title" id="spoof_uname-label">Automatic uname</span>
 								<span class="card-row__sub">Kernel release and version.</span>
 							</div>
-							<md-switch icons id="spoof_uname" aria-labelledby="spoof_uname-label"></md-switch>
+							<input type="checkbox" role="switch" id="spoof_uname" aria-labelledby="spoof_uname-label" />
 						</div>
 
 						<div class="card-row">
@@ -459,7 +459,7 @@
 								<span class="card-row__title" id="custom_spoof_uname-label">Custom uname</span>
 								<span class="card-row__sub">Custom values take priority over automatic values.</span>
 							</div>
-							<md-switch icons id="custom_spoof_uname" aria-labelledby="custom_spoof_uname-label"></md-switch>
+							<input type="checkbox" role="switch" id="custom_spoof_uname" aria-labelledby="custom_spoof_uname-label" />
 						</div>
 
 						<div class="field-stack">
@@ -478,7 +478,7 @@
 							<div class="card-row__body">
 								<span class="card-row__title" id="spoof_system_properties-label">Spoof system properties</span>
 							</div>
-							<md-switch icons id="spoof_system_properties" aria-labelledby="spoof_system_properties-label"></md-switch>
+							<input type="checkbox" role="switch" id="spoof_system_properties" aria-labelledby="spoof_system_properties-label" />
 						</div>
 
 						<div class="card-row">
@@ -486,7 +486,7 @@
 								<span class="card-row__title" id="spoof_cmdline_or_bootconfig-label">Spoof boot configuration</span>
 								<span class="card-row__sub">/proc/cmdline or /proc/bootconfig</span>
 							</div>
-							<md-switch icons id="spoof_cmdline_or_bootconfig" aria-labelledby="spoof_cmdline_or_bootconfig-label"></md-switch>
+							<input type="checkbox" role="switch" id="spoof_cmdline_or_bootconfig" aria-labelledby="spoof_cmdline_or_bootconfig-label" />
 						</div>
 					</div>
 
@@ -507,21 +507,21 @@
 								<span class="card-row__title" id="hide_custom_rom_paths-label">Hide custom ROM paths</span>
 								<span class="card-row__sub">Some apps may stop working with this setting.</span>
 							</div>
-							<md-switch icons id="hide_custom_rom_paths" aria-labelledby="hide_custom_rom_paths-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_custom_rom_paths" aria-labelledby="hide_custom_rom_paths-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="hide_custom_rom_paths_2-label">Hide custom ROM paths (extended)</span>
 							</div>
-							<md-switch icons id="hide_custom_rom_paths_2" aria-labelledby="hide_custom_rom_paths_2-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_custom_rom_paths_2" aria-labelledby="hide_custom_rom_paths_2-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="hide_addon_d-label">Hide /system/addon.d</span>
 							</div>
-							<md-switch icons id="hide_addon_d" aria-labelledby="hide_addon_d-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_addon_d" aria-labelledby="hide_addon_d-label" />
 						</div>
 					</div>
 
@@ -531,21 +531,21 @@
 							<div class="card-row__body">
 								<span class="card-row__title" id="hide_lineage_strings-label">Hide LineageOS strings</span>
 							</div>
-							<md-switch icons id="hide_lineage_strings" aria-labelledby="hide_lineage_strings-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_lineage_strings" aria-labelledby="hide_lineage_strings-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="rom_props-label">Remove custom ROM properties</span>
 							</div>
-							<md-switch icons id="rom_props" aria-labelledby="rom_props-label"></md-switch>
+							<input type="checkbox" role="switch" id="rom_props" aria-labelledby="rom_props-label" />
 						</div>
 
 						<div class="card-row">
 							<div class="card-row__body">
 								<span class="card-row__title" id="pif_props-label">Remove Play Integrity Fix properties</span>
 							</div>
-							<md-switch icons id="pif_props" aria-labelledby="pif_props-label"></md-switch>
+							<input type="checkbox" role="switch" id="pif_props" aria-labelledby="pif_props-label" />
 						</div>
 					</div>
 
@@ -556,7 +556,7 @@
 								<span class="card-row__title" id="spoof_hosts-label">Spoof hosts file</span>
 								<span class="card-row__sub">/system/etc/hosts</span>
 							</div>
-							<md-switch icons id="spoof_hosts" aria-labelledby="spoof_hosts-label"></md-switch>
+							<input type="checkbox" role="switch" id="spoof_hosts" aria-labelledby="spoof_hosts-label" />
 						</div>
 
 						<div class="card-row">
@@ -564,7 +564,7 @@
 								<span class="card-row__title" id="spoof_libstagefright-label">Spoof libstagefright.so</span>
 								<span class="card-row__sub">/system/lib64/libstagefright.so</span>
 							</div>
-							<md-switch icons id="spoof_libstagefright" aria-labelledby="spoof_libstagefright-label"></md-switch>
+							<input type="checkbox" role="switch" id="spoof_libstagefright" aria-labelledby="spoof_libstagefright-label" />
 						</div>
 
 						<div class="card-row">
@@ -572,7 +572,7 @@
 								<span class="card-row__title" id="hide_framework_res_apk-label">Hide framework-res.apk</span>
 								<span class="card-row__sub"><span class="chip-exp">Experimental</span></span>
 							</div>
-							<md-switch icons id="hide_framework_res_apk" aria-labelledby="hide_framework_res_apk-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_framework_res_apk" aria-labelledby="hide_framework_res_apk-label" />
 						</div>
 					</div>
 				</section>
@@ -591,7 +591,7 @@
 								<span class="card-row__title" id="nano_logs-label">Nano logs</span>
 								<span class="card-row__sub">Record module activity.</span>
 							</div>
-							<md-switch icons id="nano_logs" aria-labelledby="nano_logs-label"></md-switch>
+							<input type="checkbox" role="switch" id="nano_logs" aria-labelledby="nano_logs-label" />
 						</div>
 
 						<div class="card-row">
@@ -599,7 +599,7 @@
 								<span class="card-row__title" id="enable_log-label">SUSFS kernel logs</span>
 								<span class="card-row__sub">Record SUSFS activity in the kernel log.</span>
 							</div>
-							<md-switch icons id="enable_log" aria-labelledby="enable_log-label"></md-switch>
+							<input type="checkbox" role="switch" id="enable_log" aria-labelledby="enable_log-label" />
 						</div>
 					</div>
 
@@ -621,7 +621,7 @@
 							<div class="card-row__body">
 								<span class="card-row__title" id="fix_data_local_tmp_inconsistencies-label">Fix /data/local/tmp inconsistencies</span>
 							</div>
-							<md-switch icons id="fix_data_local_tmp_inconsistencies" aria-labelledby="fix_data_local_tmp_inconsistencies-label"></md-switch>
+							<input type="checkbox" role="switch" id="fix_data_local_tmp_inconsistencies" aria-labelledby="fix_data_local_tmp_inconsistencies-label" />
 						</div>
 					</div>
 
@@ -636,7 +636,7 @@
 							<div class="card-row__body">
 								<span class="card-row__title" id="hide_ksu_directories-label">Delete KernelSU app folders</span>
 							</div>
-							<md-switch icons id="hide_ksu_directories" aria-labelledby="hide_ksu_directories-label"></md-switch>
+							<input type="checkbox" role="switch" id="hide_ksu_directories" aria-labelledby="hide_ksu_directories-label" />
 						</div>
 
 						<details>
