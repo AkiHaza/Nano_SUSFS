@@ -8,26 +8,8 @@ const configs = [
 		action: (enabled) => setFeature(`susfs hide_sus_mnts_for_non_su_procs ${enabled ? 1 : 0}`),
 	},
 	{
-		id: 'developer_options',
-		action: (enabled) => setFeature(`settings put global development_settings_enabled ${enabled ? 1 : 0}`),
-	},
-	{
-		id: 'usb_debugging',
-		action: (enabled) => setFeature(`settings put global adb_enabled ${enabled ? 1 : 0}`),
-	},
-	{
-		id: 'wireless_debugging',
-		action: (enabled) => setFeature(`settings put global adb_wifi_enabled ${enabled ? 1 : 0}`),
-	},
-	{
 		id: 'hide_oem_unlocking_toggle',
 		action: (enabled) => setFeature(`resetprop -n ro.oem_unlock_supported ${enabled ? 0 : 1}`),
-	},
-	{
-		id: 'disable_child_process_restrictions',
-		action: (enabled) => {
-			setFeature(`resetprop -n persist.sys.fflag.override.settings_enable_monitor_phantom_procs ${enabled ? false : true}`)
-		},
 	},
 	{ id: 'pif_props' },
 	{ id: 'rom_props' },
@@ -36,7 +18,6 @@ const configs = [
 	{ id: 'spoof_uname' },
 	{ id: 'spoof_hosts' },
 	{ id: 'hide_addon_d' },
-	{ id: 'shrink_buffer_size' },
 	{ id: 'custom_spoof_uname' },
 	{ id: 'hide_suspicious_pty' },
 	{ id: 'hide_custom_recovery' },
@@ -119,17 +100,6 @@ exec('resetprop ro.product.manufacturer && resetprop ro.product.model && resetpr
 		container.innerText = includeBrand ? [manufacturer, name].join(' ').trim() : name
 		document.getElementById('device-code').innerText = code || ''
 	})
-})
-
-// Load Custom ROM Status
-exec('[[ -n "$(find /system -iname "*lineage*")" ]] && echo "Yes" || echo "No"').then((result) => {
-	const container = document.querySelector('#custom-rom .card-row__sub')
-
-	if (result.errno !== 0) {
-		container.innerText = 'Failed to load'
-		return
-	}
-	container.innerText = result.stdout.trim()
 })
 
 // Load ..5.u.S Status

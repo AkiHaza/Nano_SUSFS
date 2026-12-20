@@ -380,32 +380,6 @@ if [[ "${config_hide_all_apps_with_uid_10000_and_above}" == "1" ]]; then
 	${SUSFS_BIN} set_priority_uid_filter "${packages}"
 fi
 
-# Developer Options
-if [[ "${config_developer_options}" == "1" ]]; then
-	settings put global development_settings_enabled 1
-elif [[ "${config_developer_options}" == "0" ]]; then
-	settings put global development_settings_enabled 0
-fi
-
-# USB Debugging
-if [[ "${config_usb_debugging}" == "1" ]]; then
-	settings put global adb_enabled 1
-elif [[ "${config_usb_debugging}" == "0" ]]; then
-	settings put global adb_enabled 0
-fi
-
-# Wireless Debugging
-if [[ "${config_wireless_debugging}" == "1" ]]; then
-	settings put global adb_wifi_enabled 1
-elif [[ "${config_wireless_debugging}" == "0" ]]; then
-	settings put global adb_wifi_enabled 0
-fi
-
-# Disable Child Process Restrictions
-if [[ "${config_disable_child_process_restrictions}" == "1" ]]; then
-	resetprop -n persist.sys.fflag.override.settings_enable_monitor_phantom_procs false
-fi
-
 # Hide OEM unlocking toggle
 if [[ "${config_hide_oem_unlocking_toggle}" == "1" ]]; then
 	if_prop_exits_resetprop_n "ro.oem_unlock_supported" "0"

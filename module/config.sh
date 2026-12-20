@@ -5,7 +5,6 @@ config_paths_hiding__non_standard_sdcard=0
 config_paths_hiding__non_standard_sdcard_android=1
 
 config_spoof_uname=1
-config_shrink_buffer_size=1
 config_hide_custom_recovery=1
 config_hide_ksu_directories=1
 config_hide_third_party_apps=1
@@ -13,7 +12,6 @@ config_enable_avc_log_spoofing=1
 config_hide_sus_mnts_for_non_su_procs=1
 config_fix_data_local_tmp_inconsistencies=1
 config_spoof_system_properties=1
-config_disable_child_process_restrictions=1
 config_hide_oem_unlocking_toggle=1
 config_hide_vector_injection=1
 
@@ -23,10 +21,7 @@ config_nano_logs=0
 config_enable_log=0
 config_spoof_hosts=0
 config_hide_addon_d=0
-config_usb_debugging=0
-config_developer_options=0
 config_custom_spoof_uname=0
-config_wireless_debugging=0
 config_hide_suspicious_pty=0
 config_hide_lineage_strings=0
 config_spoof_libstagefright=0

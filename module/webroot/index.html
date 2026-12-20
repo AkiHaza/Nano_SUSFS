@@ -114,15 +114,6 @@
 							<span class="card-row__sub">…</span>
 						</div>
 					</div>
-					<div class="card-row" id="custom-rom">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-							<path d="M5 4h14l2 11v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3L5 4ZM3.3 14h17.4M7 17h.1m3 0h.1" />
-						</svg>
-						<div class="card-row__body">
-							<span class="card-row__title">Custom ROM</span>
-							<span class="card-row__sub">…</span>
-						</div>
-					</div>
 					<div class="card-row stacked" id="kernel-version">
 						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
 							<path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
@@ -415,56 +406,10 @@
 
 			<section class="tab-panel" data-panel="system" id="page-system" aria-label="System" hidden>
 				<div class="button-group" role="tablist" aria-label="System settings">
-					<button role="tab" data-tab="android" aria-controls="page-android" aria-selected="true">Android</button>
-					<button role="tab" data-tab="spoofing" aria-controls="page-spoofing" aria-selected="false" tabindex="-1">Spoofing</button>
+					<button role="tab" data-tab="spoofing" aria-controls="page-spoofing" aria-selected="true">Spoofing</button>
 					<button role="tab" data-tab="rom" aria-controls="page-rom" aria-selected="false" tabindex="-1">ROM</button>
 				</div>
-				<section role="tabpanel" data-panel="android" id="page-android" aria-label="Android">
-					<h2 class="section-label">Developer settings</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="developer_options-label">Developer options</span>
-							</div>
-							<input type="checkbox" role="switch" id="developer_options" aria-labelledby="developer_options-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="usb_debugging-label">USB debugging</span>
-							</div>
-							<input type="checkbox" role="switch" id="usb_debugging" aria-labelledby="usb_debugging-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="wireless_debugging-label">Wireless debugging</span>
-							</div>
-							<input type="checkbox" role="switch" id="wireless_debugging" aria-labelledby="wireless_debugging-label" />
-						</div>
-					</div>
-
-					<h2 class="section-label">System resources</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="shrink_buffer_size-label">Limit Logcat buffer</span>
-								<span class="card-row__sub">Set the buffer size to 64 KiB.</span>
-							</div>
-							<input type="checkbox" role="switch" id="shrink_buffer_size" aria-labelledby="shrink_buffer_size-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="disable_child_process_restrictions-label">Disable child process restrictions</span>
-								<span class="card-row__sub">Remove resource limits for app child processes.</span>
-							</div>
-							<input type="checkbox" role="switch" id="disable_child_process_restrictions" aria-labelledby="disable_child_process_restrictions-label" />
-						</div>
-					</div>
-				</section>
-
-				<section role="tabpanel" data-panel="spoofing" id="page-spoofing" aria-label="Spoofing" hidden>
+				<section role="tabpanel" data-panel="spoofing" id="page-spoofing" aria-label="Spoofing">
 					<h2 class="section-label">Kernel identity</h2>
 					<div class="card-group">
 						<div class="card-row">
