@@ -1,6 +1,21 @@
 {
+	"name": "nano-susfs",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node webui/build.js",
+		"preview": "node webui/build.js --serve",
+		"test": "node --test webui/*.test.js"
+	},
 	"devDependencies": {
+		"esbuild": "0.28.2",
 		"prettier": "3.8.2",
 		"prettier-plugin-sh": "0.18.1"
+	},
+	"dependencies": {
+		"@material/material-color-utilities": "0.3.0",
+		"@mdui/icons": "1.0.4",
+		"kernelsu": "3.3.0",
+		"mdui": "2.1.5"
 	}
 }

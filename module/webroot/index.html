@@ -1,601 +1,89 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" class="mdui-theme-auto">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Nano</title>
-		<link rel="stylesheet" href="./styles.css" type="text/css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+		/>
+		<title>Nano-SUSFS</title>
+		<meta name="color-scheme" content="light dark" />
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="./assets/app.css" />
+		<script src="./assets/theme.js"></script>
+		<script defer src="./assets/app.js"></script>
 	</head>
-
 	<body>
-		<header class="app-header">
-			<a class="brand" href="https://github.com/AkiHaza/Nano_SUSFS">
-				Nano <span class="item-version" id="nano-version">…</span>
-			</a>
-			<a class="project" href="https://gitlab.com/simonpunk/susfs4ksu">
-				SUSFS <span id="susfs-version">…</span>
-				<svg width="15" height="15" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-					<path d="M6 18 18 6M7 6h11v11" />
-				</svg>
-			</a>
-		</header>
-
-		<nav class="tab-bar" id="tab-bar" aria-label="Main navigation">
-			<button class="tab-btn" data-tab="home" aria-controls="page-home" aria-current="page">
-				<span>
-					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-						<path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2H15v-7H9v7H5.5a2 2 0 0 1-2-2v-9Z" />
-					</svg>
-				</span>
-				Home
-			</button>
-			<button class="tab-btn" data-tab="susfs" aria-controls="page-susfs">
-				<span>
-					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-						<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />
-					</svg>
-				</span>
-				SUSFS
-			</button>
-			<button class="tab-btn" data-tab="hiding" aria-controls="page-hiding">
-				<span>
-					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-						<path d="M3 3l18 18M10 5.3A10 10 0 0 1 12 5c5 0 9 5 10 7a18 18 0 0 1-3 4M6 7a16 16 0 0 0-4 5c1 2 5 7 10 7a10 10 0 0 0 5-1.3M10 10a2.83 2.83 0 0 0 4 4" />
-					</svg>
-				</span>
-				Hiding
-			</button>
-			<button class="tab-btn" data-tab="system" aria-controls="page-system">
-				<span>
-					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-						<path d="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
-					</svg>
-				</span>
-				System
-			</button>
-			<button class="tab-btn" data-tab="tools" aria-controls="page-tools">
-				<span>
-					<svg width="23" height="23" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-						<path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 4l1-2h4l1 2 2 1 2.5-.2 2 3.4L20 10.5v3l1.5 2.3-2 3.4L17 19l-2 1-1 2h-4l-1-2-2-1-2.5.2-2-3.4L4 13.5v-3L2.5 8.2l2-3.4L7 5z" />
-					</svg>
-				</span>
-				Tools
-			</button>
-		</nav>
-
-		<main class="preload-hidden">
-			<section class="tab-panel" id="page-home" data-panel="home" aria-label="Home">
-				<div class="device-card" id="device-model">
-					<div class="device-copy">
-						<span class="device-label">
-							<svg width="17" height="17" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-								<path d="M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5ZM11 18.5h2" />
-							</svg>
-							Device
-						</span>
-						<h1 class="card-row__sub">…</h1>
-						<span id="device-code"></span>
-					</div>
-					<svg class="device-art" viewBox="0 0 170 144" fill="none" aria-hidden="true">
-						<defs>
-							<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
-								<circle cx="2" cy="2" r="1.05" fill="currentColor" />
-							</pattern>
-							<linearGradient id="layer" x2="0.8" y2="1">
-								<stop stop-color="var(--md-sys-color-on-primary)" />
-								<stop offset="1" stop-color="var(--md-sys-color-primary-container)" />
-							</linearGradient>
-							<path id="tile" d="M82 20q6-3.5 12 0l44 25q6 3.5 0 7L94 77q-6 3.5-12 0L38 52q-6-3.5 0-7Z" />
-						</defs>
-						<rect width="170" height="144" fill="url(#dots)" opacity=".22" />
-						<g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-							<path d="m-5 106 45-26m-18 39 37-21m65-34 50-29m-66 68 42 24M17 39l34 19" opacity=".55" />
-							<circle cx="22" cy="119" r="3" /><circle cx="150" cy="127" r="3" /><circle cx="17" cy="39" r="3" />
-							<use href="#tile" y="44" fill="currentColor" opacity=".2" />
-							<use href="#tile" y="36" fill="url(#layer)" />
-							<use href="#tile" y="20" fill="currentColor" />
-							<use href="#tile" y="16" fill="currentColor" />
-							<use href="#tile" y="4" fill="var(--md-sys-color-primary-container)" />
-							<use href="#tile" fill="url(#layer)" />
-							<path d="m67 48 21-12 21 12-21 12zM57 43l8-4m46 20 8-4" />
-							<path d="m78 48 10-5.5L98 48l-10 5.5z" fill="currentColor" />
-						</g>
-					</svg>
+		<mdui-top-app-bar role="banner">
+			<mdui-top-app-bar-title><button id="brand" aria-label="设备信息">Nano-SUSFS</button></mdui-top-app-bar-title>
+			<button id="preview" hidden><mdui-icon-desktop-windows--outlined></mdui-icon-desktop-windows--outlined>预览模式</button>
+			<mdui-button-icon id="search" aria-label="搜索设置" title="搜索设置"><mdui-icon-search--rounded></mdui-icon-search--rounded></mdui-button-icon>
+			<mdui-button-icon id="refresh" aria-label="刷新状态和配置" title="刷新状态和配置"><mdui-icon-refresh--rounded></mdui-icon-refresh--rounded></mdui-button-icon>
+			<mdui-dropdown placement="bottom-end">
+				<mdui-button-icon slot="trigger" aria-label="切换主题" title="切换主题">
+					<mdui-icon-dark-mode--outlined class="moon"></mdui-icon-dark-mode--outlined>
+					<mdui-icon-light-mode--outlined class="sun"></mdui-icon-light-mode--outlined>
+				</mdui-button-icon>
+				<mdui-menu id="themes">
+					<mdui-menu-item data-theme="auto"
+						><mdui-icon-brightness-auto--outlined slot="icon"></mdui-icon-brightness-auto--outlined><span data-copy="shell.themeAuto">跟随系统</span></mdui-menu-item
+					>
+					<mdui-menu-item data-theme="light"
+						><mdui-icon-light-mode--outlined slot="icon"></mdui-icon-light-mode--outlined><span data-copy="shell.themeLight">浅色</span></mdui-menu-item
+					>
+					<mdui-menu-item data-theme="dark"
+						><mdui-icon-dark-mode--outlined slot="icon"></mdui-icon-dark-mode--outlined><span data-copy="shell.themeDark">深色</span></mdui-menu-item
+					>
+				</mdui-menu>
+			</mdui-dropdown>
+		</mdui-top-app-bar>
+		<main class="wrap">
+			<div class="layout">
+				<nav aria-label="设置分类">
+					<mdui-card variant="outlined">
+						<mdui-list id="categories"></mdui-list>
+						<mdui-divider></mdui-divider>
+						<mdui-list-item rounded id="about"><mdui-icon-info--outlined slot="icon"></mdui-icon-info--outlined>关于 Nano-SUSFS</mdui-list-item>
+					</mdui-card>
+				</nav>
+				<div id="settings">
+					<div id="load-error" role="alert" hidden><span></span><mdui-button id="retry" variant="text">重试</mdui-button></div>
+					<div id="groups"></div>
 				</div>
-
-				<h2 class="section-label">System</h2>
-				<div class="card-group overview">
-					<div class="card-row" id="android-version">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-							<path d="M3 16a9 9 0 0 1 18 0H3ZM7.5 8.2 5.6 5m10.9 3.2L18.4 5M8 12.4v.3m8-.3v.3" />
-						</svg>
-						<div class="card-row__body">
-							<span class="card-row__title">Android version</span>
-							<span class="card-row__sub">…</span>
-						</div>
+				<section id="device-page" aria-labelledby="device-title" hidden>
+					<div class="device-page-heading">
+						<mdui-button-icon id="device-back" aria-label="返回设置" title="返回设置">
+							<mdui-icon-arrow-back--rounded></mdui-icon-arrow-back--rounded>
+						</mdui-button-icon>
+						<h1 id="device-title" tabindex="-1">设备信息</h1>
 					</div>
-					<div class="card-row stacked" id="kernel-version">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-							<path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
-						</svg>
-						<div class="card-row__body">
-							<span class="card-row__title">Kernel version</span>
-							<span class="card-row__sub">…</span>
-						</div>
-					</div>
-				</div>
-
-				<h2 class="section-label">SUSFS</h2>
-				<div class="card-group overview">
-					<div class="card-row" id="susfs-variant">
-						<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-							<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />
-						</svg>
-						<div class="card-row__body">
-							<span class="card-row__title">Variant</span>
-							<span class="card-row__sub">…</span>
-						</div>
-					</div>
-					<details>
-						<summary class="card-row">
-							<svg width="22" height="22" viewBox="0 0 24 24" class="icon" aria-hidden="true">
-								<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" />
-							</svg>
-							<span class="card-row__title">Enabled kernel features</span>
-							<span id="feature-count">…</span>
-						</summary>
-						<div class="mono-block" id="kernel-features-container"></div>
-					</details>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="susfs" id="page-susfs" aria-label="SUSFS" hidden>
-				<h2 class="section-label">Built-in features</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_sus_mnts_for_non_su_procs-label">Hide suspicious mounts</span>
-							<span class="card-row__sub">For non-SU processes.</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_sus_mnts_for_non_su_procs" aria-labelledby="hide_sus_mnts_for_non_su_procs-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="enable_avc_log_spoofing-label">AVC log spoofing</span>
-							<span class="card-row__sub">Modified logs can make SELinux permission issues harder to diagnose.</span>
-						</div>
-						<input type="checkbox" role="switch" id="enable_avc_log_spoofing" aria-labelledby="enable_avc_log_spoofing-label" />
-					</div>
-				</div>
-
-				<h2 class="section-label">Custom rules</h2>
-				<div class="rule-editor">
-					<div class="button-group" role="tablist" id="sus_tabs" aria-label="Rule type">
-						<button role="tab" id="tab_sus_map" aria-controls="panel_sus_map" aria-label="SUS MAP" aria-selected="true">Map</button>
-						<button role="tab" id="tab_sus_path" aria-controls="panel_sus_path" aria-label="SUS PATH" aria-selected="false" tabindex="-1">Path</button>
-						<button role="tab" id="tab_sus_path_loop" aria-controls="panel_sus_path_loop" aria-label="SUS PATH LOOP" aria-selected="false" tabindex="-1">Loop</button>
-						<button role="tab" id="tab_open_redirect" aria-controls="panel_open_redirect" aria-label="OPEN_REDIRECT" aria-selected="false" tabindex="-1">Redirect</button>
-						<button role="tab" id="tab_sus_path_uid_filter" aria-controls="panel_sus_path_uid_filter" aria-label="SUS_PATH_UID_FILTER" aria-selected="false" tabindex="-1">UID</button>
-					</div>
-
-					<section class="rule-panel" role="tabpanel" id="panel_sus_map" aria-labelledby="tab_sus_map">
-						<details>
-							<summary>Notes and examples</summary>
-							<div class="reference">
-								<span class="card-row__sub">Added real file path which gets mmapped will be hidden from /proc/self/[maps|smaps|smaps_rollup|map_files|mem|pagemap]</span>
-								<span class="card-row__sub">Important Notes:</span>
-								<span class="card-row__sub">- It does NOT support hiding for anon memory.</span>
-								<span class="card-row__sub">- It does NOT hide any inline hooks or plt hooks cause by the injected library itself</span>
-								<span class="card-row__sub">- It may not be able to evade detections by apps that implement a good injection detection</span>
-								<span class="example">Example:</span>
-								<span class="example">/system/fonts/Roboto-Regular.ttf</span>
-								<span class="example">/data/adb/modules/my_module/zygisk/arm64-v8a.so</span>
-							</div>
-						</details>
-						<label class="field">
-							<textarea id="custom_sus_map_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-							<span>SUS MAP</span>
-						</label>
-					</section>
-
-					<section class="rule-panel" role="tabpanel" id="panel_sus_path" aria-labelledby="tab_sus_path" hidden>
-						<details>
-							<summary>Notes and examples</summary>
-							<div class="reference">
-								<span class="card-row__sub">Added path and all its sub-paths will be hidden for umounted app process from several syscalls</span>
-								<span class="card-row__sub"
-									>Please be reminded that if the target path has upper mounts then make sure the proper layer is added, otherwise it may not be effective for the target
-									process</span
-								>
-								<span class="card-row__sub">For paths that are read-only all the time, add them via 'add_sus_path'</span>
-								<span class="example">Example:</span>
-								<span class="example">/system/addon.d</span>
-								<span class="example">/system/bin/install-recovery.sh</span>
-							</div>
-						</details>
-						<label class="field">
-							<textarea id="custom_sus_path_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-							<span>SUS PATH</span>
-						</label>
-					</section>
-
-					<section class="rule-panel" role="tabpanel" id="panel_sus_path_loop" aria-labelledby="tab_sus_path_loop" hidden>
-						<details>
-							<summary>Notes and examples</summary>
-							<div class="reference">
-								<span class="card-row__sub"
-									>The only difference to add_sus_path is that the added sus_path via this cli will be flagged as SUS_PATH again for the app process when it is being spawned by
-									zygote and marked umounted</span
-								>
-								<span class="card-row__sub">Also it does not check if the path is existed or not, instead it checks for empty string only, so be careful what to add</span>
-								<span class="card-row__sub">For paths that are frequently modified, we can add them via 'add_sus_path_loop'</span>
-								<span class="example">Example:</span>
-								<span class="example">/sdcard/TWRP</span>
-								<span class="example">/data/local/tmp/main.jar</span>
-							</div>
-						</details>
-						<label class="field">
-							<textarea id="custom_sus_path_loop_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-							<span>SUS PATH LOOP</span>
-						</label>
-					</section>
-
-					<section class="rule-panel" role="tabpanel" id="panel_open_redirect" aria-labelledby="tab_open_redirect" hidden>
-						<details>
-							<summary>Notes and examples</summary>
-							<div class="reference">
-								<span class="card-row__sub">Redirect the target path to be opened with user defined path and pre-defined uid scheme</span>
-								<span class="card-row__sub">uid_scheme</span>
-								<span class="card-row__sub">0: Effective for non-app processes (uid &lt; 10000)</span>
-								<span class="card-row__sub">1: Effective for non-su processes of which uid is 0 (All root process but not with su domain)</span>
-								<span class="card-row__sub">2: Effective for non-su processes (Use it carefully!)</span>
-								<span class="card-row__sub">3: Effective for processes that are marked umounted with uid >= 10000 (Use it carefully!)</span>
-								<span class="card-row__sub">4: Effective for processes that are marked umounted (include most of the init spawned process, use it carefully!)</span>
-								<span class="card-row__sub">* Important Notes *</span>
-								<span class="card-row__sub">- Both target_pathname and redirected_pathname must be existed before they can be added to open_redirect</span>
-								<span class="card-row__sub">- Users have to take care of the selinux permission of both target_pathname and redirected_pathname by themselves</span>
-								<span class="card-row__sub">- Only effective for current process that matches the pre-defined uid scheme</span>
-								<span class="example">Example:</span>
-								<span class="example">/system/etc/hosts /data/local/tmp/hosts 3</span>
-							</div>
-						</details>
-						<label class="field">
-							<textarea id="custom_open_redirect_text_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-							<span>OPEN_REDIRECT</span>
-						</label>
-					</section>
-
-					<section class="rule-panel" role="tabpanel" id="panel_sus_path_uid_filter" aria-labelledby="tab_sus_path_uid_filter" hidden>
-						<details>
-							<summary>Notes and examples</summary>
-							<div class="reference">
-								<span class="card-row__sub">Only uids of added package name will be visible to sus paths, and vice versa</span>
-								<span class="card-row__sub">* Important Notes *</span>
-								<span class="card-row__sub">- App uid is resolved from /data/system/packages.list</span>
-								<span class="card-row__sub">- Only effective for all processes with uid >= 10000</span>
-								<span class="example">Example:</span>
-								<span class="example">com.brave.browser</span>
-							</div>
-						</details>
-						<label class="field">
-							<textarea id="custom_sus_path_uid_filter_field" rows="6" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-							<span>SUS_PATH_UID_FILTER</span>
-						</label>
-					</section>
-
-					<div class="btn-row"><button class="action" id="unified_apply_button">Apply</button></div>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="hiding" id="page-hiding" aria-label="Hiding" hidden>
-				<h2 class="section-label">Apps</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_third_party_apps-label">Hide third-party apps</span>
-							<span class="card-row__sub">Requires HMA-OSS.</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_third_party_apps" aria-labelledby="hide_third_party_apps-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_all_apps_with_uid_10000_and_above-label">Hide apps with UID ≥ 10000</span>
-							<span class="card-row__sub">Requires HMA-OSS.</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_all_apps_with_uid_10000_and_above" aria-labelledby="hide_all_apps_with_uid_10000_and_above-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_vector_injection-label">Hide Vector Injection</span>
-							<span class="card-row__sub">Xposed Framework</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_vector_injection" aria-labelledby="hide_vector_injection-label" />
-					</div>
-				</div>
-
-				<h2 class="section-label">System</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_custom_recovery-label">Hide custom recovery</span>
-							<span class="card-row__sub">TWRP and OrangeFox</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_custom_recovery" aria-labelledby="hide_custom_recovery-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_oem_unlocking_toggle-label">Hide OEM unlocking toggle</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_oem_unlocking_toggle" aria-labelledby="hide_oem_unlocking_toggle-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="hide_suspicious_pty-label">Hide suspicious PTYs</span>
-						</div>
-						<input type="checkbox" role="switch" id="hide_suspicious_pty" aria-labelledby="hide_suspicious_pty-label" />
-					</div>
-				</div>
-
-				<h2 class="section-label">Temporary files</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="paths_hiding__data_local_tmp-label">Hide /data/local/tmp paths</span>
-						</div>
-						<input type="checkbox" role="switch" id="paths_hiding__data_local_tmp" aria-labelledby="paths_hiding__data_local_tmp-label" />
-					</div>
-
-					<details>
-						<summary class="card-row"><span class="card-row__title">Path exceptions</span></summary>
-						<div class="field-stack">
-							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
-							<label class="field">
-								<textarea id="data_local_tmp_exceptions_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-								<span>Exceptions</span>
-							</label>
-							<div class="btn-row"><button class="action" id="data_local_tmp_exceptions_apply_button">Apply</button></div>
-						</div>
-					</details>
-				</div>
-
-				<h2 class="section-label">Shared storage</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="paths_hiding__non_standard_sdcard-label">Hide non-standard /sdcard paths</span>
-						</div>
-						<input type="checkbox" role="switch" id="paths_hiding__non_standard_sdcard" aria-labelledby="paths_hiding__non_standard_sdcard-label" />
-					</div>
-
-					<details>
-						<summary class="card-row"><span class="card-row__title">Storage exceptions</span></summary>
-						<div class="field-stack">
-							<span class="card-row__sub">One item per line. Wildcards are supported.</span>
-							<label class="field">
-								<textarea id="hide_non_standard_sdcard_paths_exceptions_text_field" rows="4" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-								<span>Exceptions</span>
-							</label>
-							<div class="btn-row"><button class="action" id="hide_non_standard_sdcard_paths_exceptions_apply_button">Apply</button></div>
-						</div>
-						<p class="note">Standard folders: Alarms, Android, Audiobooks, DCIM, Documents, Download, Movies, Music, Notifications, Pictures, Podcasts, Recordings and Ringtones.</p>
-					</details>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="paths_hiding__non_standard_sdcard_android-label">Hide non-standard /sdcard/Android paths</span>
-							<span class="card-row__sub">Standard folders: data, media and obb.</span>
-						</div>
-						<input type="checkbox" role="switch" id="paths_hiding__non_standard_sdcard_android" aria-labelledby="paths_hiding__non_standard_sdcard_android-label" />
-					</div>
-				</div>
-			</section>
-
-			<section class="tab-panel" data-panel="system" id="page-system" aria-label="System" hidden>
-				<div class="button-group" role="tablist" aria-label="System settings">
-					<button role="tab" data-tab="spoofing" aria-controls="page-spoofing" aria-selected="true">Spoofing</button>
-					<button role="tab" data-tab="rom" aria-controls="page-rom" aria-selected="false" tabindex="-1">ROM</button>
-				</div>
-				<section role="tabpanel" data-panel="spoofing" id="page-spoofing" aria-label="Spoofing">
-					<h2 class="section-label">Kernel identity</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="spoof_uname-label">Automatic uname</span>
-								<span class="card-row__sub">Kernel release and version.</span>
-							</div>
-							<input type="checkbox" role="switch" id="spoof_uname" aria-labelledby="spoof_uname-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="custom_spoof_uname-label">Custom uname</span>
-								<span class="card-row__sub">Custom values take priority over automatic values.</span>
-							</div>
-							<input type="checkbox" role="switch" id="custom_spoof_uname" aria-labelledby="custom_spoof_uname-label" />
-						</div>
-
-						<div class="field-stack">
-							<label class="field">
-								<input id="custom_uname_release" type="text" autocapitalize="off" spellcheck="false" placeholder=" " />
-								<span>Kernel release</span>
-							</label>
-							<label class="field">
-								<input id="custom_uname_version" type="text" autocapitalize="off" spellcheck="false" placeholder=" " />
-								<span>Kernel version</span>
-							</label>
-							<div class="btn-row">
-								<button class="action tonal" id="button_custom_uname_reset">Reset</button>
-								<button class="action" id="button_custom_uname_apply">Apply</button>
-							</div>
-						</div>
-					</div>
-
-					<h2 class="section-label">System properties</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="spoof_system_properties-label">Spoof system properties</span>
-							</div>
-							<input type="checkbox" role="switch" id="spoof_system_properties" aria-labelledby="spoof_system_properties-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="spoof_cmdline_or_bootconfig-label">Spoof boot configuration</span>
-								<span class="card-row__sub">/proc/cmdline or /proc/bootconfig</span>
-							</div>
-							<input type="checkbox" role="switch" id="spoof_cmdline_or_bootconfig" aria-labelledby="spoof_cmdline_or_bootconfig-label" />
-						</div>
-					</div>
-
-					<h2 class="section-label">Verified boot</h2>
-					<div class="card-group">
-						<div class="field-stack">
-							<label class="field">
-								<textarea id="vbh_text_field" rows="3" autocapitalize="off" spellcheck="false" placeholder=" "></textarea>
-								<span>Verified boot hash</span>
-							</label>
-							<div class="btn-row"><button class="action" id="vbh_button">Apply</button></div>
-						</div>
+					<p id="device-loading" role="status">正在读取设备信息</p>
+					<div class="device-cards" hidden>
+						<mdui-card variant="outlined">
+							<h2 id="device-details-title">系统与内核</h2>
+							<mdui-list id="device-details"></mdui-list>
+						</mdui-card>
+						<mdui-card variant="outlined">
+							<h2 id="device-susfs-title">SUSFS</h2>
+							<mdui-list id="device-susfs"></mdui-list>
+						</mdui-card>
+						<mdui-card class="device-features-card" variant="outlined">
+							<h2 id="device-features-title">已启用的内核功能</h2>
+							<mdui-list id="device-features"></mdui-list>
+							<p id="device-features-empty" hidden></p>
+						</mdui-card>
 					</div>
 				</section>
-
-				<section role="tabpanel" data-panel="rom" id="page-rom" aria-label="ROM" hidden>
-					<h2 class="section-label">ROM paths</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_custom_rom_paths-label">Hide custom ROM paths</span>
-								<span class="card-row__sub">Some apps may stop working with this setting.</span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_custom_rom_paths" aria-labelledby="hide_custom_rom_paths-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_custom_rom_paths_2-label">Hide custom ROM paths (extended)</span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_custom_rom_paths_2" aria-labelledby="hide_custom_rom_paths_2-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_addon_d-label">Hide /system/addon.d</span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_addon_d" aria-labelledby="hide_addon_d-label" />
-						</div>
-					</div>
-
-					<h2 class="section-label">Properties and strings</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_lineage_strings-label">Hide LineageOS strings</span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_lineage_strings" aria-labelledby="hide_lineage_strings-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="rom_props-label">Remove custom ROM properties</span>
-							</div>
-							<input type="checkbox" role="switch" id="rom_props" aria-labelledby="rom_props-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="pif_props-label">Remove Play Integrity Fix properties</span>
-							</div>
-							<input type="checkbox" role="switch" id="pif_props" aria-labelledby="pif_props-label" />
-						</div>
-					</div>
-
-					<h2 class="section-label">System files</h2>
-					<div class="card-group">
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="spoof_hosts-label">Spoof hosts file</span>
-								<span class="card-row__sub">/system/etc/hosts</span>
-							</div>
-							<input type="checkbox" role="switch" id="spoof_hosts" aria-labelledby="spoof_hosts-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="spoof_libstagefright-label">Spoof libstagefright.so</span>
-								<span class="card-row__sub">/system/lib64/libstagefright.so</span>
-							</div>
-							<input type="checkbox" role="switch" id="spoof_libstagefright" aria-labelledby="spoof_libstagefright-label" />
-						</div>
-
-						<div class="card-row">
-							<div class="card-row__body">
-								<span class="card-row__title" id="hide_framework_res_apk-label">Hide framework-res.apk</span>
-								<span class="card-row__sub"><span class="chip-exp">Experimental</span></span>
-							</div>
-							<input type="checkbox" role="switch" id="hide_framework_res_apk" aria-labelledby="hide_framework_res_apk-label" />
-						</div>
-					</div>
-				</section>
-			</section>
-
-			<section class="tab-panel" data-panel="tools" id="page-tools" aria-label="Tools" hidden>
-				<h2 class="section-label">Logging</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="nano_logs-label">Nano logs</span>
-							<span class="card-row__sub">Record module activity.</span>
-						</div>
-						<input type="checkbox" role="switch" id="nano_logs" aria-labelledby="nano_logs-label" />
-					</div>
-
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title" id="enable_log-label">SUSFS kernel logs</span>
-							<span class="card-row__sub">Record SUSFS activity in the kernel log.</span>
-						</div>
-						<input type="checkbox" role="switch" id="enable_log" aria-labelledby="enable_log-label" />
-					</div>
-				</div>
-
-				<h2 class="section-label">Nano log output</h2>
-				<div class="card-group">
-					<div class="mono-block" id="logs" tabindex="0" aria-label="Nano log output"></div>
-				</div>
-
-				<h2 class="section-label">Suspicious mounts</h2>
-				<div class="card-group">
-					<div class="mono-block" id="suspicious_mounts" tabindex="0" aria-label="Suspicious mounts"></div>
-				</div>
-
-				<h2 class="section-label">Reset</h2>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="card-row__body">
-							<span class="card-row__title">Restore default settings</span>
-							<span class="card-row__sub">Saved rules and exceptions are kept.</span>
-						</div>
-						<button class="action tonal" id="reset_settings">Reset</button>
-					</div>
-				</div>
-
-				<dialog id="dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
-					<h2 id="reset-title">Reset Nano settings?</h2>
-					<p id="reset-description">This restores the default configuration. Saved rules and exceptions will not change.</p>
-					<form method="dialog" class="btn-row">
-						<button class="action tonal" value="cancel" autofocus>Cancel</button>
-						<button class="action danger" value="confirm">Reset</button>
-					</form>
-				</dialog>
-			</section>
+			</div>
 		</main>
-
-		<script type="module" src="./script.js"></script>
+		<mdui-navigation-bar id="bottom" label-visibility="labeled" aria-label="设置分类" value="general"></mdui-navigation-bar>
+		<mdui-dialog id="dialog" close-on-esc close-on-overlay-click>
+			<div id="content"></div>
+			<p id="error" role="alert" hidden></p>
+			<mdui-button slot="action" variant="text" id="close">关闭</mdui-button>
+			<mdui-button slot="action" id="confirm" hidden></mdui-button>
+		</mdui-dialog>
+		<mdui-snackbar id="notice" role="status" auto-close-delay="4500"></mdui-snackbar>
 	</body>
 </html>

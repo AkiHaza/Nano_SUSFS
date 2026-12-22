@@ -1,0 +1,193 @@
+const messages = {
+	en: {
+		'shell.preview': 'Preview mode',
+		'shell.search': 'Search settings',
+		'shell.refresh': 'Refresh status and configuration',
+		'shell.theme': 'Change theme',
+		'shell.themeAuto': 'Follow system',
+		'shell.themeLight': 'Light',
+		'shell.themeDark': 'Dark',
+		'shell.settingsCategories': 'Settings categories',
+		'shell.about': 'About Nano-SUSFS',
+		'shell.retry': 'Retry',
+		'common.close': 'Close',
+		'common.cancel': 'Cancel',
+		'common.save': 'Save',
+		'common.restoreDefaults': 'Restore defaults',
+		'common.confirmEnable': 'Enable anyway',
+		'common.unknown': 'Unknown',
+		'about.title': 'About Nano-SUSFS',
+		'about.module': ({ version }) => `Nano-SUSFS ${version} · KernelSU module`,
+		'about.description': 'Manage SUSFS features, path rules, and module logs. Settings are stored in /data/adb/nano on the device.',
+		'about.preview': 'Browser preview is active. Device information is sample data, changes stay in this browser, and no device commands are executed.',
+		'devicePage.title': 'Device information',
+		'devicePage.back': 'Back to settings',
+		'devicePage.loading': 'Reading device information…',
+		'devicePage.details': 'System and kernel',
+		'devicePage.model': 'Device model',
+		'devicePage.code': 'Device codename',
+		'devicePage.android': 'Android version',
+		'devicePage.kernel': 'Current kernel',
+		'devicePage.originalKernel': 'Original kernel',
+		'devicePage.status': 'Status',
+		'devicePage.running': 'Running',
+		'devicePage.notDetected': 'Not detected',
+		'devicePage.version': 'SUSFS version',
+		'devicePage.variant': 'SUSFS variant',
+		'devicePage.features': 'Enabled kernel features',
+		'devicePage.featuresCount': ({ count }) => `Enabled kernel features (${count})`,
+		'devicePage.noFeatures': 'No kernel features are enabled.',
+		'devicePage.featuresUnavailable': 'Could not read the kernel feature list.',
+		'search.title': 'Search settings',
+		'search.label': 'Enter a name or keyword',
+		'search.empty': 'No matching settings',
+		'identity.hashLabel': 'VBMeta digest',
+		'identity.hashHint': 'Enter a 64- or 128-digit hexadecimal value. Leave it empty and save to disable it on the next boot.',
+		'identity.releaseLabel': 'Kernel release',
+		'identity.versionLabel': 'Kernel version',
+		'identity.fillDefaults': 'Fill default values',
+		'identity.unameHint': 'The values are applied immediately when possible. Enable “Use custom uname” to keep them after reboot.',
+		'reset.title': 'Restore default settings?',
+		'reset.hint': 'All switches and custom system values will return to the module defaults. Custom rules and exception lists are kept.',
+		'reset.previewDone': 'Preview defaults restored',
+		'reset.done': 'Defaults restored. Reboot to apply them.',
+		'rules.pathHint': 'Enter one full path per line. Reboot after saving to apply the changes.',
+		'rules.uidHint': 'Enter one application package name per line.',
+		'rules.redirectHint': 'Enter the source path, destination path, and UID scheme on each line, separated by spaces.',
+		'rules.exceptionsHint': 'Enter one item per line. Wildcards are supported.',
+		'risk.title': ({ name }) => `Enable “${name}”?`,
+		'risk.hint': 'This setting can prevent some applications from working correctly. It takes effect after reboot.',
+		'notice.saveFailed': ({ detail }) => `Save failed: ${detail}`,
+		'notice.readFailed': ({ detail }) => `Read failed: ${detail}`,
+		'notice.loadFailed': ({ detail }) => `Unable to read configuration: ${detail}`,
+		'notice.refreshed': 'Device status and configuration refreshed',
+		'device.commandFailed': ({ errno, detail }) => `Command failed (${errno})${detail ? `: ${detail}` : ''}`,
+		'device.unknownSetting': 'Unknown configuration item',
+		'device.kernelFieldInvalid': 'Kernel fields must contain 1 to 64 characters and cannot contain quotes or control characters.',
+		'device.hashInvalid': 'Enter a 64- or 128-digit hexadecimal value, or leave it empty to clear it.',
+		'device.switchInvalid': 'Invalid switch value',
+		'device.previewSaved': 'Saved in browser preview',
+		'device.savedReboot': 'Saved. Reboot to apply the change.',
+		'device.savedApplied': 'Saved and applied',
+		'device.savedApplyFailed': 'Saved, but it could not be applied immediately. Reboot and check again.',
+		'device.configIncomplete': 'Configuration is incomplete. Check config.sh.',
+		'device.unknownRule': 'Unknown rule file',
+		'device.packageInvalid': 'Enter one valid application package name per line.',
+		'device.contentInvalid': 'Content cannot contain null characters and must be no larger than 64 KB after escaping.',
+		'diagnostics.preview': 'Device data is unavailable in preview mode. Open Nano-SUSFS in KernelSU.',
+		'diagnostics.noMounts': 'No suspicious mounts found',
+		'diagnostics.noLogs': 'No logs yet. Enable Nano module logging in General settings.',
+	},
+	zh: {
+		'shell.preview': '预览模式',
+		'shell.search': '搜索设置',
+		'shell.refresh': '刷新状态和配置',
+		'shell.theme': '切换主题',
+		'shell.themeAuto': '跟随系统',
+		'shell.themeLight': '浅色',
+		'shell.themeDark': '深色',
+		'shell.settingsCategories': '设置分类',
+		'shell.about': '关于 Nano-SUSFS',
+		'shell.retry': '重试',
+		'common.close': '关闭',
+		'common.cancel': '取消',
+		'common.save': '保存',
+		'common.restoreDefaults': '恢复默认',
+		'common.confirmEnable': '确认开启',
+		'common.unknown': '未知',
+		'about.title': '关于 Nano-SUSFS',
+		'about.module': ({ version }) => `Nano-SUSFS ${version} · KernelSU 模块`,
+		'about.description': '管理 SUSFS 功能、路径规则和模块日志。设置保存在设备的 /data/adb/nano 目录中。',
+		'about.preview': '当前为浏览器预览。设备信息为示例，所有更改只保存在此浏览器中，不会执行设备命令。',
+		'devicePage.title': '设备信息',
+		'devicePage.back': '返回设置',
+		'devicePage.loading': '正在读取设备信息…',
+		'devicePage.details': '系统与内核',
+		'devicePage.model': '设备型号',
+		'devicePage.code': '设备代号',
+		'devicePage.android': 'Android 版本',
+		'devicePage.kernel': '当前内核',
+		'devicePage.originalKernel': '原始内核',
+		'devicePage.status': '运行状态',
+		'devicePage.running': '运行中',
+		'devicePage.notDetected': '未检测到',
+		'devicePage.version': 'SUSFS 版本',
+		'devicePage.variant': 'SUSFS 变体',
+		'devicePage.features': '已启用的内核功能',
+		'devicePage.featuresCount': ({ count }) => `已启用的内核功能（${count}）`,
+		'devicePage.noFeatures': '没有已启用的内核功能。',
+		'devicePage.featuresUnavailable': '无法读取内核功能列表。',
+		'search.title': '搜索设置',
+		'search.label': '输入名称或关键词',
+		'search.empty': '没有匹配的设置',
+		'identity.hashLabel': 'VBMeta 摘要',
+		'identity.hashHint': '输入 64 或 128 位十六进制值。留空并保存可在下次启动时停用。',
+		'identity.releaseLabel': '内核发行号 (release)',
+		'identity.versionLabel': '内核版本 (version)',
+		'identity.fillDefaults': '填入默认值',
+		'identity.unameHint': '保存后立即尝试应用。若要在重启后保留，请开启“使用自定义 uname”。',
+		'reset.title': '恢复默认设置？',
+		'reset.hint': '所有开关和自定义系统值将恢复为模块默认值。自定义规则和例外列表不会被删除。',
+		'reset.previewDone': '已恢复预览默认设置',
+		'reset.done': '已恢复默认设置，重启后生效',
+		'rules.pathHint': '每行一个完整路径。保存后重启设备生效。',
+		'rules.uidHint': '每行一个应用包名。',
+		'rules.redirectHint': '每行依次填写原路径、目标路径和 UID 方案，以空格分隔。',
+		'rules.exceptionsHint': '每行一项，支持通配符。',
+		'risk.title': ({ name }) => `开启“${name}”？`,
+		'risk.hint': '这项设置可能导致部分应用无法正常运行，重启设备后生效。',
+		'notice.saveFailed': ({ detail }) => `保存失败：${detail}`,
+		'notice.readFailed': ({ detail }) => `读取失败：${detail}`,
+		'notice.loadFailed': ({ detail }) => `无法读取配置：${detail}`,
+		'notice.refreshed': '已刷新设备状态和配置',
+		'device.commandFailed': ({ errno, detail }) => `命令执行失败（${errno}）${detail ? `：${detail}` : ''}`,
+		'device.unknownSetting': '未知的配置项',
+		'device.kernelFieldInvalid': '内核字段需为 1 至 64 个字符，不能包含引号或特殊控制字符。',
+		'device.hashInvalid': '请输入 64 或 128 位十六进制值，或留空清除。',
+		'device.switchInvalid': '无效的开关值',
+		'device.previewSaved': '已保存到浏览器预览',
+		'device.savedReboot': '已保存，重启设备后生效',
+		'device.savedApplied': '已保存并应用',
+		'device.savedApplyFailed': '已保存，但未能立即应用，请重启设备后检查',
+		'device.configIncomplete': '配置不完整，请检查 config.sh',
+		'device.unknownRule': '未知的规则文件',
+		'device.packageInvalid': '请每行填写一个有效的应用包名。',
+		'device.contentInvalid': '内容不能包含空字符，转义后不能超过 64 KB。',
+		'diagnostics.preview': '预览模式下无法读取设备数据。请在 KernelSU 中打开 Nano-SUSFS。',
+		'diagnostics.noMounts': '未发现可疑挂载',
+		'diagnostics.noLogs': '暂无日志。可在常规设置中开启 Nano 模块日志。',
+	},
+}
+
+let currentLocale = 'en'
+
+export function localeFromTag(tag) {
+	return typeof tag === 'string' && /^zh(?:[-_]|$)/i.test(tag.trim()) ? 'zh' : 'en'
+}
+
+export function detectLocale(navigatorLike = globalThis.navigator) {
+	return localeFromTag(navigatorLike?.languages?.[0] || navigatorLike?.language)
+}
+
+export function setLocale(locale) {
+	currentLocale = locale === 'zh' ? 'zh' : 'en'
+	return currentLocale
+}
+
+export function getLocale() {
+	return currentLocale
+}
+
+export function translate(locale, key, params = {}) {
+	const catalogue = messages[locale === 'zh' ? 'zh' : 'en']
+	const value = catalogue[key] ?? messages.en[key] ?? key
+	return typeof value === 'function' ? value(params) : value
+}
+
+export function t(key, params = {}) {
+	return translate(currentLocale, key, params)
+}
+
+export function documentLanguage(locale = currentLocale) {
+	return locale === 'zh' ? 'zh-CN' : 'en'
+}

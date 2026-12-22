@@ -20,12 +20,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check shell and WebUI syntax
+      - name: Check shell syntax and rebuild the offline WebUI
         run: |
           for script in module/*.sh; do
             bash -n "$script"
           done
-          node --input-type=module --check < module/webroot/script.js
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm test
+          git diff --exit-code -- module/webroot/assets
 
       - name: Validate version and update metadata
         id: metadata
@@ -51,9 +54,10 @@ jobs:
         run: |
           mkdir -p dist
           # Keep LF endings when packaging the module subtree on Windows.
-          git -c core.autocrlf=false archive --format=zip --output="$ARCHIVE" HEAD:module
+          git -c core.autocrlf=false archive --format=zip --output="$ARCHIVE" HEAD:module -- . \
+            ':!webroot/styles.css' ':!webroot/expressive.css' ':!webroot/theme.css'
           unzip -tq "$ARCHIVE"
-          for entry in module.prop customize.sh config.sh utils.sh tools/susfs webroot/index.html webroot/script.js; do
+          for entry in module.prop customize.sh config.sh utils.sh tools/susfs webroot/index.html webroot/assets/app.js webroot/assets/app.css webroot/assets/theme.js; do
             unzip -p "$ARCHIVE" "$entry" | cmp - "module/$entry"
           done
           sha256sum "$ARCHIVE"
