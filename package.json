@@ -5,7 +5,8 @@
 	"scripts": {
 		"build": "node webui/build.js",
 		"preview": "node webui/build.js --serve",
-		"test": "node --test webui/*.test.js"
+		"test": "node --test webui/*.test.js",
+		"format:check": "prettier --check webui module/webroot/index.html README.md CHANGELOG.md .github/workflows/build.yml package.json"
 	},
 	"devDependencies": {
 		"esbuild": "0.28.2",

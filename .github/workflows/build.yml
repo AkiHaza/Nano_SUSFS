@@ -28,7 +28,9 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build
           npm test
+          npm run format:check
           git diff --exit-code -- module/webroot/assets
+          test -z "$(git ls-files --others --exclude-standard -- module/webroot/assets)"
 
       - name: Validate version and update metadata
         id: metadata
@@ -54,8 +56,7 @@ jobs:
         run: |
           mkdir -p dist
           # Keep LF endings when packaging the module subtree on Windows.
-          git -c core.autocrlf=false archive --format=zip --output="$ARCHIVE" HEAD:module -- . \
-            ':!webroot/styles.css' ':!webroot/expressive.css' ':!webroot/theme.css'
+          git -c core.autocrlf=false archive --format=zip --output="$ARCHIVE" HEAD:module
           unzip -tq "$ARCHIVE"
           for entry in module.prop customize.sh config.sh utils.sh tools/susfs webroot/index.html webroot/assets/app.js webroot/assets/app.css webroot/assets/theme.js; do
             unzip -p "$ARCHIVE" "$entry" | cmp - "module/$entry"
