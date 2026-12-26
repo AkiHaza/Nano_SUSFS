@@ -23,6 +23,7 @@ const groupShape = {
 				['enable_log', 'memory--rounded', 'blue'],
 			],
 		],
+		['appearance', [['palette', 'palette--outlined']]],
 	],
 	hide: [
 		[
@@ -131,6 +132,7 @@ const copy = {
 		sections: {
 			basics: '基础功能',
 			logging: '日志记录',
+			appearance: '外观',
 			apps: '应用',
 			system: '系统',
 			files: '文件与路径',
@@ -149,6 +151,7 @@ const copy = {
 			spoof_cmdline_or_bootconfig: ['伪装启动参数', '修改 cmdline 或 bootconfig'],
 			nano_logs: ['Nano 模块日志', '记录模块启动和规则执行情况'],
 			enable_log: ['SUSFS 内核日志', '在内核日志中记录 SUSFS 活动'],
+			palette: ['主题配色', 'Monet 壁纸取色、强调色、配色风格和色彩规范'],
 			hide_third_party_apps: ['隐藏第三方应用', '需要 HMA-OSS 支持'],
 			hide_all_apps_with_uid_10000_and_above: ['隐藏 UID ≥ 10000 的应用', '需要 HMA-OSS 支持'],
 			hide_vector_injection: ['隐藏 Vector 注入', 'Xposed 框架'],
@@ -197,6 +200,7 @@ const copy = {
 		sections: {
 			basics: 'Core features',
 			logging: 'Logging',
+			appearance: 'Appearance',
 			apps: 'Applications',
 			system: 'System',
 			files: 'Files and paths',
@@ -215,6 +219,7 @@ const copy = {
 			spoof_cmdline_or_bootconfig: ['Spoof boot arguments', 'Modify cmdline or bootconfig'],
 			nano_logs: ['Nano module logs', 'Record module startup and rule execution'],
 			enable_log: ['SUSFS kernel logs', 'Record SUSFS activity in the kernel log'],
+			palette: ['Color palette', 'Monet wallpaper colors, accent color, color style and specification'],
 			hide_third_party_apps: ['Hide third-party apps', 'Requires HMA-OSS support'],
 			hide_all_apps_with_uid_10000_and_above: ['Hide apps with UID ≥ 10000', 'Requires HMA-OSS support'],
 			hide_vector_injection: ['Hide Vector injection', 'Xposed framework'],

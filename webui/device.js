@@ -196,6 +196,8 @@ export async function diagnostics(id) {
 		const output = await run(`awk '$1 ~ /^2[0-9]{9,}$/ || /KSU/ {print $5}' /proc/1/mountinfo`)
 		return { output: output.trim(), emptyKey: 'diagnostics.noMounts' }
 	}
-	const logs = await run(`for f in ${dir}/log.txt ${dir}/logs.txt; do if [ -f "$f" ]; then tail -n 500 "$f" || exit 1; fi; done`)
+	const logs = await run(
+		`nano_log_status=0; for f in ${dir}/log.txt ${dir}/logs.txt; do if [ -f "$f" ]; then tail -n 500 "$f" || { printf '\nUnable to read %s\n' "$f" >&2; nano_log_status=1; }; fi; done; [ "$nano_log_status" -eq 0 ]`,
+	)
 	return { output: logs.trim(), emptyKey: 'diagnostics.noLogs' }
 }

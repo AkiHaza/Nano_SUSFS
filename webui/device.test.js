@@ -130,6 +130,29 @@ test('preview edits persist independently and reset keeps rules and exceptions',
 	})
 })
 
+test('log diagnostics report read errors without exiting the manager shell', async (t) => {
+	const commands = []
+	const replies = [
+		[1, '', 'tail failed'],
+		[0, 'log entry\n', ''],
+	]
+	globalThis.window = {}
+	globalThis.ksu = {
+		exec(command, options, callback) {
+			commands.push(command)
+			window[callback](...replies.shift())
+		},
+	}
+	t.after(() => {
+		delete globalThis.ksu
+		delete globalThis.window
+	})
+	const { diagnostics } = await import('./device.js?manager')
+	await assert.rejects(diagnostics('logs'), /tail failed/)
+	assert.equal((await diagnostics('logs')).output, 'log entry')
+	for (const command of commands) assert.doesNotMatch(command, /\bexit\b/)
+})
+
 test('the offline entry places the text brand in an MDUI app bar and device information in a separate page', () => {
 	const page = readFileSync('module/webroot/index.html', 'utf8')
 	const css = readFileSync('webui/app.css', 'utf8')

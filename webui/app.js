@@ -11,6 +11,9 @@ import 'mdui/components/menu.js'
 import 'mdui/components/menu-item.js'
 import 'mdui/components/navigation-bar.js'
 import 'mdui/components/navigation-bar-item.js'
+import 'mdui/components/radio.js'
+import 'mdui/components/radio-group.js'
+import 'mdui/components/select.js'
 import 'mdui/components/snackbar.js'
 import 'mdui/components/switch.js'
 import 'mdui/components/text-field.js'
@@ -30,6 +33,7 @@ const dialog = $('#dialog')
 const content = $('#content')
 const confirm = $('#confirm')
 const nav = $('#bottom')
+const palette = globalThis.nanoPalette
 const deviceRoute = 'device-info'
 let categories
 let groups
@@ -72,6 +76,7 @@ function setShellText() {
 	$('mdui-dropdown mdui-button-icon')?.setAttribute('aria-label', t('shell.theme'))
 	$('mdui-dropdown mdui-button-icon')?.setAttribute('title', t('shell.theme'))
 	for (const label of document.querySelectorAll('#themes [data-copy]')) label.textContent = t(label.dataset.copy)
+	$('#palette-menu span').textContent = settingName('palette')
 	renderDevice()
 	$('nav').setAttribute('aria-label', t('shell.settingsCategories'))
 	$('#about').setAttribute('aria-label', t('shell.about'))
@@ -141,6 +146,85 @@ function initTheme() {
 		updateSelection()
 	})
 	updateSelection()
+	$('#palette-menu').onclick = showPalette
+	document.addEventListener('nano-palette-change', () => {
+		const summary = $('#palette [slot="description"]')
+		if (summary) summary.textContent = paletteSummary()
+		if (dialog.open && $('#palette-options')) updatePalette()
+	})
+}
+
+function accentName(id) {
+	return t(id === 'default' && palette.hasSystemColor ? 'palette.wallpaper' : `palette.${id}`)
+}
+
+function paletteSummary() {
+	const { monet, accent, style, spec } = palette.preferences
+	return monet ? `${accentName(accent)} · ${t(`palette.${style}`)} · ${palette.supports2025 ? spec : '2021'}` : t('palette.off')
+}
+
+function updatePalette() {
+	const { monet, accent, style, spec } = palette.preferences
+	const toggle = $('#monet')
+	toggle.checked = monet
+	toggle.setAttribute('aria-label', t('palette.monet'))
+	let hint = palette.hasSystemColor ? 'auto' : preview ? 'preview' : 'fallback'
+	if (accent !== 'default') hint = 'manual'
+	$('#monet-hint').textContent = t(`palette.${monet ? hint : 'off'}`)
+	$('#palette-options').hidden = !monet
+	$('#accent-name').textContent = accentName(accent)
+	$('#accent').value = accent
+	for (const radio of content.querySelectorAll('mdui-radio')) {
+		radio.title = accentName(radio.value)
+		radio.setAttribute('aria-label', radio.title)
+		radio.setAttribute('aria-checked', String(radio.value === accent))
+	}
+	$('#palette-style').value = style
+	const field = $('#palette-spec')
+	field.disabled = !palette.supports2025
+	field.value = field.disabled ? '2021' : spec
+	field.helper = field.disabled ? t('palette.only2021') : ''
+}
+
+function showPalette() {
+	const swatches = palette.accents
+		.map(
+			({ id, seed, ink }) => `<mdui-radio role="radio" value="${id}" style="--swatch:${seed};--ink:${ink}">
+		${id === 'default' ? icon('wallpaper--rounded', 'unchecked-icon') : '<span slot="unchecked-icon"></span>'}
+		${icon('check--rounded', 'checked-icon')}
+	</mdui-radio>`,
+		)
+		.join('')
+	function select(name, choices) {
+		const items = choices
+			.map(
+				(value) =>
+					`<mdui-menu-item value="${value}">${icon('check--rounded', 'selected-icon')}${name === 'style' ? `<span data-copy="palette.${value}"></span>` : value}</mdui-menu-item>`,
+			)
+			.join('')
+		return `<mdui-select id="palette-${name}" name="${name}" variant="outlined" data-copy-label="palette.${name}">${icon('arrow-drop-down--rounded', 'end-icon')}${items}</mdui-select>`
+	}
+	showDialog({
+		title: () => settingName('palette'),
+		markup: `<div class="monet-row">
+			<div><strong data-copy="palette.monet"></strong><div class="muted" id="monet-hint"></div></div>
+			<mdui-switch id="monet" checked-icon="" aria-describedby="monet-hint"></mdui-switch>
+		</div>
+		<div id="palette-options">
+			<div class="accent-heading"><strong id="accent-label" data-copy="palette.accent"></strong><span id="accent-name" aria-live="polite"></span></div>
+			<mdui-radio-group id="accent" role="radiogroup" aria-labelledby="accent-label"><div class="swatches">${swatches}</div></mdui-radio-group>
+			${select('style', palette.styles)}
+			${select('spec', palette.specs)}
+		</div>`,
+		updateContent: updatePalette,
+	})
+	$('#monet').addEventListener('change', (event) => palette.set({ monet: event.target.checked }))
+	$('#accent').addEventListener('change', (event) => palette.set({ accent: event.target.value }))
+	for (const field of content.querySelectorAll('mdui-select')) {
+		field.addEventListener('change', () => {
+			if (!field.disabled) palette.set({ [field.name]: field.value })
+		})
+	}
 }
 
 function updateDialogText() {
@@ -324,6 +408,7 @@ function editIdentity(key) {
 }
 
 async function openItem(key) {
+	if (key === 'palette') return showPalette()
 	if (key === 'aboutModule') return showAbout()
 	if (key === 'hash' || key === 'uname') return editIdentity(key)
 	if (key === 'reset') {
@@ -374,7 +459,7 @@ function renderRow([key, name, description, glyph, color = 'teal']) {
 		: icon('chevron-right--rounded', 'end-icon')
 	return `<mdui-list-item id="${key}" headline="${escapeHTML(name)}" class="setting ${color}" ${toggle ? 'nonclickable' : ''}>
 		<span class="symbol" slot="icon">${icon(glyph)}</span>
-		<span slot="description">${escapeHTML(description)}</span>
+		<span slot="description">${escapeHTML(key === 'palette' ? paletteSummary() : description)}</span>
 		${end}
 	</mdui-list-item>`
 }
@@ -393,7 +478,7 @@ function updateGroupLabels() {
 		for (const [key, name, description] of rows) {
 			const row = document.getElementById(key)
 			row.headline = name
-			row.querySelector('[slot="description"]').textContent = description
+			row.querySelector('[slot="description"]').textContent = key === 'palette' ? paletteSummary() : description
 			row.querySelector('mdui-switch')?.setAttribute('aria-label', name)
 		}
 	})
