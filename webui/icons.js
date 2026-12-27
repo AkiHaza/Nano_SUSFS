@@ -1,6 +1,5 @@
 import '@mdui/icons/alt-route--rounded.js'
 import '@mdui/icons/android--rounded.js'
-import '@mdui/icons/apps--rounded.js'
 import '@mdui/icons/arrow-back--rounded.js'
 import '@mdui/icons/arrow-drop-down--rounded.js'
 import '@mdui/icons/article--outlined.js'

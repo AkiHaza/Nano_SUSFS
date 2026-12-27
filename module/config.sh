@@ -6,7 +6,6 @@ config_paths_hiding__non_standard_sdcard_android=1
 
 config_spoof_uname=1
 config_hide_custom_recovery=1
-config_hide_third_party_apps=1
 config_enable_avc_log_spoofing=1
 config_hide_sus_mnts_for_non_su_procs=1
 config_spoof_system_properties=1

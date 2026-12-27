@@ -73,7 +73,7 @@ test('the translated catalogue covers every category, section, setting, and dest
 	assert.equal(translate('zh', 'risk.title', { name: '隐藏自定义 ROM 路径' }), '开启“隐藏自定义 ROM 路径”？')
 })
 
-test('settings and rule editors remain reachable with the original schema', () => {
+test('settings and rule editors remain reachable with the default schema', () => {
 	const catalogue = getCatalogue('en')
 	const rows = Object.values(catalogue.groups).flatMap((list) => Object.values(list).flat())
 	const ids = rows.map(([key]) => key)
@@ -85,6 +85,31 @@ test('settings and rule editors remain reachable with the original schema', () =
 	assert.equal(schema.custom_uname_kernel_release, 'default')
 	assert.equal(schema.spoof_verified_boot_hash, '')
 	assert.equal(parseConfig("config_example='a=b'\r\n").example, 'a=b')
+})
+
+test('deprecated third-party app setting is absent from the default config and localized catalogues', () => {
+	assert.equal(Object.hasOwn(schema, 'hide_third_party_apps'), false)
+	assert.equal(schema.hide_all_apps_with_uid_10000_and_above, '0')
+	for (const locale of ['en', 'zh']) {
+		const catalogue = getCatalogue(locale)
+		const rows = Object.values(catalogue.groups).flatMap((groups) => Object.values(groups).flat())
+		assert.ok(!rows.some(([key]) => key === 'hide_third_party_apps'), locale)
+	}
+	assert.doesNotMatch(readFileSync('module/post-boot.sh', 'utf8'), /config_hide_third_party_apps/)
+})
+
+test('upgrades preserve unrelated settings and cannot re-enable the retired switch', async () => {
+	await withLocalStorage(async () => {
+		const legacy = defaults.replace('config_nano_logs=0', 'config_nano_logs=1') + '\nconfig_hide_third_party_apps=1\n'
+		localStorage.setItem('nano.preview.config', legacy)
+		const config = createConfig(defaults)
+		const values = await config.read()
+		assert.equal(values.nano_logs, '1')
+		assert.equal(values.hide_all_apps_with_uid_10000_and_above, '0')
+		await assert.rejects(config.save({ hide_third_party_apps: '1' }), (error) => error.i18n?.key === 'device.unknownSetting')
+		await config.save({ enable_log: '1' })
+		assert.equal(localStorage.getItem('nano.preview.config'), legacy.replace('config_enable_log=0', 'config_enable_log=1'))
+	})
 })
 
 test('device configuration validation is localized and rejects unsafe input before writing', async () => {
