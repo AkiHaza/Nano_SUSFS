@@ -43,11 +43,9 @@
 		<main class="wrap">
 			<div class="layout">
 				<nav aria-label="设置分类">
-					<mdui-card variant="outlined">
-						<mdui-list id="categories"></mdui-list>
-						<mdui-divider></mdui-divider>
-						<mdui-list-item rounded id="about"><mdui-icon-info--outlined slot="icon"></mdui-icon-info--outlined>关于 Nano-SUSFS</mdui-list-item>
-					</mdui-card>
+					<mdui-list id="categories"></mdui-list>
+					<mdui-divider></mdui-divider>
+					<mdui-list-item rounded id="about"><mdui-icon-info--outlined slot="icon"></mdui-icon-info--outlined>关于 Nano-SUSFS</mdui-list-item>
 				</nav>
 				<div id="settings">
 					<div id="load-error" role="alert" hidden><span></span><mdui-button id="retry" variant="text">重试</mdui-button></div>
@@ -62,15 +60,15 @@
 					</div>
 					<p id="device-loading" role="status">正在读取设备信息</p>
 					<div class="device-cards" hidden>
-						<mdui-card variant="outlined">
+						<mdui-card variant="filled">
 							<h2 id="device-details-title">系统与内核</h2>
 							<mdui-list id="device-details"></mdui-list>
 						</mdui-card>
-						<mdui-card variant="outlined">
+						<mdui-card variant="filled">
 							<h2 id="device-susfs-title">SUSFS</h2>
 							<mdui-list id="device-susfs"></mdui-list>
 						</mdui-card>
-						<mdui-card class="device-features-card" variant="outlined">
+						<mdui-card class="device-features-card" variant="filled">
 							<h2 id="device-features-title">已启用的内核功能</h2>
 							<mdui-list id="device-features"></mdui-list>
 							<p id="device-features-empty" hidden></p>

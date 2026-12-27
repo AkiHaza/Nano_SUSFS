@@ -9,7 +9,6 @@
 	--inset: env(safe-area-inset-bottom, 0px);
 	--top-inset: env(safe-area-inset-top, 0px);
 	--app-bar-height: calc(64px + var(--top-inset));
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif;
 	-webkit-tap-highlight-color: transparent;
 	scroll-padding-top: calc(var(--app-bar-height) + var(--gap));
 }
@@ -133,9 +132,8 @@ mdui-top-app-bar mdui-button-icon {
 	min-height: 36px;
 }
 #device-features mdui-list-item::part(headline) {
-	font:
-		13px/1.5 ui-monospace,
-		monospace;
+	font-size: 13px;
+	line-height: 1.5;
 }
 #device-features-empty,
 #device-loading {
@@ -155,10 +153,6 @@ mdui-top-app-bar mdui-button-icon {
 nav {
 	position: sticky;
 	top: calc(var(--app-bar-height) + var(--gap));
-}
-nav mdui-card {
-	display: block;
-	padding: 12px;
 }
 mdui-list {
 	padding: 0;
@@ -190,6 +184,7 @@ nav mdui-list-item [slot='icon'] {
 nav mdui-divider {
 	margin: 12px 14px;
 	background: var(--line);
+	opacity: 0.5;
 }
 #bottom {
 	display: none;
@@ -259,7 +254,7 @@ h2 {
 	left: calc(var(--pad) + var(--symbol) + 16px);
 	top: 0;
 	background: var(--line);
-	opacity: 0.82;
+	opacity: 0.5;
 }
 .symbol {
 	flex-shrink: 0;
@@ -422,9 +417,9 @@ mdui-dialog::part(body) {
 	--mdui-color-on-primary: var(--mdui-color-on-error);
 }
 pre {
-	font:
-		13px/1.8 ui-monospace,
-		monospace;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.8;
 	margin: 0;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
@@ -433,7 +428,6 @@ mdui-text-field {
 	margin: 6px 0;
 }
 #editor::part(input) {
-	font-family: ui-monospace, monospace;
 	font-size: 14px;
 }
 #results {

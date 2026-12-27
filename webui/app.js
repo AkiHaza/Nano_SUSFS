@@ -466,7 +466,7 @@ function renderRow([key, name, description, glyph, color = 'teal']) {
 
 function renderGroups() {
 	$('#groups').innerHTML = Object.entries(groups[category])
-		.map(([title, rows]) => `<mdui-card variant="outlined"><h2>${escapeHTML(title)}</h2><mdui-list>${rows.map(renderRow).join('')}</mdui-list></mdui-card>`)
+		.map(([title, rows]) => `<mdui-card variant="filled"><h2>${escapeHTML(title)}</h2><mdui-list>${rows.map(renderRow).join('')}</mdui-list></mdui-card>`)
 		.join('')
 	setBusy(busy)
 }
