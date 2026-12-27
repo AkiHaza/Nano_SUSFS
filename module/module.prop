@@ -4,4 +4,4 @@ version=v1.0.0
 versionCode=10000
 author=AkiHaza, rrr333nnn333, simonpunk, KOWX712
 description=A KernelSU module for configuring SUSFS through a WebUI.
-updateJson=https://raw.githubusercontent.com/AkiHaza/Nano_SUSFS/refs/heads/main/update.json
+updateJson=https://raw.githubusercontent.com/AkiHaza/Nano_SUSFS/refs/heads/release/update.json

@@ -43,6 +43,16 @@ npm run format:check
 
 The preview uses sample device information and saves edits in browser storage only. In KernelSU Manager, the WebUI uses the official `kernelsu` package. MDUI 2 and the selected `@mdui/icons` SVG components are bundled locally. Rebuild after changing the UI, `module/config.sh` or the version in `update.json`. Commit the generated assets with the source; CI checks them before packaging.
 
+## Publishing updates
+
+Nano development happens on `Dev`. The `main` branch tracks upstream BRENE. KernelSU reads Nano's `update.json` and `CHANGELOG.md` from the `release` branch.
+
+1. On `Dev`, update the version and version code in `module/module.prop` and `update.json`. Set `zipUrl` to the matching release tag and ZIP name, update the changelog, then rebuild and commit the WebUI assets.
+2. Publish a GitHub release from the tested commit using the exact version tag (for example, `v1.0.0`). Attach the CI-built ZIP (for example, `Nano-v1.0.0.zip`).
+3. Verify that the ZIP downloads from `zipUrl`, then advance `release` to that same commit. This keeps the previous update available until the new package is ready.
+
+Builds that still check `main` need one manual installation of a build with the new update URL.
+
 ## Credits
 
 Thanks to [rrr333nnn333](https://github.com/rrr333nnn333), [simonpunk](https://gitlab.com/simonpunk), [KOWX712](https://github.com/KOWX712), and the contributors to [Magisk](https://github.com/topjohnwu/Magisk), [KernelSU](https://github.com/tiann/KernelSU), and [susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu).

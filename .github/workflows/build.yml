@@ -2,9 +2,9 @@ name: Build Nano
 
 on:
   push:
-    branches: [Dev, main]
+    branches: [Dev, release]
   pull_request:
-    branches: [Dev, main]
+    branches: [Dev, release]
   workflow_dispatch:
 
 permissions:
@@ -38,14 +38,19 @@ jobs:
           node <<'NODE'
           const assert = require('node:assert/strict')
           const fs = require('node:fs')
-          const { version, versionCode, zipUrl } = require('./update.json')
+          const { version, versionCode, zipUrl, changelog } = require('./update.json')
           const props = fs.readFileSync('module/module.prop', 'utf8').split(/\r?\n/)
           assert.match(version, /^v\d+\.\d+\.\d+$/)
           assert.ok(Number.isSafeInteger(versionCode) && versionCode > 0, 'Invalid versionCode')
-          assert.ok(props.includes(`version=${version}`), 'Module version does not match update.json')
-          assert.ok(props.includes(`versionCode=${versionCode}`), 'Module versionCode does not match update.json')
+          const repo = 'AkiHaza/Nano_SUSFS'
+          const feed = `https://raw.githubusercontent.com/${repo}/refs/heads/release`
           const filename = `Nano-${version}.zip`
-          assert.ok(zipUrl.endsWith(`/${filename}`), 'Unexpected ZIP name in update.json')
+          for (const [key, value] of Object.entries({ version, versionCode, updateJson: `${feed}/update.json` })) {
+            const entries = props.filter((line) => line.startsWith(`${key}=`))
+            assert.deepEqual(entries, [`${key}=${value}`], `Incorrect or duplicate ${key} in module.prop`)
+          }
+          assert.equal(changelog, `${feed}/CHANGELOG.md`, 'Unexpected changelog URL in update.json')
+          assert.equal(zipUrl, `https://github.com/${repo}/releases/download/${version}/${filename}`, 'Unexpected ZIP URL in update.json')
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `filename=${filename}\n`)
           NODE
 

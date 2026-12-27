@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Read Nano update metadata and release notes from `release` and download the ZIP for the advertised version.
 - Remove unused legacy WebUI stylesheets and simplify module packaging.
 - Add formatting and generated-asset checks to CI.
 
