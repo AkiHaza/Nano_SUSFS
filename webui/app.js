@@ -24,6 +24,7 @@ import './app.css'
 import defaults from '../module/config.sh'
 import { version } from '../update.json'
 import { files, getCatalogue } from './settings.js'
+import { createNavigation } from './navigation.js'
 import { detectLocale, documentLanguage, getLocale, setLocale, t } from './i18n.js'
 import { preview, createConfig, deviceErrorMessage, deviceInfo, diagnostics, readRule, saveRule } from './device.js'
 
@@ -43,6 +44,7 @@ let busy = false
 let category = 'general'
 let page
 let activeDialog
+let activeDropdown
 let noticeMessage
 let loadError
 
@@ -134,8 +136,10 @@ function initTheme() {
 		})
 	}
 	$('#themes').addEventListener('click', (event) => {
-		const item = event.target.closest('[data-theme]')
+		const item = event.target.closest('mdui-menu-item')
 		if (!item) return
+		event.currentTarget.closest('mdui-dropdown').open = false
+		if (item.id === 'palette-menu') return showPalette()
 		const mode = item.dataset.theme
 		for (const { dataset } of items) root.classList.toggle(`mdui-theme-${dataset.theme}`, dataset.theme === mode)
 		try {
@@ -146,7 +150,6 @@ function initTheme() {
 		updateSelection()
 	})
 	updateSelection()
-	$('#palette-menu').onclick = showPalette
 	document.addEventListener('nano-palette-change', () => {
 		const summary = $('#palette [slot="description"]')
 		if (summary) summary.textContent = paletteSummary()
@@ -580,10 +583,27 @@ function renderPage() {
 	}
 }
 
+const navigation = createNavigation({
+	history,
+	renderPage,
+	getLayers: () => [dialog, activeDropdown].filter((layer) => layer?.isConnected && layer.open),
+	isLocked: () => confirm.loading,
+})
+
+function syncLayers(event) {
+	// The dropdown inside mdui-select is retargeted to the select outside its shadow root.
+	const layer = event.composedPath()[0]
+	if (layer.localName === 'mdui-dropdown') {
+		if (layer.open) activeDropdown = layer
+		else if (activeDropdown === layer) activeDropdown = null
+	} else if (layer !== dialog) return
+	dialog.closeOnEsc = !confirm.loading && !(dialog.open && activeDropdown?.open)
+	navigation.sync()
+}
+
 function navigate(id) {
-	if (page === id) return
-	history.pushState({ fromSettings: id === deviceRoute }, '', `#${id}`)
-	renderPage()
+	if (activeDropdown) activeDropdown.open = false
+	if (page !== id) navigation.navigate(id, id === deviceRoute)
 }
 
 async function load(refresh = false) {
@@ -627,9 +647,12 @@ nav.addEventListener('click', (event) => {
 	const item = event.target.closest('mdui-navigation-bar-item')
 	if (item) navigate(item.value)
 })
-dialog.addEventListener('closed', () => {
-	if (!dialog.open) activeDialog = null
+dialog.addEventListener('closed', (event) => {
+	if (event.target === dialog && !dialog.open) activeDialog = null
 })
+document.addEventListener('open', syncLayers)
+document.addEventListener('close', syncLayers)
+window.addEventListener('popstate', navigation.pop)
 window.addEventListener('languagechange', changeLocale)
 window.addEventListener('hashchange', renderPage)
 window.addEventListener('focus', changeLocale)
@@ -637,4 +660,5 @@ document.addEventListener('visibilitychange', () => {
 	if (!document.hidden) changeLocale()
 })
 changeLocale()
+navigation.sync()
 load()
